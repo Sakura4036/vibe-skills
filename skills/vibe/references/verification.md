@@ -17,14 +17,35 @@ A focused unit test can establish a change confined to a filter function. If the
 
 ## Create verification
 
-Use pstack's [create-verification-skill](https://github.com/cursor/plugins/tree/main/pstack/skills/create-verification-skill) for the launch, doctor, drive, evidence, and cleanup recipes. Use the feature-map example shipped with that skill.
+Extend the verification skill for the affected app if present. For a new one, use the target project's established skill root, otherwise `.agents/skills/verify-<project>/` for Codex or `.claude/skills/verify-<project>/` for Claude Code. Give its `SKILL.md` a name and a description identifying the app and entry point. Check that the host can discover it, or report what was checked on disk if discovery is pending.
 
-- Extend the relevant existing verification skill first. For a new one use the project's established skill root, otherwise `.agents/skills/verify-<project>/` for Codex or `.claude/skills/verify-<project>/` for Claude Code. Write a valid `SKILL.md` with a name and description, then confirm the active host can discover it.
-- If the upstream skill cannot run, derive those recipes from the project's actual entry points and existing harness. Link each documented flow to its recipe from `features/README.md` or an equivalent index.
-- Exercise a representative user flow in an authorized isolated environment. Check the observable outcome, tear down only resources this run created, then confirm the evidence still exists. Exclude credentials and user data from published artifacts. Mark unexecuted recipes as drafts and name any missing prerequisite.
+Read the project's launch configuration, contracts and existing harness. Write down the commands, working directories and stable selectors a fresh agent needs. Put the shared environment steps in `SKILL.md` and index the user journeys in `features/README.md` or the existing equivalent.
+
+1. **Launch and doctor.** Start the intended build in a disposable environment, including its seed and test identity. Identify the instance and verify a usable initial state. Note which ports, profiles, accounts or stores each run owns. Serialize drives that share mutable state. Recheck the instance after an unexpected result.
+2. **Drive.** For each feature, specify prerequisites, user actions, expected observations and known limitations. Derive the expected result from the accepted behavior. Include how to run any helper. Exercise the real entry point at the [required tier](#test-tiers).
+3. **Evidence and cleanup.** Write the [run result](#record-a-run) to a fresh evidence location outside disposable state. Clean up only run-owned resources, including after a failure, and confirm the evidence still opens. Redact credentials and real user data before sharing.
+4. **Qualify the recipe.** Run a representative journey end to end. For a new or materially changed recipe that verifies durable writes or another critical side effect, also challenge its decisive assertion. In an authorized disposable copy, introduce one plausible fault that preserves an earlier success signal. Keep the spec, recipe and expected behavior fixed. Run both versions with fresh data. Record the passing control and the first observation that fails on the faulty version. The challenge qualifies only when the user-facing assertion detects the introduced fault. An unrelated failure leaves the challenge inconclusive. If both pass, strengthen the observation and repeat both runs. If the control fails or the challenge is unavailable, record what remains unproven. Keep fault injection out of the target project's working changes and ordinary feature runs.
+
+**Example — saving a note.** Enter a value unique to this run, save, leave the editor, reopen the same note from the list and compare its body to the entered value. For a persistence guarantee, also read through a fresh session or inspect the backing store as appropriate. To qualify this recipe, try a disposable version that acknowledges the save but discards the write. Both versions may show “Saved”. The reopened body must distinguish them.
+
+## Record a run
+
+Report the checkout revision and relevant working changes (or build identifier), entry point, initial state, action, expected and observed values, evidence location, and cleanup outcome. For multiple acceptance items, report them individually.
+
+| Verdict | When to use it |
+| --- | --- |
+| PASS | The required action ran against the intended target and the observed result met its criterion. |
+| FAIL | The intended target was reached and a required behavior demonstrably diverged. Identify the first mismatch. |
+| BLOCKED | A prerequisite, driver or evidence failure prevented a trustworthy observation. Name the missing condition and the next check. |
+
+Keep an observed product failure visible if another check is blocked. Record unexecuted journeys as pending. Use inspectable output suited to the surface, such as a browser trace and screenshot, CLI transcript or persisted value. Retain the first failed run when retrying.
+
+## Independent replay
+
+For a plan's critical user-visible behavior or side effect covered by a project recipe, give the fresh reviewer the accepted spec, candidate revision and working changes, target setup and recipe. Have it choose its own run data, use a fresh instance or reset state, and collect evidence in its own location. It should compare observations with the spec and record a verdict on the reviewed version. Earlier stage artifacts provide context. A critical replay that failed or was blocked remains open. If the candidate changes, rerun the affected observations on the revised candidate. For changes fully covered by a focused unit check, keep review at that scope.
 
 ## Maintain verification
 
-Use pstack's [maintain-verification-skill](https://github.com/cursor/plugins/tree/main/pstack/skills/maintain-verification-skill) for a full audit. Check the index against the recipes and drive every mapped feature. For a diff or named feature, use its maintenance checks on the affected recipes only. Report the checked scope and any blocked coverage. If the project has no verification skill, point to `create-verification`.
+For a full audit, reconcile the feature index with the current user-facing routes or commands and drive every mapped feature. For a named feature or diff, check the affected recipes. If there is no verification skill, point to `create-verification`.
 
-If the upstream skill cannot run, compare the in-scope recipes with current source and exercise them through the user entry point. Fix proven drift in the verification skill or its helpers, then rerun the corrected recipes. Report a product regression with the observed result and retain its assertion. Verify teardown and evidence after the last drive. Keep corrections local unless the user requested publication.
+Compare each recipe with its contract, inspect the harness, then drive the actual feature. When a stale command or selector stops the journey before the acceptance observation, retain the raw failure and mark product acceptance BLOCKED. Fix the skill or helper and rerun from a known state. Requalify a materially changed critical assertion using the [creation procedure](#create-verification). If the product violates the accepted behavior, preserve the assertion and report the regression. Record inaccessible features and their missing prerequisites. Finish with scope covered, verdicts, evidence after cleanup and any outstanding corrections. Publish only when requested.

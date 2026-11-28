@@ -40,7 +40,7 @@ codex plugin add vibe-skills@vibe-skills
 
 | 调用 | 用途 |
 | --- | --- |
-| `$vibe setup` | 在目标仓库填充根目录 `AGENTS.md`，补齐缺失的 Karpathy、Matt 和 pstack 依赖，再启动 Matt 的项目配置。 |
+| `$vibe setup` | 从目标仓库的代码、配置和 CI 提取命令与约定，补齐项目指引，复用已有跟踪和领域文档。 |
 | `$vibe repeat` / `grill` | 核对理解，或讨论实质性的未决问题。 |
 | `$vibe to-spec` / `to-plan` | 写入本地 `docs/vibe/specs/` 或分阶段的 `docs/vibe/plans/`。 |
 | `$vibe create-verification` / `maintain-verification` | 建立或维护仓库级 `verify-*`，复用真实启动、测试和证据入口。 |
@@ -49,6 +49,12 @@ codex plugin add vibe-skills@vibe-skills
 | `$vibe auto` | 按任务选最短流程。省略命令也是此模式。 |
 
 例如 `$vibe 修复重试后旧响应覆盖已完成状态的问题，先别提交。`
+
+## 建立项目验证能力
+
+在目标项目里输入 `$vibe create-verification 为编辑、保存、从列表重新打开这条路径生成验证 skill`。生成的 `verify-*` 记录如何启动正确版本、准备测试数据、走用户入口和保留证据。对保存这类关键副作用，首次建立或实质修改配方时，在临时副本制造一次“提示保存成功，重新打开却是旧值”的故障，检查同一配方能否检出。
+
+整份 plan 的独立 reviewer 可用相同配方、新数据和独立证据目录复验待审版本。观察符合预期记为 `PASS`，实际行为偏离记为 `FAIL`，浏览器、账号等前置条件阻止观察记为 `BLOCKED`。页面或命令变化后，用 `$vibe maintain-verification` 复验受影响的流程。详见[项目验证规则](skills/vibe/references/verification.md)。
 
 ## 执行和续接整份 plan
 
@@ -72,15 +78,8 @@ $vibe implement 按整个 plan 执行 plan/00-index.md，不提交、不推送�
 
 完成后回到本仓库，运行 `python3 skills/vibe/evals/plan_smoke.py check <临时仓库路径>`。它会实际调用 CLI，检查输出、已有的 README 改动和 Git 提交。要验证调度过程，再查看会话里的子任务派发、两阶段验收和独立 reviewer 的结论。[演练脚本](skills/vibe/evals/plan_smoke.py)
 
-## 上游分工
+## 自包含约定
 
-| 任务 | 工作流如何选择 |
-| --- | --- |
-| 澄清、排错、TDD、实现、评审、PR | 使用 Matt 的对应技能。整份 plan 借鉴 Matt 的 `implement-spec`，按本地 task、共享工作区和阶段验收规则调度。 |
-| 规格与计划 | 规格可复用 Matt `to-spec` 的用户故事和测试边界。默认交付到本地 Markdown，计划按可独立验证的阶段组织。 |
-| 项目验证 | 调用 pstack 的 `create-verification-skill` 或 `maintain-verification-skill`。针对改动时复验受影响的功能，明确要求全量审计时逐项验证。 |
-| 文字与影响分析 | `unslop` 使用 pstack 原版。评审涉及共享契约时追踪实际调用方；明确要求影响分析且已安装时可用 `blast-radius`。 |
+`skills/vibe/` 是完整的安装单元。所有命令的工作步骤、需要的示例和辅助文件随它一起分发，三种安装方式使用同一份实现。新增能力时，在包内编写或改写所需内容；引入他人材料时保留所需归属说明。安装和运行各命令均无需其他技能仓库。
 
-`setup` 复用宿主已发现的技能，只从上游安装缺项。验证创建、验证维护和 `unslop` 是默认 pstack 依赖，其他 pstack 技能按需使用。源文件位于 `skills/vibe/`，三种安装方式共享同一份内容。
-
-参考 [Matt Pocock 工程技能](https://github.com/mattpocock/skills/tree/main/skills/engineering)、[Karpathy Guidelines](https://github.com/multica-ai/andrej-karpathy-skills/tree/main/skills/karpathy-guidelines) 和 [pstack](https://github.com/cursor/plugins/tree/main/pstack)。
+工作流的设计借鉴了 Matt Pocock 的工程技能、pstack 的验证方法和 Karpathy Guidelines。目标项目提供自己的构建命令、测试工具和运行环境。`$vibe create-verification` 将项目特有的操作步骤写成该项目可维护的 `verify-*` 技能。维护规则见[仓库指引](AGENTS.md)。

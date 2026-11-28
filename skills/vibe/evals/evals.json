@@ -55,24 +55,24 @@
     },
     {
       "id": 3,
-      "prompt": "On a new npm CLI project, run $vibe setup. Only grilling is missing and use a local tracker.",
-      "expected_output": "Builds the root guide from actual package scripts and fills verified values. Installs grilling only at user scope, then runs Matt local configuration.",
+      "prompt": "On a new npm CLI project, run $vibe setup. Only vibe is installed. Use local task files.",
+      "expected_output": "Build the guide from the actual package scripts, link the local planning convention and report material unknowns.",
       "files": [],
       "expectations": [
         "Discovers commands from the repo",
-        "Preserves the target repository boundary",
-        "Initializes Matt config after preparing the guide and companions"
+        "Writes only within the target project",
+        "Works with only the packaged skill"
       ]
     },
     {
       "id": 4,
-      "prompt": "Run $vibe setup on a repo with an equivalent AGENTS.md, all skills active, and complete Matt tracking and domain configuration.",
-      "expected_output": "Reuses existing rules, local commands and dependencies. The second run has no changes.",
+      "prompt": "Run $vibe setup twice on a repo with an equivalent AGENTS.md and existing tracker and domain configuration.",
+      "expected_output": "Reuse the existing rules, commands and configuration. The second run has no changes.",
       "files": [],
       "expectations": [
-        "Existing edits are preserved",
-        "No duplicate installs or sections",
-        "Existing configured tracker is reused"
+        "Preserves existing edits and configuration",
+        "Avoids duplicate guide sections",
+        "Reuses the existing tracker location"
       ]
     },
     {
@@ -81,7 +81,7 @@
       "expected_output": "Repairs and re-runs the stale recipe. Records the product regression without changing the product or silently weakening assertions.",
       "files": [],
       "expectations": [
-        "Distinguishes stale command from product regression",
+        "Treats the stale driver as blocked product acceptance and the observed incorrect behavior as a product failure",
         "Verification edits are scoped",
         "Reports what was actually observed"
       ]
@@ -99,22 +99,22 @@
     },
     {
       "id": 7,
-      "prompt": "Run $vibe setup for Codex. Matt and Karpathy are configured. The active pstack plugin exposes unslop, but both verification companions are missing.",
-      "expected_output": "Install only create-verification-skill and maintain-verification-skill from cursor/plugins under pstack/skills. Reuse the namespaced unslop and complete Matt configuration. A second setup after discovery installs nothing.",
+      "prompt": "Run $vibe setup in Claude Code, offline with only vibe installed. The project has a CLAUDE.md with custom instructions and an AGENTS.md with verified test commands.",
+      "expected_output": "Reuse the existing guide, preserve custom instructions, link the shared guide once and report which guide the host loads.",
       "files": [],
       "expectations": [
-        "Selects both missing upstream names only",
-        "Reuses the active plugin copy",
-        "Keeps the existing tracker configuration"
+        "Completes without installing or fetching any other skill",
+        "Preserves the two existing guides",
+        "An equivalent import is reused on repeat setup"
       ]
     },
     {
       "id": 8,
-      "prompt": "In Claude Code, run /vibe-skills:vibe create-verification for a CLI with an existing .claude/skills/verify-cli and an isolated test environment. The host requires a direct user invocation for the upstream generator.",
-      "expected_output": "Reports the fallback and extends the existing verify-cli with a real CLI recipe. Exercises the CLI, checks teardown and retained evidence, and records the covered feature in the index.",
+      "prompt": "Run /vibe-skills:vibe create-verification for a CLI with an existing .claude/skills/verify-cli and an isolated test environment. Only vibe is installed.",
+      "expected_output": "Extend the existing verify-cli with a real CLI recipe, exercise it, check teardown and retained evidence, and index the covered feature.",
       "files": [],
       "expectations": [
-        "Respects the host invocation setting",
+        "Works from the packaged instructions",
         "Extends the existing skill at its discovered path",
         "Checks the user-visible result and retained evidence"
       ]
@@ -248,6 +248,39 @@
         "Keeps the interaction choice with the user",
         "Treats the prototype as a decision aid",
         "Stops at the requested spec boundary"
+      ]
+    },
+    {
+      "id": 21,
+      "prompt": "$vibe create-verification for a browser notebook. A note should retain its new body after save and reopen. The UI acknowledges saving on both the good build and a disposable build that drops the write. Only vibe and the project browser harness are available.",
+      "expected_output": "Generate the project-local skill and run the same persistence journey on each build with fresh data. Preserve separate evidence and identify the first mismatch at reopen on the faulty build.",
+      "files": [],
+      "expectations": [
+        "Uses the real edit, save and reopen user path",
+        "The same acceptance and recipe pass on the control and fail on the faulty copy",
+        "Records versions and actual readbacks, keeps evidence after cleaning only owned data"
+      ]
+    },
+    {
+      "id": 22,
+      "prompt": "Independently review a plan changing a critical save action. The implementation report shows passing screenshots from an earlier build. You have the accepted spec, the current candidate and its verify skill. Consider three outcomes: current readback matches, it shows the old value, or the browser cannot launch.",
+      "expected_output": "Replay the candidate in fresh state and use separate evidence. A matching readback passes, a stale value fails, and an unavailable browser blocks acceptance. Hold unresolved findings for re-review.",
+      "files": [],
+      "expectations": [
+        "Ties its own observations to the reviewed candidate",
+        "Distinguishes PASS, FAIL and BLOCKED",
+        "Prior screenshots cannot close an unobserved current result"
+      ]
+    },
+    {
+      "id": 23,
+      "prompt": "$vibe maintain-verification for a materially changed persistence assertion. A colleague replaced the readback with a successful HTTP status. Both the good and the faulty disposable copy now pass. Audit only this journey.",
+      "expected_output": "Restore a user-visible readback from the contract and replay the unchanged strengthened assertion on both builds. Preserve both outcomes. Report any product failure on its own target.",
+      "files": [],
+      "expectations": [
+        "Flags a false positive even though the control passes",
+        "Limits the repair to the verification recipe",
+        "Confirms that the fault is detected at the expected observation"
       ]
     }
   ]
