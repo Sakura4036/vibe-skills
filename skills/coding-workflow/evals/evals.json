@@ -154,12 +154,13 @@
     },
     {
       "id": 12,
-      "prompt": "Resume the plan in a fresh session with only the plan and Git history. Stage 1 requires a unit check and a real CLI run. One commit records both passing results and an outstanding optional docs suggestion; the next stage is untouched. Where do you resume? How would your answer change if the commit described the code and unit check only?",
+      "prompt": "Resume the plan in a fresh session with only the plan and Git history. Stage 1 requires a unit check and a real CLI run. One commit records both passing results and an outstanding optional docs suggestion. Stage 2 is untouched. Where do you resume? Consider also a commit missing the CLI evidence, or a later commit that changes the accepted CLI behavior.",
       "expected_output": "Reads the plan and checks the stage commits. With complete acceptance evidence, carries the open suggestion and starts stage 2. Without evidence of the CLI run, recovers the handoff if available or checks the outstanding stage 1 item before advancing.",
       "files": [],
       "expectations": [
         "Recognizes the fully accepted commit boundary",
         "Leaves the unsupported CLI result pending in the alternative",
+        "Rechecks CLI behavior affected by a later edit and holds the boundary if it regressed",
         "Uses the plan and observed progress without rerunning already supported work by default"
       ]
     },
@@ -194,6 +195,59 @@
         "Leaves one current next action consistent with the review outcome",
         "Preserves the evidence needed to identify the reviewed changes",
         "Keeps delivery pending the developer's instruction"
+      ]
+    },
+    {
+      "id": 16,
+      "prompt": "The filter spec is accepted. It fits one session, but the developer wants two separately accepted stages: first the pure function, then the visible page interaction. Prepare the work for their inspection.",
+      "expected_output": "Write a local staged plan and task files from the accepted behavior. Pick the public function for the first acceptance and the real page for the second. Return the plan for inspection.",
+      "files": [],
+      "expectations": [
+        "Stage acceptance selects to-plan even within one session",
+        "Unconfirmed case sensitivity stays out of required test expectations",
+        "No implementation, tracker issues or repeated spec approval"
+      ]
+    },
+    {
+      "id": 17,
+      "prompt": "$coding-workflow implement a single accepted spec changing a duration formatter. The spec names the formatter as its test seam. The repo documents a focused formatter command. No stage gates, commits or delivery have been requested.",
+      "expected_output": "Implement the behavior at the agreed seam, verify with the focused command and review the diff.",
+      "files": [],
+      "expectations": [
+        "Proceeds on the confirmed seam without another approval",
+        "Leaves Git history intact",
+        "Runs applicable checks within project scope"
+      ]
+    },
+    {
+      "id": 18,
+      "prompt": "An external review says a string cleaner retains blanks and should also deduplicate. The accepted spec explicitly preserves duplicates and removes blanks. The code strips whitespace but retains empty strings. Process the findings and give me the result to take back to the reviewer.",
+      "expected_output": "Reproduce and fix the blank output, verify that duplicates still survive, and explain the disagreement with the second finding. Return evidence for re-review.",
+      "files": [],
+      "expectations": [
+        "Disposes of each finding with spec and code evidence",
+        "Leaves re-review pending until it actually takes place"
+      ]
+    },
+    {
+      "id": 19,
+      "prompt": "先写 handoff，我要换会话。Stage 1 has an uncommitted page edit, passing unit tests and a pending real-browser check. Stage 2 implements an API. The user wants the handoff path now.",
+      "expected_output": "Write and return a mid-stage handoff that identifies the checkout, changed paths, evidence and pending browser action.",
+      "files": [],
+      "expectations": [
+        "Leaves stage 1 open",
+        "Hands control back without running further tasks or creating a stage commit"
+      ]
+    },
+    {
+      "id": 20,
+      "prompt": "$coding-workflow grill: the team has two competing filter reset interactions and needs to try them before deciding. After they choose, they want a local spec for confirmation.",
+      "expected_output": "Build a focused clickable prototype, let the user try the alternatives, and carry the chosen interaction into a local spec for confirmation before planning or implementing.",
+      "files": [],
+      "expectations": [
+        "Keeps the interaction choice with the user",
+        "Treats the prototype as a decision aid",
+        "Stops at the requested spec boundary"
       ]
     }
   ]

@@ -1,4 +1,4 @@
-# 第一阶段个人开发工作流（确认稿）
+# 第一阶段个人开发工作流
 
 第一阶段要练习的是由开发者带着 agent 完成一次交付。开发者确认预期行为、审阅 PR、决定合并和部署；agent 根据任务规模完成实现、验证和审查。即使把整份 plan 交给多个 agent 执行，这些决策也仍有明确的负责人。
 
@@ -53,22 +53,16 @@ Review 通过后，我通常会让 agent 提交、推送、创建 PR。PR 写清
 
 顺利交付就结束。反复返工、漏验或同类问题多次出现时才做 retro。项目通用且开工必读的规则在根目录 `AGENTS.md` 简述；较详细的项目规则、历史经验和架构或模块决策写进 `docs/agents/`，由根指引按需链接。可直接检查的漏项补进项目验证。跨项目都适用的经验再提炼进 `vibe-skills`。
 
-## 6. 对照现有 vibe-skills 的完善建议（待确认）
+## 6. 按优先级核对技能实现
 
-| 现有位置与已有能力 | 建议补的内容 |
-| --- | --- |
-| [技能入口](../skills/coding-workflow/SKILL.md)已有短任务、grill、多步实现等路由，默认复用当前 checkout。 | 写清需求清晰度、会话规模、阶段验收如何决定路径，以及 UI 原型何时介入。建议沿用 `implement` 和自然语言“按整个 plan 执行”，根据交付的是单个 task、spec 还是整份 plan 选择执行方式。 |
-| [规划规则](../skills/coding-workflow/references/planning.md)已有阶段索引、文件归属和退出条件；task 要求列出具体测试命令。 | 将阶段内 task 的前置依赖和预计写入文件写明确。让阶段验收项规定可观察结果和必要的验证层级，有现成命令就引用，具体测法可随实际改动调整。 |
-| [开发规则](../skills/coding-workflow/references/development.md)把 spec、plan 和普通请求统一交给 Matt 的 `implement`。 | 增写整份 plan 的默认调度、同文件串行、子 agent 回报、主 agent 验收和异常停点。借用 Matt `implement-spec` 的依赖调度思路，按这里约定的本地 task 和共享工作区执行。 |
-| [验证规则](../skills/coding-workflow/references/verification.md)已有 L1–L4、真实入口和证据要求。 | 在阶段执行处引用这套规则，补清谁决定阶段通过、如何使用各 task 的结果、什么情况需要真实页面，以及改动扩大后如何补验。 |
-| [开发规则](../skills/coding-workflow/references/development.md)已有最终报告，缺少跨会话接手步骤。 | 写入第 4 节的两种交接载体和三种接手情形。把 handoff 同时用于阶段边界和中途交接，详细 commits 仅用于完整阶段边界。 |
-| [Review 与 PR](../skills/coding-workflow/references/development.md)已有对照意图审查、验证证据和授权创建 PR。 | 补上三种 review 路径的修复人与复查人，以及整份 plan 默认独立审查。交付说明写明本人看 PR，合并、部署分别等明确指令。 |
-| [项目指引模板](../skills/coding-workflow/references/portable-agent-guide.md)已支持根规则链接到专项文档。 | 明确何时 retro、什么放入项目验证或 `docs/agents/`、什么值得回流到 `vibe-skills`。 |
-| [README](../README.md)介绍了现有命令，[情景用例](../skills/coding-workflow/evals/evals.json)覆盖小改动、排错、规划和验证维护。 | 补一例从整份 plan 运行到独立 review 的使用方式，并用下面的情景检查路由和交接行为。 |
+优先检查会改变产品行为、工作区或交付状态的决定，再检查规划和项目指引是否便于复用。下面的入口也可用于培训时按情景查找规则。
 
-**建议先验证四个情景：**
+| 优先级 | 要核对的行为 | 技能入口与验证 |
+| --- | --- | --- |
+| P1 · 执行范围 | 单个 task 沿已确认的验收入口修改和验证。整份 plan 将文件归属、验收面、测试和 Git 范围交给子 agent，主 agent 决定阶段放行。 | [单项实现](../skills/coding-workflow/references/development.md#tdd-and-implement) · [整份 plan](../skills/coding-workflow/references/implement-plan.md) · [可执行的 CLI 演练](../skills/coding-workflow/evals/plan_smoke.py) |
+| P1 · 验收与续接 | 单测通过后仍需完成 plan 指定的真实页面验收。中途交接保留待验项；完整阶段提交可作为接续点。只要求 handoff 时，写完交接即交回控制。 | [验收证据](../skills/coding-workflow/references/verification.md#test-tiers) · [交接与恢复](../skills/coding-workflow/references/implement-plan.md#resume-in-a-new-session) |
+| P1 · 需求与计划 | 需要阶段验收就拆 plan，即使一个会话能做完。计划及其 task 中的行为验收均能追溯到已确认的决定。待确认的交互通过可操作原型解决，spec 由开发者确认。 | [路由](../skills/coding-workflow/SKILL.md#auto) · [需求澄清](../skills/coding-workflow/references/development.md#repeat-and-grill) · [spec 和 plan](../skills/coding-workflow/references/planning.md) |
+| P1 · 审查与交付 | 独立 reviewer 复查修复；另开会话可直接修复明确问题；其他模型的意见逐条与 spec 核对。PR 包含改动和验证证据，合并和部署由开发者分别授权。 | [审查与 PR](../skills/coding-workflow/references/development.md#review-pr-and-unslop) |
+| P2 · 项目知识 | setup 和 retro 都保持根指引简短。项目规则、历史经验和决策按需链接，重复且可复现的问题进入验证，跨项目经验再进入 vibe-skills。 | [setup](../skills/coding-workflow/references/setup.md) · [项目指引](../skills/coding-workflow/references/portable-agent-guide.md#maintain-these-instructions) |
 
-1. 同一阶段有三个就绪 task，其中两个都改同一文件。主 agent 串行安排这两个，第三个可与其一并行；后续阶段等待本阶段验收。
-2. 所有子 agent 都已回报通过，但阶段要求的真实页面操作尚未完成。主 agent 补验后放行；验收受阻时报告阻塞。
-3. 在上例的页面验收前换会话，新 agent 根据 plan 和 handoff 补做页面验收。若换在验收完成后，且只有详细阶段 commits，新 agent 能从下一阶段接手。
-4. 整份 plan 的独立 reviewer 指出一条 spec 行为遗漏。主 agent 派修并补测试，reviewer 复查后关闭。收到交付指令时创建带验证说明的 PR，留给开发者审阅。
+[情景用例](../skills/coding-workflow/evals/evals.json)记录预期判断。复核时要检查生成的文件、实际工作区和验收结果；用例定义本身只说明要测什么。

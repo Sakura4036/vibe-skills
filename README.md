@@ -2,6 +2,8 @@
 
 把个人编码工作流带到不同项目。使用当前仓库的规范和验证入口，以最小改动交付可验证的结果。技能入口是 [coding-workflow](skills/coding-workflow/SKILL.md)。
 
+小改动直接改并验证。交互拿不准时先试 UI 原型，由你确认 spec。已确认的功能需要分阶段验收或跨会话执行时，才拆本地 plan。各阶段的负责人、验收方式和交接边界见[第一阶段个人开发工作流](docs/phase-one-development-workflow.md)。
+
 ## 安装
 
 从以下三种方式中任选一种。仓库公开可读。

@@ -1,6 +1,6 @@
 # Implement a whole plan
 
-You are the lead agent. Read the plan index, the accepted spec it references, and the current stage. Each task file is a local ticket. Capture the starting Git ref and existing working-tree changes so the final reviewer can identify the plan's full diff. If you are resuming a plan, recover the original comparison point from the handoff or stage history.
+You are the lead agent. Read the plan index, its accepted spec (or the confirmed decisions recorded there), and the current stage. Each task file is a local ticket. Capture the starting Git ref and existing working-tree changes so the final reviewer can identify the plan's full diff. If you are resuming a plan, recover the original comparison point from the handoff or stage history.
 
 ## Resume in a new session
 
@@ -8,12 +8,12 @@ Read the plan first. Use the available record to locate the next piece of work.
 
 - **Handoff during a stage.** Read the handoff and inspect the referenced edits, including uncommitted files. Resume at the first unfinished task or acceptance item. If the code is ready and the browser check is pending, start with the browser check.
 - **Handoff after acceptance.** Check that the accepted changes reached this checkout, including files that were untracked at handoff. Recover missing changes from the original checkout when available and verify the affected item. Keep results that still apply and continue with the next unfinished stage. After the final stage, check whether the recorded review covers the current changes, then resume any outstanding review or the requested delivery.
-- **Stage commits only.** Match the commits to the plan's stages, acceptance results and remaining issues. Advance from the last fully accepted boundary. If the history shows partial implementation or lacks acceptance evidence, inspect the working tree, recover the missing handoff if available, and verify outstanding items before advancing.
+- **Stage commits only.** Match the stage commit to its acceptance results and remaining issues. Check later commits and local changes for edits that invalidate those results. Recheck affected or unsupported items before advancing. If the history ends mid-stage, recover the handoff when available and finish the outstanding items. Resume from the last accepted boundary that still holds in this checkout.
 
 ## Dispatch the current stage
 
 1. Identify ready tasks from their blocking dependencies. For older plans, infer blockers and files to edit from the task text and current code. Where independence is unclear, run the tasks in sequence.
-2. Assign each task to an implementer subagent. Point it to the spec, stage and task file. Give it its files to edit, the result to deliver and the relevant [verification rules](verification.md#test-tiers). Reserve shared index updates, stage commits and delivery for the lead.
+2. Assign each task to an implementer subagent. Point it to the spec, stage, task file and [single-task implementation rules](development.md#tdd-and-implement). Pass its write scope, acceptance surface, test scope and Git instructions explicitly. In the shared checkout, workers return their diff and results to the lead. The lead owns stage records and authorized commits or delivery.
 3. Use the current checkout. Run ready tasks concurrently only when their write sets are disjoint, including shared tests and fixtures. Serialize tasks that touch the same file. If an implementer discovers it needs a file another task owns, have it report that before editing the file and reschedule the overlapping work. Create worktrees only on explicit request.
 4. Collect each task's changes, checks actually run, observed results and open issues. As blockers finish, dispatch newly ready tasks **in this stage**. If the host cannot launch subagents, report the limitation and offer the task pointers for a separate session.
 

@@ -26,8 +26,9 @@ Use a named command when the user requests it as the first argument, such as `$c
 ## Auto
 
 - A clear local change goes straight to the smallest verifiable patch. For a hard bug, flake, or performance regression, use `diagnosing-bugs` to create a repeatable failing signal, then fix and rerun it. Add `tdd` when the user asks or a real regression or material risk needs a test.
-- Grill a feature whose behavior is still open. If the user needs to try an interaction to decide, build a UI prototype and carry the decision into the spec. Get the user's confirmation on the spec.
-- Implement an agreed spec directly when it fits one session. When it needs stage acceptance or several sessions, use `to-plan`. A request to execute or continue the whole plan (e.g. “按整个 plan 执行”) takes the [whole-plan route](references/implement-plan.md).
+- For an open behavior or interaction decision, [grill the feature](references/development.md#repeat-and-grill) before writing the spec.
+- For an accepted spec, use `to-plan` if the work needs **either** stage acceptance **or** multiple sessions. Otherwise implement the spec directly. Execute or resume an existing whole plan (e.g. “按整个 plan 执行”) through the [whole-plan route](references/implement-plan.md).
+- When asked to hand off the current plan, [record the current stage and next action](references/implement-plan.md#leave-a-record) and return the handoff path. The receiving session resumes the work.
 - Route review, PR drafting, and prose edits to their commands. For a standalone question, answer from evidence at the requested scope.
 - For a retro after repeated rework, missed verification, or a recurring mistake, [record the lesson where it applies](references/portable-agent-guide.md#maintain-these-instructions).
 - Treat setup, dependency installation, and verification initialization as explicit actions. Follow the requested scope for tracker writes, commits, pushes, PR creation, and release. Resolve specialists by upstream skill name, including plugin-qualified copies. Respect explicit-invocation settings. If a specialist cannot run, use the local instructions for that command and report the fallback.
