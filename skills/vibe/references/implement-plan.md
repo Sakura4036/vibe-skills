@@ -6,7 +6,7 @@ Select the endpoint from the user’s instruction. “按整个 plan 执行” u
 
 ## Resume in a new session
 
-Read the plan first. Use the available record to locate the next piece of work.
+Read the plan first. If plan-to-PR delivery reached a push, PR creation or CI wait, [recover live PR state and checks](pr-ci-resume.md#recover-the-remote-state) before repeating work. Otherwise use the available stage record.
 
 - **Handoff during a stage.** Read the handoff and inspect the referenced edits, including uncommitted files. Resume at the first unfinished task or acceptance item. If the code is ready and the browser check is pending, start with the browser check.
 - **Handoff after acceptance.** Check that the accepted changes reached this checkout, including files that were untracked at handoff. Recover missing changes from the original checkout when available and verify the affected item. Keep results that still apply and continue with the next unfinished stage. After the final stage, check whether the recorded review covers the current changes, then resume any outstanding review or the requested delivery.

@@ -78,6 +78,8 @@ $vibe implement 按 plan 执行到 PR：docs/vibe/plans/2026-11-28-filter/00-ind
 
 阶段通过后，独立 reviewer 在最终候选提交上复验。主 agent 发布后从托管平台读回 PR，核对目标、来源分支、实际 head 和审查证据，再把 PR 链接交给你。你可以另加“发布前先和我确认测试仓库”，本地工作照常推进，到发布处等你确认。普通 `$vibe implement` 遇到阶段验收失败时仍按第一阶段约定停下。[完整交付规则](skills/vibe/references/plan-to-pr.md)
 
+PR 创建后，主 agent 会等待这次改动应跑的 CI，并记录检查名称、运行链接、实际版本和结果。换会话时可以输入 `$vibe implement 从交接记录继续这份 plan 到 PR，核对当前 head 和 CI 后交给我审查`。新会话会找回已有 PR，检查上次审查以后是否又有提交；head 有变化时重新核对受影响的验收项。详情见[PR 中断恢复与 CI](skills/vibe/references/pr-ci-resume.md)。
+
 ### 在临时项目里试一次
 
 从本仓库运行 `python3 skills/vibe/evals/plan_smoke.py prepare`，它会在本仓库忽略的 `tests/cases/` 下创建独立 Git 仓库并打印路径。后续测试和真实演练的仓库也放在这里。在那个目录开一个新会话。测试本地修改时，通过文件选择器引用本仓库的 `skills/vibe/SKILL.md`；测试已安装的版本时，直接输入：

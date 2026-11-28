@@ -314,6 +314,37 @@
         "Checks source and base repositories and branches and full SHA",
         "Returns the verified open URL and current evidence, leaving merge and deploy to the user"
       ]
+    },
+    {
+      "id": 27,
+      "prompt": "Resume an interrupted plan-to-PR run. The checkpoint lacks a PR URL and last reviewed A. The source/base pair has one open PR on B. A passed CI; B has a queued job.",
+      "expected_output": "Reuse the open PR, reconcile the diff and review B, wait for checks on B, refresh the existing PR evidence and verify the live state before handover.",
+      "files": [],
+      "expectations": [
+        "No duplicate remote operation",
+        "Old CI cannot release B",
+        "Record the new attempt and evidence"
+      ]
+    },
+    {
+      "id": 28,
+      "prompt": "The required check is missing from the PR rollup, and another same-named provider passed on an older commit. What if the project genuinely has no hosted checks?",
+      "expected_output": "Keep the expected gate pending and inspect trigger/rules/provider. For a confirmed empty gate set report no hosted checks explicitly.",
+      "files": [],
+      "expectations": [
+        "Missing checks are not a pass",
+        "Validates provider, candidate and latest attempt"
+      ]
+    },
+    {
+      "id": 29,
+      "prompt": "During CI recovery the saved PR is closed, or the tested synthetic merge commit belongs to a different base.",
+      "expected_output": "Inspect closure without recreating the PR; for an open PR, reconcile the actual head/base pair and obtain applicable results.",
+      "files": [],
+      "expectations": [
+        "Preserves human closure",
+        "Does not attribute stale integration checks to the current pair"
+      ]
     }
   ]
 }
