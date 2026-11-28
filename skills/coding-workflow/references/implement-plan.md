@@ -1,0 +1,38 @@
+# Implement a whole plan
+
+You are the lead agent. Read the plan index, the accepted spec it references, and the current stage. Each task file is a local ticket. Capture the starting Git ref and existing working-tree changes so the final reviewer can identify the plan's full diff. If you are resuming a plan, recover the original comparison point from the handoff or stage history.
+
+## Resume in a new session
+
+Read the plan first. Use the available record to locate the next piece of work.
+
+- **Handoff during a stage.** Read the handoff and inspect the referenced edits, including uncommitted files. Resume at the first unfinished task or acceptance item. If the code is ready and the browser check is pending, start with the browser check.
+- **Handoff after acceptance.** Match the accepted stage and its results to the plan. Continue with the next unfinished stage, or the outstanding review if it was the last stage.
+- **Stage commits only.** Match the commits to the plan's stages, acceptance results and remaining issues. Advance from the last fully accepted boundary. If the history shows partial implementation or lacks acceptance evidence, inspect the working tree, recover the missing handoff if available, and verify outstanding items before advancing.
+
+## Dispatch the current stage
+
+1. Identify ready tasks from their blocking dependencies. For older plans, infer blockers and files to edit from the task text and current code. Where independence is unclear, run the tasks in sequence.
+2. Assign each task to an implementer subagent. Point it to the spec, stage and task file. Give it its files to edit, the result to deliver and the relevant [verification rules](verification.md#test-tiers). Reserve shared index updates, stage commits and delivery for the lead.
+3. Use the current checkout. Run ready tasks concurrently only when their write sets are disjoint, including shared tests and fixtures. Serialize tasks that touch the same file. If an implementer discovers it needs a file another task owns, have it report that before editing the file and reschedule the overlapping work. Create worktrees only on explicit request.
+4. Collect each task's changes, checks actually run, observed results and open issues. As blockers finish, dispatch newly ready tasks **in this stage**. If the host cannot launch subagents, report the limitation and offer the task pointers for a separate session.
+
+## Accept the stage
+
+As lead, inspect the combined changes. For each acceptance item, match the expected outcome to evidence from the combined state. Reuse applicable results and run any missing or invalidated checks. A real-page criterion needs an observed action and visible result on the intended build. Expand coverage if the changes reached further than planned.
+
+When every item passes, record the boundary and proceed directly to the next stage. If an item fails or remains blocked, stop before the next stage and tell the user which result was expected, what happened, and what is needed. Bring any required spec change to the user for a decision.
+
+## Leave a record
+
+At each accepted boundary, record the stage, delivered behavior, actual acceptance results and outstanding issues. Use detailed stage commits when commits are authorized and chosen for the record. Otherwise write a handoff the next session can read and give its path. Link to the plan and evidence, identify the checkout and original review base, and name the next stage or pending review.
+
+You can hand off **mid-stage**. Settle or pause active assignments first. Use Matt's `handoff` when available, or write the handoff directly. Include the checkout, original review base, stage and task, edited paths, check results, outstanding acceptance items and the next action. A commit-only handover requires a fully accepted stage boundary.
+
+## Review the whole plan
+
+After the last stage passes, launch a fresh reviewer subagent. Give it the accepted spec, plan, original comparison point, scope of any pre-existing edits, and stage evidence. Have it use [code review](development.md#review-pr-and-unslop) on all plan changes, including committed, uncommitted and new files. Ask for findings tied to the intended behavior or repository standard.
+
+Assign confirmed findings to implementer subagents for fixes and regression coverage. Recheck affected acceptance items. Send the revised changes, test results and findings back to the reviewer. Close each finding when the reviewer confirms the fix or agrees with its evidence-based disposition. If a finding requires a spec change, ask the user. If an independent reviewer is unavailable, hand off the diff and evidence for review and mark it pending.
+
+Report the outcome and any remaining limitations. Follow the user's [PR and delivery instructions](development.md#review-pr-and-unslop).

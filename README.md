@@ -42,17 +42,29 @@ codex plugin add vibe-skills@vibe-skills
 | `$coding-workflow repeat` / `grill` | 核对理解，或讨论实质性的未决问题。 |
 | `$coding-workflow to-spec` / `to-plan` | 写入本地 `docs/vibe/specs/` 或分阶段的 `docs/vibe/plans/`。 |
 | `$coding-workflow create-verification` / `maintain-verification` | 建立或维护仓库级 `verify-*`，复用真实启动、测试和证据入口。 |
-| `$coding-workflow tdd` / `implement` / `review` | 使用 Matt 技能做测试驱动、实现或评审。 |
+| `$coding-workflow tdd` / `implement` / `review` | 做测试驱动、实现或评审。`implement` 可接单个 task、已确认的 spec 或整份本地 plan。 |
 | `$coding-workflow pr` / `unslop` | 按实际改动写 PR 描述，或在保留原意的前提下改写文字。 |
 | `$coding-workflow auto` | 按任务选最短流程。省略命令也是此模式。 |
 
 例如 `$coding-workflow 修复重试后旧响应覆盖已完成状态的问题，先别提交。`
 
+## 执行和续接整份 plan
+
+在目标项目中，把路径换成自己的计划索引即可。
+
+```text
+$coding-workflow implement 按整个 plan 执行 docs/vibe/plans/2026-11-28-filter/00-index.md
+```
+
+主 agent 读取 spec，按阶段派发 task。默认共享当前工作区，同阶段内没有依赖且改动文件互不重叠的 task 可以并行。子 agent 交回改动和测试结果，主 agent 核对整阶段的验收项，通过后继续。若真实页面验收未通过，或需要调整 spec，主 agent 会停下来说明情况。最后一个阶段通过后，独立 reviewer 审查整份改动，修复后再复查。
+
+换会话时仍用 `implement`。先给新 agent 计划索引；阶段中途再给 handoff 路径，让它接着完成待办或验收。若已在完整阶段边界留下详细提交，新 agent 可以根据 plan 和 commits 继续。Review 通过后，可让 agent 提交、推送并创建 PR。合并和部署分别由你明确指示。详见[整份 plan 执行规则](skills/coding-workflow/references/implement-plan.md)。
+
 ## 上游分工
 
 | 任务 | 工作流如何选择 |
 | --- | --- |
-| 澄清、排错、TDD、实现、评审、PR | 使用 Matt 的对应技能。一次 TDD 只用 Matt 的版本。 |
+| 澄清、排错、TDD、实现、评审、PR | 使用 Matt 的对应技能。整份 plan 借鉴 Matt 的 `implement-spec`，按本地 task、共享工作区和阶段验收规则调度。 |
 | 规格与计划 | 规格可复用 Matt `to-spec` 的用户故事和测试边界。默认交付到本地 Markdown，计划按可独立验证的阶段组织。 |
 | 项目验证 | 调用 pstack 的 `create-verification-skill` 或 `maintain-verification-skill`。针对改动时复验受影响的功能，明确要求全量审计时逐项验证。 |
 | 文字与影响分析 | `unslop` 使用 pstack 原版。评审涉及共享契约时追踪实际调用方；明确要求影响分析且已安装时可用 `blast-radius`。 |

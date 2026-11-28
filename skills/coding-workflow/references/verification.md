@@ -13,6 +13,8 @@ Use the project's existing verification skill and test selection rules first. Lo
 
 Match the tier to the guarantee and the repository's names. Prefer existing coverage, adding the smallest missing regression or critical contract check where needed. Assert observable results, rejections, and necessary side effects. Verify actual collection and execution. Report identified target, result, evidence, and blocked or skipped layers separately.
 
+A focused unit test can establish a change confined to a filter function. If the change reaches page interactions, visible state, or frontend/backend behavior, drive the real page and check what the user sees. Extend verification when the actual edits reach beyond the planned scope.
+
 ## Create verification
 
 Use pstack's [create-verification-skill](https://github.com/cursor/plugins/tree/main/pstack/skills/create-verification-skill) for the launch, doctor, drive, evidence, and cleanup recipes. Use the feature-map example shipped with that skill.

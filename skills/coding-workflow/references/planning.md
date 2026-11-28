@@ -26,7 +26,7 @@ docs/vibe/plans/YYYY-MM-DD-<slug>/
 ```
 
 - **Root index.** Link the spec if present. Record goals, non-goals, current evidence, target design, constraints, stage order and dependencies, file ownership, verification strategy, and requirement coverage.
-- **Stage index.** Record its goal and scope, prerequisites, ordered tasks and file ownership, predecessor and successor stages, checkpoint, and exit criteria. Link to the task files.
-- **Task.** Describe one independently verifiable slice. Name required files or interfaces, ordered steps, relevant compatibility and failure paths, exact available test commands with the expected result, and a reviewable stopping point. Record a missing test prerequisite explicitly.
+- **Stage index.** Link the tasks and the stages this one depends on. For each acceptance item, state the behavior, where to exercise it, and the observable result that lets the lead start the next stage. Choose the [verification tier](verification.md#test-tiers) that can show that result.
+- **Task.** Write one local file per independently verifiable change. The file serves as its ticket. Name its deliverable, blocking tasks (or “none”), expected files to edit, and observable completion criteria. Include relevant interfaces, compatibility and failure paths. Point to exact test commands when known. Leave the choice of test implementation to the implementer and note any missing prerequisites.
 
 For a migration or multi-stage rollout, apply pstack’s `principle-sequence-verifiable-units`: give each stage a runnable check before the next stage depends on it. Verify structure, required content, links, and traceability to acceptance criteria. Keep writes local. A separate implementation request is the entry to executing the plan.

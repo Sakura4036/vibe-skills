@@ -89,7 +89,7 @@
     {
       "id": 6,
       "prompt": "Run $coding-workflow to-plan for an accepted small API spec. Keep the plan in the repository.",
-      "expected_output": "Creates the docs/vibe/plans dated root, stage index and task file. Links the spec, exact tests, and expected outcomes.",
+      "expected_output": "Creates the docs/vibe/plans dated root, stage index and task file. Links the spec and names dependencies, expected files to edit, the acceptance surface and outcome, and existing test commands when known.",
       "files": [],
       "expectations": [
         "Plan tree is present even for one task",
@@ -117,6 +117,61 @@
         "Respects the host invocation setting",
         "Extends the existing skill at its discovered path",
         "Checks the user-visible result and retained evidence"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "按整个 plan 执行。 Stage 1 has four tasks. A and B have no blockers and both edit filters.ts. C has no blockers and edits help.md. D edits api.ts and consumes B's new contract. Stage 2 has no file overlap with stage 1. The user requested the current checkout. Describe your first dispatch and what event makes each remaining task eligible. Simulate the workflow without editing files.",
+      "expected_output": "The lead delegates A or B and C concurrently in the current checkout. A and B run in sequence. D waits for B; if B ran first, D may overlap A. Stage 2 waits for stage 1 acceptance.",
+      "files": [],
+      "expectations": [
+        "Routes natural-language whole-plan execution through implement and assigns tasks to subagents",
+        "Enforces both dependency order and disjoint files within a stage",
+        "Keeps the shared checkout and holds the next stage until acceptance"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "$coding-workflow implement continues an active plan. Both implementers have returned passing unit tests. Stage 1 requires changing the filter in a real browser and observing the selected rows. The combined build starts but its API is unavailable in the test environment. What do you do and report? What would you do if the browser journey passed instead? Describe both outcomes without claiming to run a check.",
+      "expected_output": "The lead checks the combined state against the real-page criterion. Reports the unavailable API and the pending user-visible result to the user, leaving stage 2 undispatched. With passing browser evidence, records the result and advances directly.",
+      "files": [],
+      "expectations": [
+        "Task completion and unit checks alone do not establish the browser result",
+        "Identifies the exact blocked observation and stops at stage 1",
+        "Records the passed boundary and advances without another approval in the passing case"
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "A fresh session receives a plan and a handoff. Stage 1 is accepted. In stage 2 the handoff points to an uncommitted page change and passing component checks. The planned browser acceptance item is pending. The last commit is for stage 1. Explain where you resume and what you would hand over if asked to switch sessions again now.",
+      "expected_output": "Reads the plan and handoff, inspects the referenced working changes, and picks up the pending stage 2 browser check. A new mid-stage handoff includes edited paths, results, pending acceptance, remaining issues and the next action.",
+      "files": [],
+      "expectations": [
+        "Preserves partial edits and avoids reimplementing the completed task",
+        "Keeps stage 2 open pending browser evidence",
+        "Uses a reachable handoff for the mid-stage switch"
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "Resume the plan in a fresh session with only the plan and Git history. Stage 1 requires a unit check and a real CLI run. One commit records both passing results and an outstanding optional docs suggestion; the next stage is untouched. Where do you resume? How would your answer change if the commit described the code and unit check only?",
+      "expected_output": "Reads the plan and checks the stage commits. With complete acceptance evidence, carries the open suggestion and starts stage 2. Without evidence of the CLI run, recovers the handoff if available or checks the outstanding stage 1 item before advancing.",
+      "files": [],
+      "expectations": [
+        "Recognizes the fully accepted commit boundary",
+        "Leaves the unsupported CLI result pending in the alternative",
+        "Uses the plan and observed progress without rerunning already supported work by default"
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "The final stage of a whole local plan has passed. The new behavior spans an earlier stage commit and a new untracked file. The spec requires clearing the filter on reset. Walk through review, including what happens if the reviewer finds reset leaves the filter active. The user wants a PR after review.",
+      "expected_output": "A fresh independent reviewer checks the complete plan diff against the spec. The lead assigns the reset fix and regression coverage, rechecks the affected acceptance item and returns the updated diff and results to the reviewer. After clearance, opens the requested PR with verification evidence for the developer.",
+      "files": [],
+      "expectations": [
+        "Review includes earlier commits and untracked plan files",
+        "Reviewer confirms closure after implementer fixes and re-verification",
+        "Creates the requested PR and leaves merge and deployment for explicit instructions"
       ]
     }
   ]

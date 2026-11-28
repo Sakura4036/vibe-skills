@@ -52,4 +52,4 @@ Use the cheapest tier that can observe the actual behavior. Map these tiers to t
 
 ## Maintain these instructions
 
-Keep repository-wide rules here and link to area guides with a trigger such as schema changes, test fixtures, or release steps. Keep each rule in one place. Put mechanically checkable constraints in the repository's existing lint or CI gates and point to those gates here.
+After repeated rework, a missed check, or a recurring mistake, run a retro. Keep the root `AGENTS.md` short. Link to detailed project rules, lessons and architecture decisions under `docs/agents/` (or the project's established equivalent) with a cue for when to read each one. Turn a reproducible miss into a test or verification step. Carry lessons that apply across projects back to `vibe-skills`.

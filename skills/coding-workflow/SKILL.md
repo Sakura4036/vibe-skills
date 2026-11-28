@@ -1,6 +1,6 @@
 ---
 name: coding-workflow
-description: "Use my coding workflow to prepare repositories, clarify a task, plan changes, implement features or bug fixes, verify behavior, review a diff, or polish prose. Accepts setup, repeat, grill, to-spec, to-plan, create-verification, maintain-verification, tdd, implement, pr, review, unslop, and auto as commands after the skill name. With no command, choose the shortest workflow that fits the request."
+description: "Use my coding workflow to prepare a repo, clarify or plan a change, implement a task, run or resume a whole staged plan, verify behavior, review a diff, write a PR, or polish prose. Accepts setup, repeat, grill, to-spec, to-plan, create-verification, maintain-verification, tdd, implement, pr, review, unslop, and auto."
 ---
 
 # Coding workflow
@@ -17,7 +17,7 @@ Use a named command when the user requests it as the first argument, such as `$c
 | `create-verification` | [Create or complete a repository-local verification skill](references/verification.md#create-verification). |
 | `maintain-verification` | [Check and update affected verification instructions or helpers](references/verification.md#maintain-verification). |
 | `tdd` | [Use Matt's `tdd` with the project's verification skill and test tiers](references/development.md#tdd-and-implement). |
-| `implement` | [Use Matt's `implement` for an agreed change](references/development.md#tdd-and-implement). |
+| `implement` | [Implement one task or an agreed spec](references/development.md#tdd-and-implement). For a whole local plan, [run or resume it stage by stage](references/implement-plan.md). |
 | `pr` | [Use Matt's `pr` to draft the description](references/development.md#review-pr-and-unslop). |
 | `review` | [Use Matt's `code-review` to check standards and intent](references/development.md#review-pr-and-unslop). |
 | `unslop` | [Edit prose with pstack's `unslop`](references/development.md#review-pr-and-unslop). |
@@ -26,8 +26,10 @@ Use a named command when the user requests it as the first argument, such as `$c
 ## Auto
 
 - A clear local change goes straight to the smallest verifiable patch. For a hard bug, flake, or performance regression, use `diagnosing-bugs` to create a repeatable failing signal, then fix and rerun it. Add `tdd` when the user asks or a real regression or material risk needs a test.
-- A design question with material open decisions can use `grill`. An agreed multi-step change can use `implement` and a short checked plan. Write spec or plan files when the task or local workflow calls for them.
+- Grill a feature whose behavior is still open. If the user needs to try an interaction to decide, build a UI prototype and carry the decision into the spec. Get the user's confirmation on the spec.
+- Implement an agreed spec directly when it fits one session. When it needs stage acceptance or several sessions, use `to-plan`. A request to execute or continue the whole plan (e.g. “按整个 plan 执行”) takes the [whole-plan route](references/implement-plan.md).
 - Route review, PR drafting, and prose edits to their commands. For a standalone question, answer from evidence at the requested scope.
+- For a retro after repeated rework, missed verification, or a recurring mistake, [record the lesson where it applies](references/portable-agent-guide.md#maintain-these-instructions).
 - Treat setup, dependency installation, and verification initialization as explicit actions. Follow the requested scope for tracker writes, commits, pushes, PR creation, and release. Resolve specialists by upstream skill name, including plugin-qualified copies. Respect explicit-invocation settings. If a specialist cannot run, use the local instructions for that command and report the fallback.
 
 ## Before changing a project
