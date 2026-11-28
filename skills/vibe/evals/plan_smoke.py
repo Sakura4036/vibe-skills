@@ -48,8 +48,15 @@ def git(repo, *args):
     return subprocess.check_output(["git", *args], cwd=repo, text=True).strip()
 
 
-def prepare():
-    repo = Path(tempfile.mkdtemp(prefix="vibe-plan-smoke-"))
+def prepare(parent=None):
+    script = Path(__file__).resolve()
+    source_root = script.parents[3]
+    if parent is None and script == source_root / "skills/vibe/evals/plan_smoke.py":
+        if (source_root / ".codex-plugin/plugin.json").is_file():
+            parent = source_root / "tests/cases"
+    if parent is not None:
+        parent.mkdir(parents=True, exist_ok=True)
+    repo = Path(tempfile.mkdtemp(prefix="vibe-plan-smoke-", dir=parent)).resolve()
     for name, content in FILES.items():
         path = repo / name
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -94,10 +101,11 @@ def check(repo):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("prepare", help="create a temporary Git repo and print its path")
+    prepare_cmd = commands.add_parser("prepare", help="create a temporary Git repo and print its path")
+    prepare_cmd.add_argument("--parent", type=Path, help="directory to hold the new case")
     commands.add_parser("check", help="check a completed exercise").add_argument("repo", type=Path)
     options = parser.parse_args()
     if options.command == "prepare":
-        prepare()
+        prepare(options.parent)
     else:
         check(options.repo)

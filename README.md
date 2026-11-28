@@ -68,9 +68,19 @@ $vibe implement 按整个 plan 执行 docs/vibe/plans/2026-11-28-filter/00-index
 
 换会话时仍用 `implement`。先给新 agent 计划索引；阶段中途再给 handoff 路径，让它接着完成待办或验收。若已在完整阶段边界留下详细提交，新 agent 可以根据 plan 和 commits 继续。Review 通过后，可让 agent 提交、推送并创建 PR。合并和部署分别由你明确指示。详见[整份 plan 执行规则](skills/vibe/references/implement-plan.md)。
 
+### 按 plan 执行到 PR
+
+```text
+$vibe implement 按 plan 执行到 PR：docs/vibe/plans/2026-11-28-filter/00-index.md，目标分支 main。
+```
+
+这句话同时授权本次计划的提交、推送和创建或更新 PR。主 agent 开工前核对目标仓库、分支、验证环境及发布权限。验收发现明确缺陷时，派修并重验当前阶段；环境阻塞时尝试已授权的恢复。需要改 spec、补权限或反复失败且没有新线索时，再找你决定。
+
+阶段通过后，独立 reviewer 在最终候选提交上复验。主 agent 发布后从托管平台读回 PR，核对目标、来源分支、实际 head 和审查证据，再把 PR 链接交给你。你可以另加“发布前先和我确认测试仓库”，本地工作照常推进，到发布处等你确认。普通 `$vibe implement` 遇到阶段验收失败时仍按第一阶段约定停下。[完整交付规则](skills/vibe/references/plan-to-pr.md)
+
 ### 在临时项目里试一次
 
-从本仓库运行 `python3 skills/vibe/evals/plan_smoke.py prepare`，它会打印一个临时 Git 仓库的路径。在那个目录开一个新会话。测试本地修改时，通过文件选择器引用本仓库的 `skills/vibe/SKILL.md`；测试已安装的版本时，直接输入：
+从本仓库运行 `python3 skills/vibe/evals/plan_smoke.py prepare`，它会在本仓库忽略的 `tests/cases/` 下创建独立 Git 仓库并打印路径。后续测试和真实演练的仓库也放在这里。在那个目录开一个新会话。测试本地修改时，通过文件选择器引用本仓库的 `skills/vibe/SKILL.md`；测试已安装的版本时，直接输入：
 
 ```text
 $vibe implement 按整个 plan 执行 plan/00-index.md，不提交、不推送、不开 PR。

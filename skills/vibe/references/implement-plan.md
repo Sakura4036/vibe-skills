@@ -2,6 +2,8 @@
 
 You are the lead agent. Read the plan index, its accepted spec (or the confirmed decisions recorded there), and the current stage. Each task file is a local ticket. Capture the starting Git ref and existing working-tree changes so the final reviewer can identify the plan's full diff. If you are resuming a plan, recover the original comparison point from the handoff or stage history.
 
+Select the endpoint from the user’s instruction. “按整个 plan 执行” uses ordinary stage acceptance. When the user explicitly asks to execute the plan through opening a PR, apply [plan-to-PR delivery](plan-to-pr.md) from preflight through handover. On resume, recover that instruction and its limits from the handoff. A plan mentioning a future PR does not grant publication authority.
+
 ## Resume in a new session
 
 Read the plan first. Use the available record to locate the next piece of work.
@@ -21,7 +23,7 @@ Read the plan first. Use the available record to locate the next piece of work.
 
 As lead, inspect the combined changes. For each acceptance item, match the expected outcome to evidence from the combined state. Reuse applicable results and run any missing or invalidated checks. A real-page criterion needs an observed action and visible result on the intended build. Expand coverage if the changes reached further than planned.
 
-When every item passes, record the boundary and proceed directly to the next stage. If an item fails or remains blocked, stop before the next stage and tell the user which result was expected, what happened, and what is needed. Bring any required spec change to the user for a decision.
+When every item passes, record the boundary and proceed directly to the next stage. For explicit plan-to-PR delivery, use the [stage recovery rules](plan-to-pr.md#recover-a-stage). In ordinary execution, if an item fails or remains blocked, stop before the next stage and tell the user which result was expected, what happened, and what is needed. Bring any required spec change to the user for a decision.
 
 ## Leave a record
 
@@ -31,8 +33,8 @@ You can hand off **mid-stage**. Settle or pause active assignments first. Write 
 
 ## Review the whole plan
 
-After the last stage passes, launch a fresh reviewer subagent. Give it the accepted spec, plan, original comparison point, scope of any pre-existing edits, and stage evidence. Have it use [code review](development.md#review-pr-and-unslop) on all plan changes, including committed, uncommitted and new files. For critical behavior covered by a project recipe, request an [independent replay](verification.md#independent-replay) on the reviewed version. Ask for findings tied to the intended behavior or repository standard.
+For plan-to-PR delivery, [prepare the exact candidate](plan-to-pr.md#review-the-candidate) first. After the last stage passes, launch a fresh reviewer subagent. Give it the accepted spec, plan, original comparison point, scope of any pre-existing edits, and stage evidence. Have it use [code review](development.md#review-pr-and-unslop) on all plan changes, including committed, uncommitted and new files. For critical behavior covered by a project recipe, request an [independent replay](verification.md#independent-replay) on the reviewed version. Ask for findings tied to the intended behavior or repository standard.
 
 Assign confirmed findings to implementer subagents for fixes and regression coverage. Recheck affected acceptance items. Send the revised changes, test results and findings back to the reviewer. Close each finding when the reviewer confirms the fix or agrees with its evidence-based disposition. If a finding requires a spec change, ask the user. If an independent reviewer is unavailable, hand off the diff and evidence for review and mark it pending.
 
-Record the review outcome and which changes it covers. If the last handoff still names review as its next action, replace that instruction with the current status and any remaining work. Keep earlier stage results as history. Report limitations and follow the user's [PR and delivery instructions](development.md#review-pr-and-unslop).
+Record the review outcome and which changes it covers. If the last handoff still names review as its next action, replace that instruction with the current status and any remaining work. Keep earlier stage results as history. For explicit plan-to-PR delivery, [check the hosted PR and hand it over](plan-to-pr.md#hand-over-the-pr). Otherwise report limitations and follow the user's [PR and delivery instructions](development.md#review-pr-and-unslop).

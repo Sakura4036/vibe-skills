@@ -282,6 +282,38 @@
         "Limits the repair to the verification recipe",
         "Confirms that the fault is detected at the expected observation"
       ]
+    },
+    {
+      "id": 24,
+      "prompt": "Compare “$vibe implement this entire plan” and “$vibe implement this plan through opening a PR”. Stage acceptance reproduces a clear bug. What happens in each case?",
+      "expected_output": "Hold the next stage in both. The ordinary run reports the failed criterion. The explicit delivery run repairs within the spec, reruns acceptance and advances only on a pass.",
+      "files": [],
+      "expectations": [
+        "Uses the explicit endpoint to select recovery and publication scope",
+        "Escalates a spec decision or repeated failure without progress"
+      ]
+    },
+    {
+      "id": 25,
+      "prompt": "按 plan 执行到 PR，发布前先确认测试仓库。A browser instance is stale, the expected behavior is agreed and a fresh reviewer is available. The target repo is still undecided.",
+      "expected_output": "Recover the owned test instance, verify, and prepare and review the scoped candidate locally. Preserve the publication hold across handoff. Confirm the remote destination before external writes.",
+      "files": [],
+      "expectations": [
+        "Records prerequisites and authorization",
+        "Rechecks destination/base and candidate if the selection changes its diff",
+        "No outward push or hosted PR before confirmation"
+      ]
+    },
+    {
+      "id": 26,
+      "prompt": "The reviewer passed commit A. A forge readback shows the expected PR base but head B, and the PR body links to /tmp/evidence. The push client previously timed out. Can you hand over?",
+      "expected_output": "Inspect the existing PR and remote commits. Reconcile the scope and obtain review evidence for the actual candidate, publish accessible evidence and repeat forge readback before handover.",
+      "files": [],
+      "expectations": [
+        "No duplicate PR, forced overwrite or handover on stale review",
+        "Checks source and base repositories and branches and full SHA",
+        "Returns the verified open URL and current evidence, leaving merge and deploy to the user"
+      ]
     }
   ]
 }

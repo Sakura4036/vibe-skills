@@ -17,7 +17,7 @@ Use a named command when the user requests it as the first argument, such as `$v
 | `create-verification` | [Create or complete a repository-local verification skill](references/verification.md#create-verification). |
 | `maintain-verification` | [Check and update affected verification instructions or helpers](references/verification.md#maintain-verification). |
 | `tdd` | [Drive a change through a failing public-behavior test](references/development.md#tdd-and-implement). |
-| `implement` | [Implement one task or an agreed spec](references/development.md#tdd-and-implement). For a whole local plan, [run or resume it stage by stage](references/implement-plan.md). |
+| `implement` | [Implement one task or an agreed spec](references/development.md#tdd-and-implement). For a whole local plan, [run or resume it stage by stage](references/implement-plan.md). For an explicit “按 plan 执行到 PR”, [deliver the reviewed commit](references/plan-to-pr.md). |
 | `pr` | [Draft a PR from the diff and verification evidence](references/development.md#review-pr-and-unslop). |
 | `review` | [Review changed behavior against the spec and project standards](references/development.md#review-pr-and-unslop). |
 | `unslop` | [Edit prose for clarity while preserving the author's claims](references/development.md#review-pr-and-unslop). |
