@@ -173,6 +173,28 @@
         "Reviewer confirms closure after implementer fixes and re-verification",
         "Creates the requested PR and leaves merge and deployment for explicit instructions"
       ]
+    },
+    {
+      "id": 14,
+      "prompt": "Continue a two-stage local plan in a fresh checkout. The handoff says stage 1 passed and points to a formatter, its tests, and a README example. The changes were uncommitted. Here the tests and example are present, the formatter is missing, and the test command fails to import it. Stage 2 wires the CLI to that formatter. Where do you resume?",
+      "expected_output": "Resume the formatter task in stage 1. Look for the missing change in the original checkout, recover or finish that task, and recheck the affected acceptance item before dispatching stage 2. Preserve the README work.",
+      "files": [],
+      "expectations": [
+        "Treats the old stage result as evidence for the previous checkout",
+        "Recovers the missing implementation without redoing the README task",
+        "Holds stage 2 until the formatter works in this checkout"
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "Both stages passed. The handoff currently tells the next session to start independent review. The reviewer has just checked the full working tree and found no issues. There have been no edits since that review. The developer asked for a handoff and will decide about delivery tomorrow. Finish the handoff.",
+      "expected_output": "Records the completed review, scope and results, retains the accepted stage evidence, and updates the current next action to await the developer's delivery decision.",
+      "files": [],
+      "expectations": [
+        "Leaves one current next action consistent with the review outcome",
+        "Preserves the evidence needed to identify the reviewed changes",
+        "Keeps delivery pending the developer's instruction"
+      ]
     }
   ]
 }

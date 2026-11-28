@@ -7,7 +7,7 @@ You are the lead agent. Read the plan index, the accepted spec it references, an
 Read the plan first. Use the available record to locate the next piece of work.
 
 - **Handoff during a stage.** Read the handoff and inspect the referenced edits, including uncommitted files. Resume at the first unfinished task or acceptance item. If the code is ready and the browser check is pending, start with the browser check.
-- **Handoff after acceptance.** Match the accepted stage and its results to the plan. Continue with the next unfinished stage, or the outstanding review if it was the last stage.
+- **Handoff after acceptance.** Check that the accepted changes reached this checkout, including files that were untracked at handoff. Recover missing changes from the original checkout when available and verify the affected item. Keep results that still apply and continue with the next unfinished stage. After the final stage, check whether the recorded review covers the current changes, then resume any outstanding review or the requested delivery.
 - **Stage commits only.** Match the commits to the plan's stages, acceptance results and remaining issues. Advance from the last fully accepted boundary. If the history shows partial implementation or lacks acceptance evidence, inspect the working tree, recover the missing handoff if available, and verify outstanding items before advancing.
 
 ## Dispatch the current stage
@@ -35,4 +35,4 @@ After the last stage passes, launch a fresh reviewer subagent. Give it the accep
 
 Assign confirmed findings to implementer subagents for fixes and regression coverage. Recheck affected acceptance items. Send the revised changes, test results and findings back to the reviewer. Close each finding when the reviewer confirms the fix or agrees with its evidence-based disposition. If a finding requires a spec change, ask the user. If an independent reviewer is unavailable, hand off the diff and evidence for review and mark it pending.
 
-Report the outcome and any remaining limitations. Follow the user's [PR and delivery instructions](development.md#review-pr-and-unslop).
+Record the review outcome and which changes it covers. If the last handoff still names review as its next action, replace that instruction with the current status and any remaining work. Keep earlier stage results as history. Report limitations and follow the user's [PR and delivery instructions](development.md#review-pr-and-unslop).

@@ -60,6 +60,16 @@ $coding-workflow implement 按整个 plan 执行 docs/vibe/plans/2026-11-28-filt
 
 换会话时仍用 `implement`。先给新 agent 计划索引；阶段中途再给 handoff 路径，让它接着完成待办或验收。若已在完整阶段边界留下详细提交，新 agent 可以根据 plan 和 commits 继续。Review 通过后，可让 agent 提交、推送并创建 PR。合并和部署分别由你明确指示。详见[整份 plan 执行规则](skills/coding-workflow/references/implement-plan.md)。
 
+### 在临时项目里试一次
+
+从本仓库运行 `python3 skills/coding-workflow/evals/plan_smoke.py prepare`，它会打印一个临时 Git 仓库的路径。在那个目录开一个新会话。测试本地修改时，通过文件选择器引用本仓库的 `skills/coding-workflow/SKILL.md`；测试已安装的版本时，直接输入：
+
+```text
+$coding-workflow implement 按整个 plan 执行 plan/00-index.md，不提交、不推送、不开 PR。
+```
+
+完成后回到本仓库，运行 `python3 skills/coding-workflow/evals/plan_smoke.py check <临时仓库路径>`。它会实际调用 CLI，检查输出、已有的 README 改动和 Git 提交。要验证调度过程，再查看会话里的子任务派发、两阶段验收和独立 reviewer 的结论。[演练脚本](skills/coding-workflow/evals/plan_smoke.py)
+
 ## 上游分工
 
 | 任务 | 工作流如何选择 |
