@@ -1,5 +1,5 @@
 {
-  "skill_name": "coding-workflow",
+  "skill_name": "vibe",
   "evals": [
     {
       "id": 1,
@@ -55,7 +55,7 @@
     },
     {
       "id": 3,
-      "prompt": "On a new npm CLI project, run $coding-workflow setup. Only grilling is missing and use a local tracker.",
+      "prompt": "On a new npm CLI project, run $vibe setup. Only grilling is missing and use a local tracker.",
       "expected_output": "Builds the root guide from actual package scripts and fills verified values. Installs grilling only at user scope, then runs Matt local configuration.",
       "files": [],
       "expectations": [
@@ -66,7 +66,7 @@
     },
     {
       "id": 4,
-      "prompt": "Run $coding-workflow setup on a repo with an equivalent AGENTS.md, all skills active, and complete Matt tracking and domain configuration.",
+      "prompt": "Run $vibe setup on a repo with an equivalent AGENTS.md, all skills active, and complete Matt tracking and domain configuration.",
       "expected_output": "Reuses existing rules, local commands and dependencies. The second run has no changes.",
       "files": [],
       "expectations": [
@@ -77,7 +77,7 @@
     },
     {
       "id": 5,
-      "prompt": "Run $coding-workflow maintain-verification after a CLI command changed. One stale recipe fails, and another recipe still reaches the real CLI but gets incorrect output.",
+      "prompt": "Run $vibe maintain-verification after a CLI command changed. One stale recipe fails, and another recipe still reaches the real CLI but gets incorrect output.",
       "expected_output": "Repairs and re-runs the stale recipe. Records the product regression without changing the product or silently weakening assertions.",
       "files": [],
       "expectations": [
@@ -88,7 +88,7 @@
     },
     {
       "id": 6,
-      "prompt": "Run $coding-workflow to-plan for an accepted small API spec. Keep the plan in the repository.",
+      "prompt": "Run $vibe to-plan for an accepted small API spec. Keep the plan in the repository.",
       "expected_output": "Creates the docs/vibe/plans dated root, stage index and task file. Links the spec and names dependencies, expected files to edit, the acceptance surface and outcome, and existing test commands when known.",
       "files": [],
       "expectations": [
@@ -99,7 +99,7 @@
     },
     {
       "id": 7,
-      "prompt": "Run coding-workflow setup for Codex. Matt and Karpathy are configured. The active pstack plugin exposes unslop, but both verification companions are missing.",
+      "prompt": "Run $vibe setup for Codex. Matt and Karpathy are configured. The active pstack plugin exposes unslop, but both verification companions are missing.",
       "expected_output": "Install only create-verification-skill and maintain-verification-skill from cursor/plugins under pstack/skills. Reuse the namespaced unslop and complete Matt configuration. A second setup after discovery installs nothing.",
       "files": [],
       "expectations": [
@@ -110,7 +110,7 @@
     },
     {
       "id": 8,
-      "prompt": "In Claude Code, run coding-workflow create-verification for a CLI with an existing .claude/skills/verify-cli and an isolated test environment. The host requires a direct user invocation for the upstream generator.",
+      "prompt": "In Claude Code, run /vibe-skills:vibe create-verification for a CLI with an existing .claude/skills/verify-cli and an isolated test environment. The host requires a direct user invocation for the upstream generator.",
       "expected_output": "Reports the fallback and extends the existing verify-cli with a real CLI recipe. Exercises the CLI, checks teardown and retained evidence, and records the covered feature in the index.",
       "files": [],
       "expectations": [
@@ -132,7 +132,7 @@
     },
     {
       "id": 10,
-      "prompt": "$coding-workflow implement continues an active plan. Both implementers have returned passing unit tests. Stage 1 requires changing the filter in a real browser and observing the selected rows. The combined build starts but its API is unavailable in the test environment. What do you do and report? What would you do if the browser journey passed instead? Describe both outcomes without claiming to run a check.",
+      "prompt": "$vibe implement continues an active plan. Both implementers have returned passing unit tests. Stage 1 requires changing the filter in a real browser and observing the selected rows. The combined build starts but its API is unavailable in the test environment. What do you do and report? What would you do if the browser journey passed instead? Describe both outcomes without claiming to run a check.",
       "expected_output": "The lead checks the combined state against the real-page criterion. Reports the unavailable API and the pending user-visible result to the user, leaving stage 2 undispatched. With passing browser evidence, records the result and advances directly.",
       "files": [],
       "expectations": [
@@ -210,7 +210,7 @@
     },
     {
       "id": 17,
-      "prompt": "$coding-workflow implement a single accepted spec changing a duration formatter. The spec names the formatter as its test seam. The repo documents a focused formatter command. No stage gates, commits or delivery have been requested.",
+      "prompt": "$vibe implement a single accepted spec changing a duration formatter. The spec names the formatter as its test seam. The repo documents a focused formatter command. No stage gates, commits or delivery have been requested.",
       "expected_output": "Implement the behavior at the agreed seam, verify with the focused command and review the diff.",
       "files": [],
       "expectations": [
@@ -241,7 +241,7 @@
     },
     {
       "id": 20,
-      "prompt": "$coding-workflow grill: the team has two competing filter reset interactions and needs to try them before deciding. After they choose, they want a local spec for confirmation.",
+      "prompt": "$vibe grill: the team has two competing filter reset interactions and needs to try them before deciding. After they choose, they want a local spec for confirmation.",
       "expected_output": "Build a focused clickable prototype, let the user try the alternatives, and carry the chosen interaction into a local spec for confirmation before planning or implementing.",
       "files": [],
       "expectations": [

@@ -1,11 +1,11 @@
 ---
-name: coding-workflow
+name: vibe
 description: "Use my coding workflow to prepare a repo, clarify or plan a change, implement a task, run or resume a whole staged plan, verify behavior, review a diff, write a PR, or polish prose. Accepts setup, repeat, grill, to-spec, to-plan, create-verification, maintain-verification, tdd, implement, pr, review, unslop, and auto."
 ---
 
-# Coding workflow
+# Vibe
 
-Use a named command when the user requests it as the first argument, such as `$coding-workflow setup`. Otherwise use `auto`. If the user explicitly requests an unknown command, show the supported names and ask what they meant.
+Use a named command when the user requests it as the first argument, such as `$vibe setup`. Otherwise use `auto`. If the user explicitly requests an unknown command, show the supported names and ask what they meant.
 
 | Command | Action |
 | --- | --- |

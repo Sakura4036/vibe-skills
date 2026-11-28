@@ -59,10 +59,10 @@ Review 通过后，我通常会让 agent 提交、推送、创建 PR。PR 写清
 
 | 优先级 | 要核对的行为 | 技能入口与验证 |
 | --- | --- | --- |
-| P1 · 执行范围 | 单个 task 沿已确认的验收入口修改和验证。整份 plan 将文件归属、验收面、测试和 Git 范围交给子 agent，主 agent 决定阶段放行。 | [单项实现](../skills/coding-workflow/references/development.md#tdd-and-implement) · [整份 plan](../skills/coding-workflow/references/implement-plan.md) · [可执行的 CLI 演练](../skills/coding-workflow/evals/plan_smoke.py) |
-| P1 · 验收与续接 | 单测通过后仍需完成 plan 指定的真实页面验收。中途交接保留待验项；完整阶段提交可作为接续点。只要求 handoff 时，写完交接即交回控制。 | [验收证据](../skills/coding-workflow/references/verification.md#test-tiers) · [交接与恢复](../skills/coding-workflow/references/implement-plan.md#resume-in-a-new-session) |
-| P1 · 需求与计划 | 需要阶段验收就拆 plan，即使一个会话能做完。计划及其 task 中的行为验收均能追溯到已确认的决定。待确认的交互通过可操作原型解决，spec 由开发者确认。 | [路由](../skills/coding-workflow/SKILL.md#auto) · [需求澄清](../skills/coding-workflow/references/development.md#repeat-and-grill) · [spec 和 plan](../skills/coding-workflow/references/planning.md) |
-| P1 · 审查与交付 | 独立 reviewer 复查修复；另开会话可直接修复明确问题；其他模型的意见逐条与 spec 核对。PR 包含改动和验证证据，合并和部署由开发者分别授权。 | [审查与 PR](../skills/coding-workflow/references/development.md#review-pr-and-unslop) |
-| P2 · 项目知识 | setup 和 retro 都保持根指引简短。项目规则、历史经验和决策按需链接，重复且可复现的问题进入验证，跨项目经验再进入 vibe-skills。 | [setup](../skills/coding-workflow/references/setup.md) · [项目指引](../skills/coding-workflow/references/portable-agent-guide.md#maintain-these-instructions) |
+| P1 · 执行范围 | 单个 task 沿已确认的验收入口修改和验证。整份 plan 将文件归属、验收面、测试和 Git 范围交给子 agent，主 agent 决定阶段放行。 | [单项实现](../skills/vibe/references/development.md#tdd-and-implement) · [整份 plan](../skills/vibe/references/implement-plan.md) · [可执行的 CLI 演练](../skills/vibe/evals/plan_smoke.py) |
+| P1 · 验收与续接 | 单测通过后仍需完成 plan 指定的真实页面验收。中途交接保留待验项；完整阶段提交可作为接续点。只要求 handoff 时，写完交接即交回控制。 | [验收证据](../skills/vibe/references/verification.md#test-tiers) · [交接与恢复](../skills/vibe/references/implement-plan.md#resume-in-a-new-session) |
+| P1 · 需求与计划 | 需要阶段验收就拆 plan，即使一个会话能做完。计划及其 task 中的行为验收均能追溯到已确认的决定。待确认的交互通过可操作原型解决，spec 由开发者确认。 | [路由](../skills/vibe/SKILL.md#auto) · [需求澄清](../skills/vibe/references/development.md#repeat-and-grill) · [spec 和 plan](../skills/vibe/references/planning.md) |
+| P1 · 审查与交付 | 独立 reviewer 复查修复；另开会话可直接修复明确问题；其他模型的意见逐条与 spec 核对。PR 包含改动和验证证据，合并和部署由开发者分别授权。 | [审查与 PR](../skills/vibe/references/development.md#review-pr-and-unslop) |
+| P2 · 项目知识 | setup 和 retro 都保持根指引简短。项目规则、历史经验和决策按需链接，重复且可复现的问题进入验证，跨项目经验再进入 vibe-skills。 | [setup](../skills/vibe/references/setup.md) · [项目指引](../skills/vibe/references/portable-agent-guide.md#maintain-these-instructions) |
 
-[情景用例](../skills/coding-workflow/evals/evals.json)记录预期判断。复核时要检查生成的文件、实际工作区和验收结果；用例定义本身只说明要测什么。
+[情景用例](../skills/vibe/evals/evals.json)记录预期判断。复核时要检查生成的文件、实际工作区和验收结果；用例定义本身只说明要测什么。
