@@ -1,0 +1,91 @@
+</div>
+<script>
+/* 颜色从 CSS 变量读，脚本里不写色值 */
+const tok = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const rgbOf = n => { let h = tok(n).replace('#', ''); if (h.length === 3) h = [...h].map(c => c + c).join(''); return [0, 2, 4].map(k => parseInt(h.slice(k, k + 2), 16)).join(','); };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const stops = new WeakMap();
+
+/* 封面和章节页的流线背景：线条汇向 (fx,fy)，末端一个蓝点 */
+function flowCanvas(cv, opts) {
+  const W = cv.width = 1920, H = cv.height = 1080, ctx = cv.getContext('2d');
+  const { n, fx, fy, a } = opts, line = rgbOf('--blue-h'), dotc = rgbOf('--blue');
+  const lines = Array.from({ length: n }, (_, i) => ({ y0: (i + .5) / n * H * 1.3 - H * .15, amp: 40 + Math.random() * 120, ph: Math.random() * 6.28, sp: .15 + Math.random() * .3, pts: [Math.random(), Math.random()] }));
+  const curve = (l, t, s) => { const x = -100 + s * (fx + 100), c = Math.pow(s, 1.6); return [x, l.y0 * (1 - c) + fy * c + Math.sin(s * 5 + l.ph + t * l.sp) * l.amp * (1 - c)]; };
+  let raf; const t0 = performance.now();
+  const frame = now => {
+    const t = (now - t0) / 1000; ctx.clearRect(0, 0, W, H);
+    lines.forEach((l, i) => {
+      ctx.beginPath();
+      for (let s = 0; s <= 1.001; s += .02) { const [x, y] = curve(l, t, s); s ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+      ctx.strokeStyle = `rgba(${line},${a * (.4 + .6 * Math.sin(i * 1.7) ** 2)})`; ctx.lineWidth = 1.2; ctx.stroke();
+      l.pts.forEach(p => { const s = (p + t * (.05 + l.sp * .12)) % 1, [x, y] = curve(l, t, s); ctx.beginPath(); ctx.arc(x, y, 2.4, 0, 6.28); ctx.fillStyle = `rgba(${line},${.9 * Math.sin(s * 3.14)})`; ctx.fill(); });
+    });
+    if (opts.dot) { ctx.beginPath(); ctx.arc(fx, fy, 7 + Math.sin(t * 2) * 1.5, 0, 6.28); ctx.fillStyle = `rgb(${dotc})`; ctx.fill(); }
+    raf = requestAnimationFrame(frame);
+  };
+  raf = requestAnimationFrame(frame);
+  return () => cancelAnimationFrame(raf);
+}
+
+window.DeckHooks = {
+  /* 封面：<section data-hook="cover"> 里放一个 <canvas> */
+  cover: { enter: s => stops.set(s, flowCanvas(s.querySelector('canvas'), { n: 34, fx: 1560, fy: 330, a: .3, dot: true })), leave: s => stops.get(s)?.() },
+  /* 章节页 */
+  flow: { enter: s => stops.set(s, flowCanvas(s.querySelector('canvas'), { n: 22, fx: 2100, fy: 900, a: .28 })), leave: s => stops.get(s)?.() },
+
+  /* 对话：.chatbox 里的 .msg 依次自动出现，带“正在输入”，按长度停留，超高自动滚到底，播完停 3 秒循环。
+     .msg.me 自己（右，深色）· .msg.ai 回复（左，浅色）· .msg.sys 以 ⎿ 开头的工具结果 · .msg.done 结论 */
+  chat: {
+    enter: s => { const run = s._run = (s._run || 0) + 1, box = s.querySelector('.chatbox'), ms = [...box.querySelectorAll('.msg')];
+      let dots = box.querySelector('.typing'); if (!dots) { dots = document.createElement('div'); dots.className = 'typing'; dots.innerHTML = '<i></i><i></i><i></i>'; box.appendChild(dots); }
+      const down = () => { const over = box.scrollHeight > box.clientHeight; box.classList.toggle('sc', over); if (over) box.scrollTo({ top: box.scrollHeight, behavior: 'smooth' }); };
+      (async () => { while (run === s._run) {
+        ms.forEach(m => m.classList.remove('on')); dots.style.display = 'none'; box.scrollTop = 0; box.classList.remove('sc'); await sleep(600);
+        for (const m of ms) { if (run !== s._run) return;
+          const me = m.classList.contains('me');
+          dots.classList.toggle('me', me); dots.style.display = 'flex'; m.after(dots); down();
+          await sleep(me ? 500 : 650); if (run !== s._run) return;
+          dots.style.display = 'none'; m.classList.add('on'); down();
+          await sleep(Math.min(2600, 300 + m.textContent.trim().length * (me ? 25 : 12)));
+        }
+        await sleep(3000);
+      } })(); },
+    leave: s => s._run++
+  },
+
+  /* 按步高亮：[data-g~="步号"] 的元素加 .gon；.vsl 编辑器滚到第一条高亮行 */
+  edhl: { step: (s, k) => {
+    let any = false;
+    s.querySelectorAll('[data-g]').forEach(e => { const on = e.dataset.g.split(' ').includes(String(k)); e.classList.toggle('gon', on); any ||= on; });
+    s.toggleAttribute('data-ghl', any);
+    s.querySelectorAll('.vsl').forEach(v => { const code = v.querySelector('.vcode'), first = code?.querySelector('.gon');
+      v.toggleAttribute('data-hl', !!v.querySelector('.vl.gon'));
+      if (code) code.scrollTo({ top: first ? Math.max(0, first.offsetTop - 90) : 0, behavior: 'smooth' }); });
+  } },
+
+  /* 过程动画：.seq 里的 [data-t="毫秒"] 按时间依次加 .on，一轮 data-loop 毫秒后重播；.seq 在没出现的 [data-s] 里时等它出现 */
+  seq: {
+    enter: s => { const run = s._sq = (s._sq || 0) + 1;
+      s.querySelectorAll('.seq').forEach(box => { const items = [...box.querySelectorAll('[data-t]')].sort((a, b) => a.dataset.t - b.dataset.t), loop = +box.dataset.loop || 12000, gate = box.closest('[data-s]');
+        const shown = () => !gate || gate.classList.contains('on');
+        (async () => { while (run === s._sq) {
+          items.forEach(e => e.classList.remove('on'));
+          while (!shown()) { await sleep(200); if (run !== s._sq) return; }
+          await sleep(500); const t0 = performance.now();
+          for (const e of items) { const w = +e.dataset.t - (performance.now() - t0); if (w > 0) await sleep(w); if (run !== s._sq) return; if (!shown()) break; e.classList.add('on'); }
+          if (shown()) await sleep(Math.max(0, loop - (performance.now() - t0)));
+        } })(); }); },
+    leave: s => s._sq++
+  }
+};
+/* 一页要同时用两个钩子时：data-hook="seq edhl" */
+document.querySelectorAll('.slide[data-hook*=" "]').forEach(s => {
+  const names = s.dataset.hook.split(/\s+/), key = names.join('+');
+  if (!window.DeckHooks[key]) window.DeckHooks[key] = ['enter', 'leave', 'step'].reduce((o, f) => (o[f] = (sl, k) => names.forEach(n => window.DeckHooks[n]?.[f]?.(sl, k)), o), {});
+  s.dataset.hook = key;
+});
+</script>
+<script src="deck.js"></script>
+</body>
+</html>

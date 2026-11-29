@@ -90,6 +90,10 @@ $vibe implement 按 plan 执行到 PR：docs/vibe/features/2026-11-28-filter/00-
 
 这条指令授权本次计划的提交、推送和创建或更新 PR。agent 在授权内修复明确缺陷并重验，完成独立复验后，核对远端 PR、当前 head 和适用 CI，再交给你审查。需求变更、合并和部署由你决定。
 
+## 讲解型幻灯片
+
+要为第一次接触主题的听众做培训或科普，可以单独使用 `$explainer-deck`。它生成可用方向键放映的 HTML 幻灯片，带讲者备注、讲者视图和一套可以试讲的 12 页示例。从本仓库安装时运行 `npx skills add ./skills/explainer-deck --agent codex`。[制作流程与示例入口](skills/explainer-deck/SKILL.md)
+
 ## Reference
 
 设计参考 Matt Pocock 的工程 skills、Lauren Tan 的 pstack 和 Karpathy Guidelines。[第三方 Skills 来源与版本](docs/third-party-skills.md)记录各仓库、完整 commit、参考内容，以及课程介绍的其他技能。

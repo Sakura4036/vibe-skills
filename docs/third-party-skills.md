@@ -25,6 +25,12 @@ Karpathy Guidelines 的早期引用仅记录仓库和 `main` 路径，原始参�
 
 2026-11-28 按用户确认的来源优先级调整：独有能力直接复用；相同或相近能力以 Matt 为基础，按需补充 pstack，并服从 vibe 已确认的工作流。[逐项采用记录](vibe/skill-adoption.md)列出具体技能、保留的方法和必要适配。本次改动以固定 Matt、pstack 快照为实际输入，历史版本不明的限制仅适用于更早实现。已核对两者及 Humanlayer 的 MIT 许可，原文许可和署名随 [安装包 NOTICE](../skills/vibe/NOTICE.md) 分发。
 
+## 讲解型幻灯片的设计来源
+
+`explainer-deck` 的模板和页面规则来自本地 `ai-sharing` 项目的 V7。核对版本为 `747ec3fcb6d80901348e960cb49cc57ff23d6abd`。第一、二章提供教学顺序和页面实例，`AGENTS.md` 与 `decks/v7/redesign/` 记录逐页修改后的版式、节奏、编辑器和讲者备注。安装包把其中的课程内容换成了独立的浏览器示例。[规则](../skills/explainer-deck/references/rules.md) · [示例页面](../skills/explainer-deck/assets/template/_parts/10-demo.html)
+
+静态 HTML、键盘放映与讲者视图的设计另参考仓库已有的 `html-ppt` 快照。生成、运行和审查所需文件均随 `explainer-deck` 安装。[html-ppt 固定版本](https://github.com/lewislulu/html-ppt-skill/blob/fd1629067909ff55b36b905476de4e5f26062a1f/SKILL.md)
+
 ## 课程介绍的其他技能
 
 以下版本来自本仓库的课程备课资料。这些技能供课程介绍和对照阅读，未打包为 `$vibe` 命令。

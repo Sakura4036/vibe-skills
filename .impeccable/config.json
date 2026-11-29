@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-11-29T16:04:46.985Z",
+        "reason": "user's AGENTS.md page rules specify --sans as Inter + Noto Sans SC for this deck style"
+      }
+    ]
+  }
+}

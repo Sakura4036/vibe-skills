@@ -1,0 +1,226 @@
+<!-- 示例：每种版式各一页，题目是“同一张首页，第二次还要下载吗？”。开始新 deck 时照着改或删掉。 -->
+<style>
+/* 本 part 专用组件，class 名都带 dm- 前缀，避免和其他 part 冲突 */
+.dm-sources a{color:inherit;text-underline-offset:3px}
+.dm-sources a:hover{color:var(--blue-d)}
+.dm-seq{width:100%;height:100%}
+.dm-seq .lane{stroke:var(--line);stroke-width:3}
+.dm-seq .who{font:600 24px var(--sans);fill:var(--ink);text-anchor:middle}
+.dm-seq .m path{stroke:var(--blue);stroke-width:3;fill:none;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .7s var(--ease)}
+.dm-seq .m.back path{stroke:var(--ink3)}
+.dm-seq .m text{font:500 19px var(--mono);fill:var(--ink2);opacity:0;transition:opacity .4s .3s}
+.dm-seq .m.on path{stroke-dashoffset:0}.dm-seq .m.on text{opacity:1}
+.dm-seq .rt{opacity:0;transition:opacity .5s}.dm-seq .rt.on{opacity:1}
+.dm-seq .rt path{stroke:var(--blue-s2);stroke-width:3;fill:none}
+.dm-seq .rt text{font:600 20px var(--sans);fill:var(--blue-d)}
+.dm-seq .rt .rn{font:500 17px var(--mono);fill:var(--ink3)}
+.dm-bars{display:flex;flex-direction:column;gap:26px;width:100%}
+.dm-bar{display:grid;grid-template-columns:330px 1fr;align-items:center;gap:24px}
+.dm-bar .lb b{display:block;font-size:24px}.dm-bar .lb span{font-size:18px;color:var(--ink3)}
+.dm-bar .tr{height:56px;display:flex;gap:6px}
+.dm-bar .tr i{flex:0 0 calc((100% - 12px) / 3);border-radius:8px;background:var(--blue);display:grid;place-items:center;font:500 16px var(--mono);font-style:normal;color:var(--on-fill);transform-origin:left;animation:dmGrow .5s var(--ease) both}
+.dm-bar .tr i.tcp{background:var(--ink3)}.dm-bar .tr i.tls{background:var(--blue-h)}.dm-bar .tr i.req{background:var(--blue-d)}.dm-bar .tr i.qc{background:var(--blue)}
+@keyframes dmGrow{from{transform:scaleX(0);opacity:0}}
+.dm-legend{display:flex;gap:28px;font-size:18px;color:var(--ink2)}
+.dm-legend span{display:flex;align-items:center;gap:8px}.dm-legend span::before{content:'';width:14px;height:14px;border-radius:4px;background:var(--c)}
+.dm-tree{display:grid;grid-template-columns:auto 120px auto 120px auto;row-gap:0;align-items:center;justify-content:center;margin:auto 0}
+.dm-tree .ar{display:flex;flex-direction:column;align-items:center;gap:6px;font:500 18px var(--sans)}
+.dm-tree .ar::after{content:'';width:100%;height:2px;background:var(--ink4)}
+.dm-tree .dn{display:flex;flex-direction:column;align-items:center;gap:10px;font:500 18px var(--sans)}
+.dm-tree .dn::before{content:'';width:2px;height:40px;background:var(--ink4)}
+.dm-tree .dn .row{gap:12px}
+</style>
+
+<!-- 封面 -->
+<section class="slide cover-s" data-title="封面" data-part="0" data-hook="cover" data-cover>
+  <canvas></canvas>
+  <h1 class="t r">同一张首页，<br><em>第二次还要下载吗？</em></h1>
+  <div class="sub r">从第一次建立连接，到浏览器复用缓存</div>
+  <aside class="notes">假设我们在浏览器打开一家网店的首页 https://shop.example/。五分钟后再点进去，浏览器会重新下载吗？可以先请大家猜一猜。今天沿着这一个网址，先数第一次访问要等几次往返，再用一份响应头判断第二次会发生什么。</aside>
+</section>
+
+<!-- 目录：正常的目录列表 -->
+<section class="slide" data-title="目录" data-part="0">
+  <h2 class="t r">两次访问，各在<em>等什么</em>？</h2>
+  <ul class="toc">
+    <li class="r"><a data-jump="01 首次连接"><span class="n">01</span><span class="k">首次连接，等到第一个响应字节</span><span class="go">→</span></a></li>
+    <li class="r"><a data-jump="02 再次访问"><span class="n">02</span><span class="k">再次访问，判断要不要重新下载</span><span class="go">→</span></a></li>
+  </ul>
+  <aside class="notes">我们先看第一次打开首页，浏览器和服务器交换了什么。等响应到了，记下两条缓存线索，回头用它们判断第二次访问。如果大家熟悉握手，第一部分可以直接看往返图。</aside>
+</section>
+
+<!-- 章节页：编号、大标题、小节卡片 -->
+<section class="slide secl" data-title="01 首次连接" data-part="1" data-hook="flow">
+  <canvas></canvas>
+  <div class="num r">01</div>
+  <h2 class="t r">首次连接，要<em>等多久</em>？</h2>
+  <div class="subs r">
+    <div class="card lift" data-jump="四个角色"><div class="n">1.1</div><div class="k">谁来回答</div></div>
+    <div class="card lift" data-jump="握手时序"><div class="n">1.2</div><div class="k">数一次往返</div></div>
+    <div class="card lift" data-jump="协议对比"><div class="n">1.3</div><div class="k">比较三种协议</div></div>
+  </div>
+  <aside class="notes">假设浏览器还没有首页的副本，也没有现成的连接。先找到这次连接的另一端，再看发出请求前要等什么。</aside>
+</section>
+
+<!-- 同级的几个东西：卡片网格，一次出现 -->
+<section class="slide" data-title="四个角色" data-part="1">
+  <h2 class="t r">打开首页时，<em>谁来回答</em>？</h2>
+  <div class="grid g4 mid-y">
+    <div class="card lift r"><div class="k">浏览器</div><div class="s">向网站请求首页</div><div class="chips"><span class="chip">GET /</span></div></div>
+    <div class="card lift r"><div class="k">DNS 解析器 <span class="info below"><span class="tip">本机已有可用的地址记录时，就能省去这次查询。</span></span></div><div class="s">把网站域名解析成地址</div><div class="chips"><span class="chip">shop.example</span></div></div>
+    <div class="card lift r"><div class="k">CDN 节点</div><div class="s">网站可委托它就近回应请求</div><div class="chips"><span class="chip">有副本时直接响应</span></div></div>
+    <div class="card lift r"><div class="k">源站</div><div class="s">提供这张首页的原始内容</div><div class="chips"><span class="chip">网店首页</span></div></div>
+  </div>
+  <div class="src dm-sources">来源　<a href="https://www.rfc-editor.org/rfc/rfc1034.html#section-3.7.1" target="_blank" rel="noopener">RFC 1034 · 域名解析</a>　<a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-3.7" target="_blank" rel="noopener">RFC 9110 · 中间节点</a></div>
+  <aside class="notes">浏览器想拿到网店首页。它可以用 DNS 查到网站的地址，再连接到那个地址。如果网站用了 CDN，回答的可能是边缘节点。节点有可用副本时可以直接答，需要时才回源。下面为了数清往返，把和浏览器建立连接的一端统一画作服务器。</aside>
+</section>
+
+<!-- 过程：动画，循环播放 -->
+<section class="slide" data-title="握手时序" data-part="1" data-hook="seq">
+  <h2 class="t r">新建 HTTPS 连接，<em>三次往返</em>花在哪？</h2>
+  <div class="body mid">
+    <div class="f2 r" style="height:640px">
+      <svg class="dm-seq seq" data-loop="9000" viewBox="0 0 1100 620">
+        <line class="lane" x1="160" y1="70" x2="160" y2="600"/><line class="lane" x1="760" y1="70" x2="760" y2="600"/>
+        <text class="who" x="160" y="40">浏览器</text><text class="who" x="760" y="40">服务器</text>
+        <g class="m" data-t="0"><path pathLength="1" d="M160 100 L760 150 l-12 -8 m12 8 l-14 5"/><text x="200" y="102">SYN</text></g>
+        <g class="m back" data-t="700"><path pathLength="1" d="M760 170 L160 220 l12 -8 m-12 8 l14 5"/><text x="560" y="172">SYN-ACK</text></g>
+        <g class="rt" data-t="1200"><path d="M800 100 h20 v120 h-20"/><text x="840" y="160">TCP 握手</text><text class="rn" x="840" y="186">RTT 1</text></g>
+        <g class="m" data-t="1700"><path pathLength="1" d="M160 260 L760 310 l-12 -8 m12 8 l-14 5"/><text x="200" y="262">ACK + ClientHello</text></g>
+        <g class="m back" data-t="2400"><path pathLength="1" d="M760 330 L160 380 l12 -8 m-12 8 l14 5"/><text x="460" y="332">ServerHello … Finished</text></g>
+        <g class="rt" data-t="2900"><path d="M800 260 h20 v120 h-20"/><text x="840" y="320">TLS 1.3 握手</text><text class="rn" x="840" y="346">RTT 2</text></g>
+        <g class="m" data-t="3400"><path pathLength="1" d="M160 420 L760 470 l-12 -8 m12 8 l-14 5"/><text x="200" y="422">Finished + GET /</text></g>
+        <g class="m back" data-t="4100"><path pathLength="1" d="M760 490 L160 540 l12 -8 m-12 8 l14 5"/><text x="560" y="492">200 OK</text></g>
+        <g class="rt" data-t="4600"><path d="M800 420 h20 v120 h-20"/><text x="840" y="480">HTTP 请求</text><text class="rn" x="840" y="506">RTT 3</text></g>
+      </svg>
+    </div>
+    <div class="col f1" data-s="1">
+      <div class="k">一次往返（RTT）</div>
+      <div class="v">发出一条消息，等对端回信。</div>
+      <div class="s">若往返需 50 毫秒，图中的三趟合计约 150 毫秒。</div>
+    </div>
+  </div>
+  <div class="src dm-sources">来源　<a href="https://www.rfc-editor.org/rfc/rfc9293.html#section-3.5" target="_blank" rel="noopener">RFC 9293 · TCP 建连</a>　<a href="https://www.rfc-editor.org/rfc/rfc8446.html#section-2" target="_blank" rel="noopener">RFC 8446 · TLS 1.3 握手</a></div>
+  <aside class="notes">看左侧的浏览器。假设它已知道服务器地址，现在用 TCP、TLS 1.3 和 HTTP/1.1 建一条新连接。第一趟确认 TCP 连接，第二趟完成发送请求所需的密钥协商，第三趟发出 GET，等到响应的第一个字节。图里的相邻消息可以连续发送。按一下，用五十毫秒算一算。这里从第一个连接包开始计时，假定没有重试、丢包，并忽略处理时间。真实访问还可能花时间查 DNS、等服务器生成首页、下载其余内容。</aside>
+</section>
+
+<!-- 数据：图表，图例完整 -->
+<section class="slide" data-title="往返次数" data-part="1">
+  <h2 class="t r">同样是新连接，<em>哪一趟可以省</em>？</h2>
+  <div class="col mid-y" style="gap:36px">
+    <div class="v r">从发起连接到收到首字节，每格代表一次网络往返。</div>
+    <div class="dm-legend r"><span style="--c:var(--ink3)">TCP 建连</span><span style="--c:var(--blue-h)">TLS 1.3 握手</span><span style="--c:var(--blue)">QUIC 与 TLS 同时握手</span><span style="--c:var(--blue-d)">HTTP 请求与响应</span></div>
+    <div class="dm-bars r">
+      <div class="dm-bar"><div class="lb"><b>HTTP/1.1</b><span>TCP + TLS 1.3</span></div><div class="tr"><i class="tcp">TCP</i><i class="tls">TLS</i><i class="req">GET</i></div></div>
+      <div class="dm-bar"><div class="lb"><b>HTTP/2</b><span>TCP + TLS 1.3</span></div><div class="tr"><i class="tcp">TCP</i><i class="tls">TLS</i><i class="req">GET</i></div></div>
+      <div class="dm-bar"><div class="lb"><b>HTTP/3</b><span>QUIC + TLS 1.3</span></div><div class="tr"><i class="qc">QUIC + TLS</i><i class="req">GET</i></div></div>
+    </div>
+    <div class="s r">同一首页、已知地址和协议、首次完整握手。假设无重试与丢包，忽略服务器处理时间。</div>
+  </div>
+  <div class="src dm-sources">示意依据　<a href="https://www.rfc-editor.org/rfc/rfc8446.html#section-2" target="_blank" rel="noopener">RFC 8446 · TLS 握手</a>　<a href="https://www.rfc-editor.org/rfc/rfc9001.html#section-2.1" target="_blank" rel="noopener">RFC 9001 · QUIC 握手示例</a></div>
+  <aside class="notes">假设地址和协议已经确定，我们用同一个首页做三次独立的首次访问，都新建连接，也都用 TLS 1.3。前两行都等三趟，从 HTTP/1.1 换成 HTTP/2 并没有让这一个请求提前。第三行把传输和加密握手一起做，理想情况下两趟就收到首字节。已经有连接或用早期数据恢复会话，是另一种起点。</aside>
+</section>
+
+<!-- 多维比较：表格 -->
+<section class="slide" data-title="协议对比" data-part="1">
+  <h2 class="t r">同一条连接，<em>响应要排队吗</em>？</h2>
+  <table class="tbl mid-y r">
+    <thead><tr><th style="width:230px">比较项</th><th>HTTP/1.1</th><th>HTTP/2</th><th>HTTP/3</th></tr></thead>
+    <tbody>
+      <tr><td><b>传输</b></td><td>TCP</td><td>TCP</td><td>QUIC（基于 UDP）</td></tr>
+      <tr><td><b>多个请求</b></td><td>可用管线化连续发送</td><td>每个请求一条流</td><td>每个请求一条流</td></tr>
+      <tr><td><b>响应顺序</b></td><td>按请求顺序返回</td><td>不同流的帧可以交错</td><td>不同流可独立交付</td></tr>
+      <tr><td><b>传输中丢包</b></td><td>TCP 等待补齐缺口</td><td>一个 TCP 缺口可拖住多个流</td><td>其他流仍可继续接收</td></tr>
+    </tbody>
+  </table>
+  <div class="src dm-sources">来源　<a href="https://www.rfc-editor.org/rfc/rfc9112.html#section-9.3.2" target="_blank" rel="noopener">RFC 9112 · 管线化</a>　<a href="https://www.rfc-editor.org/rfc/rfc9113.html#section-5" target="_blank" rel="noopener">RFC 9113 · HTTP/2 流</a>　<a href="https://www.rfc-editor.org/rfc/rfc9114.html#section-2" target="_blank" rel="noopener">RFC 9114 · HTTP/3 流</a></div>
+  <aside class="notes">刚才只请求了一张首页。页面中还有许多资源时，差异就出来了。HTTP/1.1 允许客户端在前一条响应回来前继续发请求，但服务端要按请求顺序返回响应。HTTP/2 和 HTTP/3 给每个请求分一条流，响应可以交错返回。在 HTTP/2 里，TCP 按序交付字节，一个缺口可能挡住后面多个流的数据。QUIC 按流交付，只要其他流的数据到齐，就能继续交付。连接拥塞仍会影响整体速度。</aside>
+</section>
+
+<!-- 章节页 -->
+<section class="slide secl" data-title="02 再次访问" data-part="2" data-hook="flow">
+  <canvas></canvas>
+  <div class="num r">02</div>
+  <h2 class="t r">再次访问，<em>还要下载吗</em>？</h2>
+  <div class="subs r">
+    <div class="card lift" data-jump="响应头"><div class="n">2.1</div><div class="k">读响应头</div></div>
+    <div class="card lift" data-jump="缓存判断"><div class="n">2.2</div><div class="k">要不要重新下载</div></div>
+    <div class="card lift" data-jump="自己验证"><div class="n">2.3</div><div class="k">自己验证</div></div>
+  </div>
+  <aside class="notes">网店第一次返回了首页。我们一起读一下响应头，再判断五分钟后打开同一首页时，浏览器能否直接用手里的副本。最后可以打开样本核对答案。</aside>
+</section>
+
+<!-- 规则 + 真实文件：两栏，按方向键同步高亮 -->
+<section class="slide" data-title="响应头" data-part="2" data-hook="edhl" data-steps="4">
+  <h2 class="t r">从响应头里，<em>能读出什么</em>？</h2>
+  <div class="body mid">
+    <div class="glist f1 r">
+      <div data-g="1"><b>状态码</b><span>200 表示这次 GET 成功</span></div>
+      <div data-g="2"><b>Content-Type</b><span>拿到的是 HTML 页面</span></div>
+      <div data-g="3"><b>Cache-Control</b><span>副本在 600 秒内新鲜，过期须再验证</span></div>
+      <div data-g="4"><b>ETag</b><span>询问服务器时，带上副本的版本标记</span></div>
+    </div>
+    <div class="vsl big wrap f1 r" style="max-width:860px">
+      <div class="vbar"><i></i><i></i><i></i><span>网店首页 · 教学样本</span></div>
+      <div class="vtabs"><div class="vtab">response.txt</div></div>
+      <div class="vcrumb">_data / response.txt</div>
+      <div class="vcode"><!--FILE:_data/response.txt#1=1;2=2;3=3;4=4--></div>
+    </div>
+  </div>
+  <div class="src dm-sources"><a href="_data/response.txt" target="_blank" rel="noopener">网店首页 · 教学样本</a>　<a href="https://www.rfc-editor.org/rfc/rfc9111.html#section-5.2.2" target="_blank" rel="noopener">RFC 9111 · 缓存指令</a>　<a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-8.8.3" target="_blank" rel="noopener">RFC 9110 · ETag</a></div>
+  <aside class="notes">右边是为这家虚构网店写的响应头节选。按一下，第一行的 200 表示请求成功。再按一下，看 Content-Type，这是 HTML。第三次看 Cache-Control，max-age 规定新鲜期，must-revalidate 要求过期后成功验证才能复用。最后看 ETag，服务器给这个版本取名 home-v1。下次要验证时就用得上。</aside>
+</section>
+
+<!-- 判断和分支：树状图，节点标是 / 否，逐步出现 -->
+<section class="slide" data-title="缓存判断" data-part="2">
+  <h2 class="t r">再次打开首页，<em>哪一步需要联网</em>？</h2>
+  <div class="dm-tree">
+    <div class="node q r">有这个首页的副本吗？</div>
+    <div class="ar" data-s="1"><span class="yes">是</span></div>
+    <div class="node q" data-s="1">副本年龄小于 600 秒？</div>
+    <div class="ar" data-s="2"><span class="no-lbl">否</span></div>
+    <div class="node q" data-s="2">带 ETag 问版本变了吗？</div>
+    <div class="dn r"><span class="no-lbl">否</span><span class="tag gr">联网下载</span></div>
+    <div></div>
+    <div class="dn" data-s="1"><span class="yes">是</span><span class="tag ok">可直接用副本</span></div>
+    <div></div>
+    <div class="dn" data-s="2"><div class="row"><span class="tag ok">否 · 304 用原副本</span><span class="tag bl">是 · 200 新内容</span></div></div>
+  </div>
+  <div class="src dm-sources"><a href="_data/response.txt" target="_blank" rel="noopener">网店首页 · 教学样本</a>　<a href="https://www.rfc-editor.org/rfc/rfc9111.html#section-4" target="_blank" rel="noopener">RFC 9111 · 缓存复用与验证</a></div>
+  <aside class="notes">用上一页的这份响应，假设是普通访问，请求条件也相同。浏览器没有保存副本，就要下载。按一下，如果存有匹配副本，当前年龄小于六百秒，就可以直接用。再按一下，到了六百秒，这个副本就过期了。浏览器在 If-None-Match 里带上 home-v1，向服务器验证。版本相同，服务器回 304，继续用原正文；版本已更新，成功的 GET 会收到 200 和新正文。</aside>
+</section>
+
+<!-- 对话：自动播放；页面其他内容等讲者按键再出现 -->
+<section class="slide" data-title="自己验证" data-part="2" data-hook="chat" data-steps="1">
+  <h2 class="t r">五分钟后，<em>还要下载首页吗</em>？</h2>
+  <div class="body mid">
+    <div class="chatbox r" style="width:820px;flex:none;height:510px">
+      <div class="msg me">刚收到网店首页，五分钟后再打开，会重新下载吗？</div>
+      <div class="msg ai">我先看这份首页样本允许缓存多久。</div>
+      <div class="msg sys">⎿ 读取 response.txt → Cache-Control: max-age=600, must-revalidate</div>
+      <div class="msg ai">假设刚收到时副本年龄为零，五分钟是 300 秒，匹配的本地副本还新鲜。</div>
+      <div class="msg me">那过了十分钟呢？</div>
+      <div class="msg sys">⎿ 读取 response.txt → ETag: "home-v1"</div>
+      <div class="msg done">可以先问服务器版本有没有变。回 304 就用原正文，回 200 就下载新版。</div>
+    </div>
+    <div class="col f1" data-s="1" style="justify-content:center;gap:24px">
+      <div class="k">在演示文稿目录核对这两行</div>
+      <span class="cmd wrap">grep -E '^(Cache-Control|ETag):' _data/response.txt</span>
+      <div class="s">600 决定何时过期，home-v1 用于过期后验证。</div>
+    </div>
+  </div>
+  <div class="src dm-sources"><a href="_data/response.txt" target="_blank" rel="noopener">打开对话使用的教学样本</a>　<a href="https://www.rfc-editor.org/rfc/rfc9111.html#section-4.3" target="_blank" rel="noopener">RFC 9111 · 验证缓存</a></div>
+  <aside class="notes">回到开场的问题。先听这段对话，它沿用刚才的首页、副本和访问条件。按一下，在刚生成的演示文稿目录运行右边的命令。大家会读到同样的两行响应头，或者点页脚直接看文件。请大家指给我看，哪一行回答五分钟的问题，哪一行在十分钟后才用得上？</aside>
+</section>
+
+<!-- 收尾：几个结论并列 -->
+<section class="slide" data-title="回顾" data-part="3">
+  <h2 class="t r">打开同一张首页，<em>可能要等多久</em>？</h2>
+  <div class="grid g3 mid-y">
+    <div class="card r"><div class="k">首次连接</div><div class="s">先握手，再等待首个响应字节。</div></div>
+    <div class="card r"><div class="k">五分钟后</div><div class="s">匹配的副本还新鲜，可以直接读取。</div></div>
+    <div class="card r"><div class="k">十分钟后</div><div class="s">带上 ETag 联网验证，内容没变就沿用副本。</div></div>
+  </div>
+  <div class="src dm-sources"><a href="_data/response.txt" target="_blank" rel="noopener">网店首页 · 教学样本</a>　<a href="https://www.rfc-editor.org/rfc/rfc8446.html#section-2" target="_blank" rel="noopener">RFC 8446 · 握手</a>　<a href="https://www.rfc-editor.org/rfc/rfc9111.html#section-4" target="_blank" rel="noopener">RFC 9111 · 缓存</a></div>
+  <aside class="notes">第一次访问，握手和取回首页都可能占用网络往返。再来一次，要先看浏览器有没有匹配的副本。对这份刚刚生成、允许缓存六百秒的首页，五分钟时可以跳过请求，十分钟时需要验证。换一个网站，先找它自己的缓存指令和版本标记，就能把这套判断再走一遍。</aside>
+</section>
