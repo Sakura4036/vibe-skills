@@ -12,6 +12,7 @@
 | --- | --- | --- |
 | [mattpocock/skills](https://github.com/mattpocock/skills)，Matt Pocock | [`bbadaa631c37af594e5a05c9cefacd9956136b18`](https://github.com/mattpocock/skills/tree/bbadaa631c37af594e5a05c9cefacd9956136b18) | `ask-matt`、项目 setup、grill、spec、任务拆分、implement、TDD、review、PR 和 handoff。对应 [setup](../skills/vibe/references/setup.md)、[planning](../skills/vibe/references/planning.md)、[development](../skills/vibe/references/development.md) 和 [implement-plan](../skills/vibe/references/implement-plan.md)。 |
 | [cursor/plugins · pstack](https://github.com/cursor/plugins/tree/b7b93c36be9bcc36a74db438e0fd385d660bc559/pstack)，Lauren Tan（poteto） | [`b7b93c36be9bcc36a74db438e0fd385d660bc559`](https://github.com/cursor/plugins/commit/b7b93c36be9bcc36a74db438e0fd385d660bc559) | 从真实入口验证结果、创建和维护项目验证技能、复述需求、精简文字及会话恢复。对应 [verification](../skills/vibe/references/verification.md)、[development](../skills/vibe/references/development.md) 和 [pr-ci-resume](../skills/vibe/references/pr-ci-resume.md)。commit 属于 `cursor/plugins`，技能位于 `pstack/`。 |
+| [humanlayer/skills · show-me](https://github.com/humanlayer/skills/tree/4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329/plugins/show-me)，Dex Horthy / Humanlayer | [`4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329`](https://github.com/humanlayer/skills/tree/4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329) | Matt 的 `pr` 技能原有署名指向 `show-me`。保留该署名，下载此插件的 installable skill 用于回查；未新增独立 `$vibe` 命令。此快照不代表 Matt 原作者当时参考的版本。 |
 | [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills)，Karpathy Guidelines 的技能整理项目 | [`2c606141936f1eeef17fa3043a72095b4765b9c2`](https://github.com/multica-ai/andrej-karpathy-skills/tree/2c606141936f1eeef17fa3043a72095b4765b9c2) | [karpathy-guidelines](https://github.com/multica-ai/andrej-karpathy-skills/blob/2c606141936f1eeef17fa3043a72095b4765b9c2/skills/karpathy-guidelines/SKILL.md) 中的先澄清假设、保持简单、限制改动范围和定义可验证目标。对应 [SKILL.md](../skills/vibe/SKILL.md) 和 [portable-agent-guide](../skills/vibe/references/portable-agent-guide.md)。该项目根据 Andrej Karpathy 的观察整理技能。 |
 
 Matt 和 pstack 的版本沿用本仓库既有备课资料中的固定引用。早期实现没有完整记录每次参考的上游版本，因此这两项表示可回查的参考基线，并非逐段导入记录。
@@ -19,6 +20,10 @@ Matt 和 pstack 的版本沿用本仓库既有备课资料中的固定引用。�
 Karpathy Guidelines 的早期引用仅记录仓库和 `main` 路径，原始参考 commit 未记录。上表是本次通过远端 HEAD 解析并核对技能文件的参考快照，不代表历史导入版本。
 
 本项目将这些做法改为统一的 `$vibe` 入口、本地 spec 和分阶段 plan。整份 plan 默认共享当前工作区，按阶段验收；明确要求“执行到 PR”时，才按该流程的授权交付远端 PR。具体行为以本包规则为准。
+
+后续按用户确认的保存与进度方案，恢复 Matt 的本地文件 / tracker 载体选择，增加项目默认、每次覆盖和已有文档归属继承。分阶段调度保留，任务、阶段验收和 review 状态由声明的索引或 tracker 字段维护；commits 与 handoff 用于追溯和恢复。具体适配见[采用记录](vibe/skill-adoption.md)。
+
+2026-11-28 按用户确认的来源优先级调整：独有能力直接复用；相同或相近能力以 Matt 为基础，按需补充 pstack，并服从 vibe 已确认的工作流。[逐项采用记录](vibe/skill-adoption.md)列出具体技能、保留的方法和必要适配。本次改动以固定 Matt、pstack 快照为实际输入，历史版本不明的限制仅适用于更早实现。已核对两者及 Humanlayer 的 MIT 许可，原文许可和署名随 [安装包 NOTICE](../skills/vibe/NOTICE.md) 分发。
 
 ## 课程介绍的其他技能
 

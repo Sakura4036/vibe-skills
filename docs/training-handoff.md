@@ -4,6 +4,8 @@
 
 两小时开发者课程已整理为四份讲稿和四份讲师资料。授课顺序与文档入口见[课程大纲](training-outline.md)。本页保留最初选题、两阶段个人工作流和真实 PR 演练记录，供后续修订时查阅。
 
+当前规划流程已支持项目默认本地 / tracker、每次命令覆盖和唯一权威进度记录。执行与续接优先读取索引或 tracker 的任务、阶段验收和 review 状态，再用提交与 handoff 核对历史。下文早期本地演练描述保留为历史记录。[当前规划规则](../skills/vibe/references/planning.md) · [进度规则](../skills/vibe/references/progress.md)
+
 此前面向产品、设计、开发、测试和运维的团队分享，以作者指定的同级仓库 `ai-sharing/02_演示文稿/v6/index.html` 为准。
 
 ## 最初提供的课程素材

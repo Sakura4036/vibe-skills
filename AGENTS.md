@@ -2,6 +2,8 @@
 
 Ship every workflow that `$vibe` offers inside `skills/vibe/`. Installing that directory alone must give a fresh agent the instructions, examples and helpers it needs. Implement new behavior here or adapt it into the package with any required attribution. Keep external skill repositories, global companion installs and plugin discovery out of command execution and project setup.
 
+For an offered workflow unique to one reference repository, reuse that skill and its required resources with only the adaptations needed by vibe. For overlapping or similar workflows, use Matt Pocock's skill as the base and borrow specific improvements from pstack. Preserve the source's useful method and completion criteria. Vibe's accepted workflow governs local plans, workspace sharing, stage acceptance and delivery authorization. Record the source choice, supplements and adaptations in `docs/third-party-skills.md`.
+
 Keep `skills/vibe/` limited to installed runtime content: `SKILL.md`, command references, required examples and helpers. Put repository documentation and source/version records in `docs/`, and evaluation cases and test runners in the root `evals/` directory.
 
 Whenever introducing a new third-party repository as a source or reference for this project, download its installable skills into `references/<project>/`. Keep the content that `npx skills add` installs, including bundled references, examples and helpers; scope monorepos to the intended skills project. Keep full repository snapshots and Git history outside `references/`. Record the upstream repository URL, full commit SHA and installed skills in `references/README.md`, and update the source/version records in `docs/third-party-skills.md`.

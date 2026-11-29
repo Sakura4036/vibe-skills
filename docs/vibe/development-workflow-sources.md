@@ -2,6 +2,8 @@
 
 核对日期为 2026 年 11 月 28 日。备课时先读 Matt 的 `ask-matt`，看他如何决定下一步。讲到“谁来判断功能做好了”时，再读 pstack 的验证指南。讲稿里的 `$vibe` 指令以本仓库打包的技能入口为准。[Matt 的流程原文](https://github.com/mattpocock/skills/blob/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/ask-matt/SKILL.md) · [pstack 验证指南](https://github.com/cursor/plugins/blob/b7b93c36be9bcc36a74db438e0fd385d660bc559/pstack/docs/guide/06-verify-and-ship.md) · [本课程的技能入口](../../skills/vibe/SKILL.md)
 
+保存与进度采用后续确认的扩展：沿用 Matt 的本地 / tracker 两种载体，增加项目默认、每次覆盖、既有文档归属及唯一进度记录。下文本地计划示例不限制命令只能写本地文件。[运行规则](../../skills/vibe/references/planning-storage.md) · [任务、阶段及 review 进度](../../skills/vibe/references/progress.md)
+
 ## Matt Pocock 怎样从一个想法走到实现
 
 | 讲者要回答的问题 | 上游做法与可引用的原文 |

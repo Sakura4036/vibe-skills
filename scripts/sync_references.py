@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REFERENCES = ROOT / "references"
 SOURCES = REFERENCES / "README.md"
 CLI_VERSION = "1.9.1"
-SUBPATHS = {"cursor/plugins": "pstack"}
+SUBPATHS = {"cursor/plugins": "pstack", "humanlayer/skills": "plugins/show-me"}
 
 
 def git(repository, *args):
@@ -123,7 +123,7 @@ def write_readme(records):
         lines.append(f"| [{directory}/]({directory}/) | [{repo}](https://github.com/{repo}) | [`{sha}`](https://github.com/{repo}/tree/{sha}) | {len(skills)} | {count} |")
     lines += [
         "",
-        "pstack 的安装源限定为 `cursor/plugins` 仓库内的 `pstack/`，因此只包含该项目的技能。其余项目由安装器发现并安装该版本公开的全部技能。每项技能都以自身名称单独存放，例如 `mattpocock-skills/ask-matt/SKILL.md`。",
+        "pstack 的安装源限定为 `cursor/plugins` 仓库内的 `pstack/`；Humanlayer 的安装源限定为 `plugins/show-me/`，各自只包含指定项目的技能。其余项目由安装器发现并安装该版本公开的全部技能。每项技能都以自身名称单独存放，例如 `mattpocock-skills/ask-matt/SKILL.md`。",
         "",
         "## 技能索引",
         "",

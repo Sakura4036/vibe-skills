@@ -1,6 +1,6 @@
 # 第三方 skills 参考资料
 
-本目录保存 9 个第三方项目经 `npx skills add` 安装后的技能内容，供学习和对照阅读。版本固定到下表所列的完整 commit；整理日期为 2026-11-28。
+本目录保存 10 个第三方项目经 `npx skills add` 安装后的技能内容，供学习和对照阅读。版本固定到下表所列的完整 commit；整理日期为 2026-11-28。
 
 使用 [skills CLI](https://github.com/vercel-labs/skills) `1.9.1`，在独立的临时项目中以 `--skill '*' --agent codex --copy --yes` 安装，将生成的 `.agents/skills/` 内容按来源保存到下面各目录。技能自带的 references、示例、脚本和资源随安装结果保留。项目安装记录 `skills-lock.json` 和 Git 历史留在临时项目中。
 
@@ -10,6 +10,7 @@
 | --- | --- | --- | --- | --- |
 | [mattpocock-skills/](mattpocock-skills/) | [mattpocock/skills](https://github.com/mattpocock/skills) | [`bbadaa631c37af594e5a05c9cefacd9956136b18`](https://github.com/mattpocock/skills/tree/bbadaa631c37af594e5a05c9cefacd9956136b18) | 39 | 109 |
 | [pstack/](pstack/) | [cursor/plugins](https://github.com/cursor/plugins) | [`b7b93c36be9bcc36a74db438e0fd385d660bc559`](https://github.com/cursor/plugins/tree/b7b93c36be9bcc36a74db438e0fd385d660bc559) | 59 | 516 |
+| [humanlayer-show-me/](humanlayer-show-me/) | [humanlayer/skills](https://github.com/humanlayer/skills) | [`4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329`](https://github.com/humanlayer/skills/tree/4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329) | 1 | 2 |
 | [andrej-karpathy-skills/](andrej-karpathy-skills/) | [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | [`2c606141936f1eeef17fa3043a72095b4765b9c2`](https://github.com/multica-ai/andrej-karpathy-skills/tree/2c606141936f1eeef17fa3043a72095b4765b9c2) | 1 | 1 |
 | [answer-me-with-html/](answer-me-with-html/) | [QingYunA/answer-me-with-html](https://github.com/QingYunA/answer-me-with-html) | [`4ad397361bcb59b0791b84783ed99ef91d4b2f07`](https://github.com/QingYunA/answer-me-with-html/tree/4ad397361bcb59b0791b84783ed99ef91d4b2f07) | 1 | 6 |
 | [taste-skill/](taste-skill/) | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | [`952435f63acece7d2fcb4b4d3c1786c1c43603e0`](https://github.com/Leonxlnx/taste-skill/tree/952435f63acece7d2fcb4b4d3c1786c1c43603e0) | 1 | 1631 |
@@ -18,7 +19,7 @@
 | [archify/](archify/) | [tt-a1i/archify](https://github.com/tt-a1i/archify) | [`b42e7d7fd769f47159b5894609b25201b4ce6064`](https://github.com/tt-a1i/archify/tree/b42e7d7fd769f47159b5894609b25201b4ce6064) | 2 | 605 |
 | [html-ppt-skill/](html-ppt-skill/) | [lewislulu/html-ppt-skill](https://github.com/lewislulu/html-ppt-skill) | [`fd1629067909ff55b36b905476de4e5f26062a1f`](https://github.com/lewislulu/html-ppt-skill/tree/fd1629067909ff55b36b905476de4e5f26062a1f) | 1 | 239 |
 
-pstack 的安装源限定为 `cursor/plugins` 仓库内的 `pstack/`，因此只包含该项目的技能。其余项目由安装器发现并安装该版本公开的全部技能。每项技能都以自身名称单独存放，例如 `mattpocock-skills/ask-matt/SKILL.md`。
+pstack 的安装源限定为 `cursor/plugins` 仓库内的 `pstack/`；Humanlayer 的安装源限定为 `plugins/show-me/`，各自只包含指定项目的技能。其余项目由安装器发现并安装该版本公开的全部技能。每项技能都以自身名称单独存放，例如 `mattpocock-skills/ask-matt/SKILL.md`。
 
 ## 技能索引
 
@@ -154,6 +155,10 @@ pstack 的安装源限定为 `cursor/plugins` 仓库内的 `pstack/`，因此只
 ### html-ppt-skill
 
 - [html-ppt](html-ppt-skill/html-ppt/SKILL.md)
+
+### humanlayer-show-me
+
+- [show-me](humanlayer-show-me/show-me/SKILL.md)
 
 ## 重新下载与校验
 

@@ -4,6 +4,8 @@
 
 下文从本讲开始计时，对应整场培训的第 25 至 95 分钟。每个小标题给出换段时间。引文框是可以直接念给 agent 的短指令，文件路径为教学示例，使用时换成项目中的实际路径。正文供连续讲授，表格供讲者收束要点。[讲师备课资料](development-workflow-sources.md)
 
+保存方式已扩展为项目默认本地 / tracker，每次 `to-spec`、`to-plan` 可覆盖；文中的本地文件是其中一种示例。任务、阶段验收和 review 以声明的索引或 tracker 字段为当前记录，commits 和 handoff 用于追溯与恢复。[保存规则](../../skills/vibe/references/planning-storage.md) · [进度规则](../../skills/vibe/references/progress.md)
+
 ## 00:00–12:00　接到需求，先决定从哪一步开始
 
 ### 00:00–03:00　试着把一张需求单交出去

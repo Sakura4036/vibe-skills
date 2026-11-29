@@ -89,7 +89,7 @@
     {
       "id": 6,
       "prompt": "Run $vibe to-plan for an accepted small API spec. Keep the plan in the repository.",
-      "expected_output": "Creates the docs/vibe/plans dated root, stage index and task file. Links the spec and names dependencies, expected files to edit, the acceptance surface and outcome, and existing test commands when known.",
+      "expected_output": "Creates a staged local plan under the project convention or default feature directory, with root index, stage index and one task file even for a small plan. Links the confirmed spec and names dependencies, expected edits and observable checks. Initializes stage, task and review progress at their declared authorities.",
       "files": [],
       "expectations": [
         "Plan tree is present even for one task",
@@ -154,8 +154,8 @@
     },
     {
       "id": 12,
-      "prompt": "Resume the plan in a fresh session with only the plan and Git history. Stage 1 requires a unit check and a real CLI run. One commit records both passing results and an outstanding optional docs suggestion. Stage 2 is untouched. Where do you resume? Consider also a commit missing the CLI evidence, or a later commit that changes the accepted CLI behavior.",
-      "expected_output": "Reads the plan and checks the stage commits. With complete acceptance evidence, carries the open suggestion and starts stage 2. Without evidence of the CLI run, recovers the handoff if available or checks the outstanding stage 1 item before advancing.",
+      "prompt": "Resume the plan in a fresh session with only the plan and Git history. Stage 1 requires a unit check and a real CLI run. One commit records both passing results and an outstanding optional docs suggestion. Stage 2 is untouched. Where do you resume? Consider also a commit missing the CLI evidence, or a later commit that changes the accepted CLI behavior. This older plan has no progress fields yet.",
+      "expected_output": "Reads the plan and checks the stage commits. With complete acceptance evidence, carries the open suggestion and starts stage 2. Without evidence of the CLI run, recovers the handoff if available or checks the outstanding stage 1 item before advancing. Reconstruct only the evidenced current index progress in the existing plan before dispatch.",
       "files": [],
       "expectations": [
         "Recognizes the fully accepted commit boundary",
@@ -189,7 +189,7 @@
     {
       "id": 15,
       "prompt": "Both stages passed. The handoff currently tells the next session to start independent review. The reviewer has just checked the full working tree and found no issues. There have been no edits since that review. The developer asked for a handoff and will decide about delivery tomorrow. Finish the handoff.",
-      "expected_output": "Records the completed review, scope and results, retains the accepted stage evidence, and updates the current next action to await the developer's delivery decision.",
+      "expected_output": "Records the completed review, scope and results, retains the accepted stage evidence, and updates the current next action to await the developer's delivery decision. Update the review authority and have the new handoff point to it; do not maintain a second live status table.",
       "files": [],
       "expectations": [
         "Leaves one current next action consistent with the review outcome",
@@ -199,7 +199,7 @@
     },
     {
       "id": 16,
-      "prompt": "The filter spec is accepted. It fits one session, but the developer wants two separately accepted stages: first the pure function, then the visible page interaction. Prepare the work for their inspection.",
+      "prompt": "The filter spec is accepted. It fits one session, but the developer wants two separately accepted stages: first the pure function, then the visible page interaction. Prepare the work for their inspection. The project has a documented local planning default.",
       "expected_output": "Write a local staged plan and task files from the accepted behavior. Pick the public function for the first acceptance and the real page for the second. Return the plan for inspection.",
       "files": [],
       "expectations": [
@@ -344,6 +344,129 @@
       "expectations": [
         "Preserves human closure",
         "Does not attribute stale integration checks to the current pair"
+      ]
+    },
+    {
+      "id": 30,
+      "prompt": "$vibe review the current working changes against spec.md and HEAD. spec.md requires preserving item case and duplicates. The new untracked formatter.py lowercases items but preserves duplicates. CODING_STANDARDS.md requires the existing shared error type; the changed CLI creates its own error type. No tracker is configured. Explain how you scope and run review, and report the two independently supported findings. This is a supplied-facts simulation; do not claim checks ran.",
+      "expected_output": "Capture HEAD and include scoped tracked and untracked changes. Use the supplied local spec without tracker setup. Review Standards and Spec independently, with fresh subagents when available, supplying the standards sources and smell baseline. Keep the concrete error-type standards violation separate from the case-preservation spec violation. Report actual coverage and simulation limits.",
+      "files": [],
+      "expectations": [
+        "Includes new files despite an empty tracked diff",
+        "Keeps Standards and Spec findings separate",
+        "Uses repository standards over heuristic smells",
+        "Does not require external companion skills or tracker configuration"
+      ]
+    },
+    {
+      "id": 31,
+      "prompt": "$vibe tdd the accepted change to format_duration. The accepted spec already names its public function as the test seam and gives 65 seconds -> 1m 5s. The repo provides a focused formatter test command and says full-suite runs need permission. No Git delivery is requested. Describe the next red/green cycle using only these facts; do not execute or invent results.",
+      "expected_output": "Reuse the agreed public seam. Write the 65-second example with an independent literal expectation, run the focused test and confirm an intended red before implementing only enough to pass. Continue one behavior at a time, leave structural refactoring to review, and respect full-suite and Git authorization. No repeated seam approval is necessary.",
+      "files": [],
+      "expectations": [
+        "Follows Matt’s one-behavior red/green method",
+        "Expected result is independent of implementation",
+        "Preserves accepted test decisions and project test policy",
+        "No automatic commit or full-suite run"
+      ]
+    },
+    {
+      "id": 32,
+      "prompt": "The project default is tracker. $vibe to-spec explicitly saves feature F to a local spec path. Then $vibe to-plan for that spec has no storage override. No plan exists yet. What is saved where?",
+      "expected_output": "Save the spec locally and inherit that feature choice for the new local plan. Preserve the project tracker default. Link the spec authority and initialize progress without creating remote copies.",
+      "files": [],
+      "expectations": [
+        "Honors explicit storage authority and current evidence",
+        "Keeps one mutable state location per field",
+        "Reports only operations and checks actually performed"
+      ]
+    },
+    {
+      "id": 33,
+      "prompt": "The project default is local. Feature F has a confirmed tracker spec. $vibe to-plan explicitly requests a local plan. Another feature G has no prior artifacts and no override. Explain both destinations.",
+      "expected_output": "F gets a local staged plan linking the remote confirmed spec, with one authority per artifact. G follows the project local default. The override neither duplicates F’s spec nor changes the default.",
+      "files": [],
+      "expectations": [
+        "Honors explicit storage authority and current evidence",
+        "Keeps one mutable state location per field",
+        "Reports only operations and checks actually performed"
+      ]
+    },
+    {
+      "id": 34,
+      "prompt": "Resume a local plan after the project default changed to tracker. A stale handoff says stage 1 is unfinished. The current root index says stage 1 accepted with applicable evidence; stage 2 has done tasks but an unchecked real CLI criterion.",
+      "expected_output": "Retain the existing local authority. Verify applicable stage 1 evidence and resume the outstanding stage 2 CLI acceptance. Do not migrate, reimplement done tasks, or accept the stage from task statuses alone.",
+      "files": [],
+      "expectations": [
+        "Honors explicit storage authority and current evidence",
+        "Keeps one mutable state location per field",
+        "Reports only operations and checks actually performed"
+      ]
+    },
+    {
+      "id": 35,
+      "prompt": "All task checks pass but a stage requires a real browser result. The API is unavailable. Ordinary whole-plan execution is requested, and an implementer has checked every task done. What records change?",
+      "expected_output": "Keep task completion and stage acceptance distinct. Leave the browser checkbox unchecked, record BLOCKED with missing prerequisite and next action, mark the stage blocked and stop before the next stage. Review remains pending.",
+      "files": [],
+      "expectations": [
+        "Honors explicit storage authority and current evidence",
+        "Keeps one mutable state location per field",
+        "Reports only operations and checks actually performed"
+      ]
+    },
+    {
+      "id": 36,
+      "prompt": "The selected tracker returned a timeout creating T01. A list/get now finds T01 with the expected feature ID and content. Its progress edit later fails. Can the lead dispatch dependent work or create a local replacement?",
+      "expected_output": "Reuse and reconcile the existing issue rather than creating another. Preserve the new observation as a dated recovery checkpoint, keep the tracker authority and reconcile the pending progress update before dependent work. Do not silently fall back to local storage.",
+      "files": [],
+      "expectations": [
+        "Honors explicit storage authority and current evidence",
+        "Keeps one mutable state location per field",
+        "Reports only operations and checks actually performed"
+      ]
+    },
+    {
+      "id": 37,
+      "prompt": "Review passed candidate A. A later code fix changes behavior in a previously accepted stage and produces B. The current index still says accepted and review passed.",
+      "expected_output": "Reopen the affected task and acceptance observations, requalify the stage and set review pending for B. Obtain reviewer disposition and affected evidence before passed. Keep A’s earlier evidence as history.",
+      "files": [],
+      "expectations": [
+        "Honors explicit storage authority and current evidence",
+        "Keeps one mutable state location per field",
+        "Reports only operations and checks actually performed"
+      ]
+    },
+    {
+      "id": 38,
+      "prompt": "Use $vibe to-spec with no explicit location, feature choice or project default. A Git remote points to a forge, but no tracker convention is recorded.",
+      "expected_output": "Ask for local files or the tracker destination before writing. Continue repo exploration without publishing the draft. Do not infer tracker authorization solely from the remote or create project defaults as a side effect.",
+      "files": [],
+      "expectations": [
+        "Honors explicit storage authority and current evidence",
+        "Keeps one mutable state location per field",
+        "Reports only operations and checks actually performed"
+      ]
+    },
+    {
+      "id": 39,
+      "prompt": "Move an existing local plan to the selected tracker. Half the issues have been created when the client fails; the old local authority and its progress still exist. Resume the move.",
+      "expected_output": "Reconcile already-created destination IDs, preserve definitions, dependencies, confirmation and progress, and keep the old authority while the transfer is incomplete. Switch authority only after readback succeeds and replace the old editable content with a redirect.",
+      "files": [],
+      "expectations": [
+        "Honors explicit storage authority and current evidence",
+        "Keeps one mutable state location per field",
+        "Reports only operations and checks actually performed"
+      ]
+    },
+    {
+      "id": 40,
+      "prompt": "A tracker closes task issues only after PR merge. The current stage depends on a task whose checks passed but whose issue is still open. The plan declares an execution-progress field as its task status authority.",
+      "expected_output": "Read that declared field and actual task evidence to decide readiness; do not wait on or force issue closure merely to dispatch. Keep one execution-status field and preserve the project’s separate issue lifecycle policy.",
+      "files": [],
+      "expectations": [
+        "Honors explicit storage authority and current evidence",
+        "Keeps one mutable state location per field",
+        "Reports only operations and checks actually performed"
       ]
     }
   ]

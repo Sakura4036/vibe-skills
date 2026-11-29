@@ -1,0 +1,13 @@
+> Reused from Matt Pocock; see [attribution](../NOTICE.md).
+
+Write a handoff document summarising the current conversation so a fresh agent can continue the work. For a local plan, save beside its index or at the project's designated handoff location. For a tracker plan, use its configured handoff/checkpoint location; a local checkpoint is allowed but points to the remote authority and is a dated recovery record. For standalone work, use the requested location or OS temporary directory. Return the readable absolute path or tracker locator.
+
+Include the next `$vibe` command or route, linking the plan and the package procedure it needs. The next session can use this installed package alone.
+
+Do not duplicate content already captured in other artifacts (specs, plans, ADRs, issues, commits, diffs). Reference them by path or URL instead.
+
+Redact any sensitive information, such as API keys, passwords, or personally identifiable information.
+
+If the user passed arguments, treat them as a description of what the next session will focus on and tailor the doc accordingly.
+
+For plan execution, first read and update the [authoritative progress](progress.md). Include its locators, checkout, original review base, uncommitted paths, evidence links, pending observations and next action. Reference current task, acceptance and review records rather than copying their mutable tables. Preserve storage overrides, delivery authorization, publication holds and remote state. If a progress write failed, keep the dated observation and required reconciliation explicit. Settle active assignments before returning the handoff. A handoff-only request ends after the locator is returned.
