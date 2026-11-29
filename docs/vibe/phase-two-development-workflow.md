@@ -12,7 +12,7 @@
 $vibe create-verification 为这个项目建立“编辑、保存、从列表重开”的验证流程，保留操作和读回结果。
 ```
 
-对于保存这样的关键副作用，首次建立或实质修改验证流程时，可以在获准的临时副本让服务仍提示成功、但丢弃写入。正常版本通过、故障版本在重开时失败，才证明这条检查能分辨两者。[验证流程的建立与维护](../skills/vibe/references/verification.md)
+对于保存这样的关键副作用，首次建立或实质修改验证流程时，可以在获准的临时副本让服务仍提示成功、但丢弃写入。正常版本通过、故障版本在重开时失败，才证明这条检查能分辨两者。[验证流程的建立与维护](../../skills/vibe/references/verification.md)
 
 ## 用同一个 implement 指定交付终点
 
@@ -37,7 +37,7 @@ $vibe create-verification 为这个项目建立“编辑、保存、从列表重
 | 创建或更新 PR | 主 agent | 向授权分支推送，复用匹配的开放 PR。回读远端仓库、base、来源分支和 head，核对 PR 正文中的独立审查 SHA 及可访问证据。 |
 | 等待 CI 并交付 | 主 agent → 开发者 | 核对项目预期检查的来源、实际版本、最新运行和结果。排队或运行中继续等；应出现的检查缺失则查触发条件。确认无适用 CI 时如实标明。最终回读 PR，把链接、当前 head 和结果交给开发者。 |
 
-若 CI 测试的是合并后的临时提交，还要确认它对应本 PR 当前的 head 与 base。开发者审 PR 时可以依次问三个问题：**完整 diff 符合 spec 吗？关键用户操作有可复查的结果吗？reviewer 和 CI 的证据都适用于当前 PR 吗？** [整份 plan 调度](../skills/vibe/references/implement-plan.md) · [候选版本审查与交付](../skills/vibe/references/plan-to-pr.md)
+若 CI 测试的是合并后的临时提交，还要确认它对应本 PR 当前的 head 与 base。开发者审 PR 时可以依次问三个问题：**完整 diff 符合 spec 吗？关键用户操作有可复查的结果吗？reviewer 和 CI 的证据都适用于当前 PR 吗？** [整份 plan 调度](../../skills/vibe/references/implement-plan.md) · [候选版本审查与交付](../../skills/vibe/references/plan-to-pr.md)
 
 ## 换会话：从第一个未完成项继续
 
@@ -46,7 +46,7 @@ $vibe implement 继续按 plan 执行到 PR。计划在 docs/vibe/plans/notes/00
 ```
 
 - **停在阶段中途**：交接记录写明工作区、阶段、task、未提交改动、已取得的证据和下一项验收。例如页面已改完、真实浏览器还没启动，新会话就从浏览器检查接手。仅凭 plan 和 commits 恢复时，要能还原一个已完整验收的阶段边界。
-- **停在推送、开 PR 或等 CI 期间**：交接记录保留发布授权、base、来源分支、最后审过的 SHA、PR 或作业链接、待办。即使没有 PR 编号，也先用来源与目标仓库、分支查远端。head 未变就接着等必要检查；head 已变就看新增差异、更新审查结论，并核对新版本的 CI。遇到已关闭、已合并或目标不一致的 PR，先查明状态再决定后续动作。[中断恢复与 CI 规则](../skills/vibe/references/pr-ci-resume.md)
+- **停在推送、开 PR 或等 CI 期间**：交接记录保留发布授权、base、来源分支、最后审过的 SHA、PR 或作业链接、待办。即使没有 PR 编号，也先用来源与目标仓库、分支查远端。head 未变就接着等必要检查；head 已变就看新增差异、更新审查结论，并核对新版本的 CI。遇到已关闭、已合并或目标不一致的 PR，先查明状态再决定后续动作。[中断恢复与 CI 规则](../../skills/vibe/references/pr-ci-resume.md)
 
 ## 培训演示：为什么这条 PR 可以交给人审
 

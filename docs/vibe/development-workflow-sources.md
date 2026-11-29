@@ -1,6 +1,6 @@
 # 常用开发流程和 skill · 讲师备课资料
 
-核对日期为 2026 年 11 月 28 日。备课时先读 Matt 的 `ask-matt`，看他如何决定下一步。讲到“谁来判断功能做好了”时，再读 pstack 的验证指南。讲稿里的 `$vibe` 指令以本仓库打包的技能入口为准。[Matt 的流程原文](https://github.com/mattpocock/skills/blob/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/ask-matt/SKILL.md) · [pstack 验证指南](https://github.com/cursor/plugins/blob/b7b93c36be9bcc36a74db438e0fd385d660bc559/pstack/docs/guide/06-verify-and-ship.md) · [本课程的技能入口](../skills/vibe/SKILL.md)
+核对日期为 2026 年 11 月 28 日。备课时先读 Matt 的 `ask-matt`，看他如何决定下一步。讲到“谁来判断功能做好了”时，再读 pstack 的验证指南。讲稿里的 `$vibe` 指令以本仓库打包的技能入口为准。[Matt 的流程原文](https://github.com/mattpocock/skills/blob/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/ask-matt/SKILL.md) · [pstack 验证指南](https://github.com/cursor/plugins/blob/b7b93c36be9bcc36a74db438e0fd385d660bc559/pstack/docs/guide/06-verify-and-ship.md) · [本课程的技能入口](../../skills/vibe/SKILL.md)
 
 ## Matt Pocock 怎样从一个想法走到实现
 
@@ -11,7 +11,7 @@
 | 谁来推进下一张票？ | 可以由开发者逐票启动 `/implement`，票与票之间清空上下文。也可以把整份 spec 交给 `/implement-spec`，由主 agent 读依赖图，为就绪的票分配独立分支和 worktree，再汇入集成分支。后者在 tracker 通过 PR 关票或开发者要求时开草稿 PR。[逐票实现](https://github.com/mattpocock/skills/blob/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/implement/SKILL.md) · [整份 spec 的调度与交付](https://github.com/mattpocock/skills/blob/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/implement-spec/SKILL.md) |
 | 写完后查什么？ | 实现时用 `/tdd` 按行为逐步推进。`/code-review` 先确定比较点，再检查改动是否符合项目标准、是否实现原始规格。写 PR 时 `/pr` 组织变更、前后证据和合并风险。`/retro` 回看怎样改善 agent 下次工作的环境，包括检查、规范和工具。[审查的两个维度](https://github.com/mattpocock/skills/blob/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/code-review/SKILL.md) · [实现、PR 与复盘的衔接](https://github.com/mattpocock/skills/blob/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/engineering/ask-matt/SKILL.md) |
 
-旧教程里的 `/to-prd`、`/to-issues` 可以在上游历史中找到。2026 年 7 月 2 日的提交将前者改名为 `/to-spec`，把规划与拆 issue 的工作合并到 `/to-tickets`。本课出现的 `$vibe to-plan` 是本项目命令，产出按阶段索引的本地计划。[上游改名与合并说明](https://github.com/mattpocock/skills/commit/386d4ff719a7c420ad1454232d0436b01f1b8c17) · [本地 plan 的结构](../skills/vibe/references/planning.md)
+旧教程里的 `/to-prd`、`/to-issues` 可以在上游历史中找到。2026 年 7 月 2 日的提交将前者改名为 `/to-spec`，把规划与拆 issue 的工作合并到 `/to-tickets`。本课出现的 `$vibe to-plan` 是本项目命令，产出按阶段索引的本地计划。[上游改名与合并说明](https://github.com/mattpocock/skills/commit/386d4ff719a7c420ad1454232d0436b01f1b8c17) · [本地 plan 的结构](../../skills/vibe/references/planning.md)
 
 ## pstack 如何让下一位 agent 也能验证功能
 
@@ -25,10 +25,10 @@
 
 | 课堂内容 | 本项目的依据 |
 | --- | --- |
-| 小改动直接做。交互拿不准时做可点击 UI 原型。开发者确认 spec 后，若需分阶段验收或跨会话，才用 `$vibe to-plan`，把 task 放在本地。 | [第一阶段的起点选择](phase-one-development-workflow.md) · [打包的规划流程](../skills/vibe/references/planning.md) |
-| 普通 `$vibe implement` 可接 task、spec 或整份 plan。整份 plan 默认共享当前工作区，同阶段无依赖且改动不重叠的 task 可并行。阶段验收通过后继续，失败或阻塞则报告。最后独立 review、修复与复查。 | [普通整份 plan 的执行与交接](../skills/vibe/references/implement-plan.md) |
-| 明确说“按 plan 执行到 PR”才委托该流程提交、推送并创建或更新 PR。在授权范围内修复明确缺陷并重验，由独立 reviewer 在候选提交复验，发布后对齐 PR head、审查证据和 CI。开发者分别决定合并和部署。 | [执行到 PR](../skills/vibe/references/plan-to-pr.md) · [中断恢复与 CI 归属](../skills/vibe/references/pr-ci-resume.md) |
-| `$vibe create-verification`、`$vibe maintain-verification` 是本包入口。项目提供环境、数据和运行工具。L1 单元、L2 集成、L3 服务端到端、L4 浏览器是课程采用的分层。对持久化等关键断言，用一次正常保存和一次“应答成功但丢写”的受控故障检验，观察哪一步能将两者区分。 | [测试层级、项目 verify 与故障对照](../skills/vibe/references/verification.md) · [两阶段课程案例](phase-two-development-workflow.md) |
+| 小改动直接做。交互拿不准时做可点击 UI 原型。开发者确认 spec 后，若需分阶段验收或跨会话，才用 `$vibe to-plan`，把 task 放在本地。 | [第一阶段的起点选择](phase-one-development-workflow.md) · [打包的规划流程](../../skills/vibe/references/planning.md) |
+| 普通 `$vibe implement` 可接 task、spec 或整份 plan。整份 plan 默认共享当前工作区，同阶段无依赖且改动不重叠的 task 可并行。阶段验收通过后继续，失败或阻塞则报告。最后独立 review、修复与复查。 | [普通整份 plan 的执行与交接](../../skills/vibe/references/implement-plan.md) |
+| 明确说“按 plan 执行到 PR”才委托该流程提交、推送并创建或更新 PR。在授权范围内修复明确缺陷并重验，由独立 reviewer 在候选提交复验，发布后对齐 PR head、审查证据和 CI。开发者分别决定合并和部署。 | [执行到 PR](../../skills/vibe/references/plan-to-pr.md) · [中断恢复与 CI 归属](../../skills/vibe/references/pr-ci-resume.md) |
+| `$vibe create-verification`、`$vibe maintain-verification` 是本包入口。项目提供环境、数据和运行工具。L1 单元、L2 集成、L3 服务端到端、L4 浏览器是课程采用的分层。对持久化等关键断言，用一次正常保存和一次“应答成功但丢写”的受控故障检验，观察哪一步能将两者区分。 | [测试层级、项目 verify 与故障对照](../../skills/vibe/references/verification.md) · [两阶段课程案例](phase-two-development-workflow.md) |
 
 ## 深入阅读
 

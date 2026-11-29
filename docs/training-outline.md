@@ -1,5 +1,7 @@
 # 面向开发者的 AI Coding 培训大纲
 
+讲稿按 [Vibe 版](vibe/README.md)和[开源版](open-source/README.md)分目录存放，通用的第一、三、四讲及备课资料放在 `shared/`。
+
 **对象**　有日常开发、测试和代码审查经验，刚开始接触 AI coding 的开发者。
 
 **形式**　120 分钟讲授。沿用大家熟悉的需求评审、任务拆分、实现、测试和 PR，讲清引入 agent 后，每一步开发者需要给它什么、可以委托什么、靠什么判断完成。四份讲稿各自从 00:00 计时。全场第 25、95、110 分钟换讲，第 120 分钟收束。短指令用于口述说明，资料链接和讲者速查表留作备查。
@@ -13,7 +15,7 @@
 
 ## 一、AI coding 基础知识 · 25 分钟
 
-本节配套材料：[25 分钟讲稿](ai-coding-foundations.md) · [讲师资料页](ai-coding-foundations-sources.md)
+本节配套材料：[25 分钟讲稿](shared/ai-coding-foundations.md) · [讲师资料页](shared/ai-coding-foundations-sources.md)
 
 | 分钟 | 讲题 | 讲解要点 |
 | --- | --- | --- |
@@ -25,10 +27,10 @@
 
 本节有两份 70 分钟讲稿，同一时段任选一份。
 
-- **个人工作流版**沿用下表，用 `$vibe implement` 讲普通实现和“按 plan 执行到 PR”。[讲稿](development-workflow.md) · [备课资料](development-workflow-sources.md)
-- **开源版**用 Matt 的 `/implement` 带单票、用 `/implement-spec` 调度整份规格，再接 pstack 的项目验证和 PR 跟进。六段时长与下表一致。衔接第三讲时，复述和文字整理可直接举 pstack 的 `/in-your-own-words` 和 `/unslop`。[讲稿](open-source-development-workflow.md) · [备课资料](open-source-development-workflow-sources.md)
+- **个人工作流版**沿用下表，用 `$vibe implement` 讲普通实现和“按 plan 执行到 PR”。[讲稿](vibe/development-workflow.md) · [备课资料](vibe/development-workflow-sources.md)
+- **开源版**用 Matt 的 `/implement` 带单票、用 `/implement-spec` 调度整份规格，再接 pstack 的项目验证和 PR 跟进。六段时长与下表一致。衔接第三讲时，复述和文字整理可直接举 pstack 的 `/in-your-own-words` 和 `/unslop`。[讲稿](open-source/open-source-development-workflow.md) · [备课资料](open-source/open-source-development-workflow-sources.md)
 
-从一张需求单串起需求澄清、交互确认、spec、plan、实现、验证、review 和 PR。用 Matt Pocock 的 skills 讲清这条主线，用 pstack 引出按用户可观察的结果做验证，再用个人工作流说明如何取舍。下表为个人工作流版，指令取自自包含的 vibe-skills，统一入口是 `$vibe`。[技能入口](../skills/vibe/SKILL.md) · [第一阶段底稿](phase-one-development-workflow.md) · [第二阶段底稿](phase-two-development-workflow.md)
+从一张需求单串起需求澄清、交互确认、spec、plan、实现、验证、review 和 PR。用 Matt Pocock 的 skills 讲清这条主线，用 pstack 引出按用户可观察的结果做验证，再用个人工作流说明如何取舍。下表为个人工作流版，指令取自自包含的 vibe-skills，统一入口是 `$vibe`。[技能入口](../skills/vibe/SKILL.md) · [第一阶段底稿](vibe/phase-one-development-workflow.md) · [第二阶段底稿](vibe/phase-two-development-workflow.md)
 
 | 分钟 | 讲题 | 开发者需要掌握的判断与相关 skill |
 | --- | --- | --- |
@@ -50,7 +52,7 @@
 
 ## 三、其他常用 skills · 15 分钟
 
-本节配套材料：[15 分钟讲稿](other-skills.md) · [讲师备课资料](other-skills-sources.md)
+本节配套材料：[15 分钟讲稿](shared/other-skills.md) · [讲师备课资料](shared/other-skills-sources.md)
 
 | 分钟 | 使用场景 | 讲解重点 |
 | --- | --- | --- |
@@ -60,7 +62,7 @@
 
 ## 四、常用工具介绍 · 10 分钟
 
-本节配套材料：[10 分钟讲稿](developer-tools.md) · [讲师备课资料](developer-tools-sources.md)
+本节配套材料：[10 分钟讲稿](shared/developer-tools.md) · [讲师备课资料](shared/developer-tools-sources.md)
 
 | 分钟 | 讲题 | 讲解重点 |
 | --- | --- | --- |

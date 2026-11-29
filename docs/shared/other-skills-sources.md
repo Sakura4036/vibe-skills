@@ -1,14 +1,14 @@
 # 其他常用 skills｜讲师备课资料
 
-配合[第三讲讲稿](other-skills.md)，按 5、6、4 分钟备课。2026 年 11 月 28 日核对，外部链接固定到原作者仓库的具体提交。项目内可直接查阅的入口是 [$vibe](../skills/vibe/SKILL.md)。
+配合[第三讲讲稿](other-skills.md)，按 5、6、4 分钟备课。2026 年 11 月 28 日核对，外部链接固定到原作者仓库的具体提交。项目内可直接查阅的入口是 [$vibe](../../skills/vibe/SKILL.md)。
 
 ## 理解、复述与文字表达 · 5 分钟
 
 | 课堂问题 | 可以怎样讲 | 来源 |
 | --- | --- | --- |
-| “用户希望操作前确认，还是操作后撤销？” | pstack 的 `/in-your-own-words` 请助手用自己的话复述**用户的目标和要解决的问题**。本地 `$vibe repeat` 还要求复述约束、未决事项，给出可观察的成功例，并等用户确认。讲稿用“确认”和“撤销”说明：同一个“操作保护”需求，复述时才听得出 agent 对操作时机的理解。 | [pstack 的 in-your-own-words](https://github.com/cursor/plugins/blob/b7b93c36be9bcc36a74db438e0fd385d660bc559/pstack/skills/in-your-own-words/SKILL.md) · [vibe 的 repeat 约定](../skills/vibe/references/development.md#repeat-and-grill) |
+| “用户希望操作前确认，还是操作后撤销？” | pstack 的 `/in-your-own-words` 请助手用自己的话复述**用户的目标和要解决的问题**。本地 `$vibe repeat` 还要求复述约束、未决事项，给出可观察的成功例，并等用户确认。讲稿用“确认”和“撤销”说明：同一个“操作保护”需求，复述时才听得出 agent 对操作时机的理解。 | [pstack 的 in-your-own-words](https://github.com/cursor/plugins/blob/b7b93c36be9bcc36a74db438e0fd385d660bc559/pstack/skills/in-your-own-words/SKILL.md) · [vibe 的 repeat 约定](../../skills/vibe/references/development.md#repeat-and-grill) |
 | “刚才那段回复，能说人话吗？” | pstack 的 `/bro` 简化**助手自身的上一条回复**。若上一句是“前端状态与持久化状态不一致”，可以改成“页面显示已保存，重新打开后却看到了旧正文。” | [pstack 的 bro](https://github.com/cursor/plugins/blob/b7b93c36be9bcc36a74db438e0fd385d660bc559/pstack/skills/bro/SKILL.md) |
-| “这段 PR 说明能让评审者看懂吗？” | 给 `unslop` 一段原文和已有验证记录。可以删去“全面优化”一类泛称，保留原文的“只重试超时项”和“断网恢复尚未验证”。pstack 提供逐条写作规则，本地 `$vibe unslop` 特别要求保留作者的术语、语气、不确定性与引用。 | [pstack 的 unslop](https://github.com/cursor/plugins/blob/b7b93c36be9bcc36a74db438e0fd385d660bc559/pstack/skills/unslop/SKILL.md) · [vibe 的 unslop 约定](../skills/vibe/references/development.md#review-pr-and-unslop) |
+| “这段 PR 说明能让评审者看懂吗？” | 给 `unslop` 一段原文和已有验证记录。可以删去“全面优化”一类泛称，保留原文的“只重试超时项”和“断网恢复尚未验证”。pstack 提供逐条写作规则，本地 `$vibe unslop` 特别要求保留作者的术语、语气、不确定性与引用。 | [pstack 的 unslop](https://github.com/cursor/plugins/blob/b7b93c36be9bcc36a74db438e0fd385d660bc559/pstack/skills/unslop/SKILL.md) · [vibe 的 unslop 约定](../../skills/vibe/references/development.md#review-pr-and-unslop) |
 | “请求超时后重试，可能发生什么？” | `answer-me-with-html` 适合把涉及多步的答案留作一页。可并排呈现客户端和服务端的事件顺序、重试结果与判断依据。模型写扩展 Markdown 草稿，随包的 `am` 工具负责渲染 HTML。 | [QingYunA 的技能入口与渲染步骤](https://github.com/QingYunA/answer-me-with-html/blob/4ad397361bcb59b0791b84783ed99ef91d4b2f07/skills/answer-me-with-html/SKILL.md) |
 
 **讲者提示。** pstack 原仓库给上述三个技能都设置了 `disable-model-invocation: true`。讲命令时可沿用上游的 Cursor 写法；在 Claude Code 以插件安装时，原作者给出的规则会添加 `pstack:` 前缀，例如 `/pstack:in-your-own-words`。若听众问起“换会话怎么复述”，Matt Pocock 的 `handoff` 面向接手工作的下一个 agent，把会话要点写入临时目录，并引用已有 spec、plan 或 commit。[pstack 的宿主说明](https://github.com/cursor/plugins/blob/b7b93c36be9bcc36a74db438e0fd385d660bc559/pstack/README.md) · [Matt 的 handoff](https://github.com/mattpocock/skills/blob/bbadaa631c37af594e5a05c9cefacd9956136b18/skills/productivity/handoff/SKILL.md)

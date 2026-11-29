@@ -44,4 +44,4 @@
 | 上下文够长，模型就一定用得好吗？ | Liu 等人在多文档问答和键值检索实验中调整相关信息的位置，发现所测模型对中间位置的信息往往利用较差。论文能支持“长度之外，位置也值得测”；课堂用“关键信息放在不同位置”解释实验设计，200k 或 300k 不能据此推为通用拐点。[Lost in the Middle，TACL 2024](https://aclanthology.org/2024.tacl-1.9/) |
 | 继续、压缩、交接、派子 agent，各保留什么？ | 延续会话可跟进同一问题；压缩以摘要维持当前任务；交接可把目标、已验事实、未决事项和下一步写到持久文件；子 agent 可在独立上下文执行一个边界明确的任务，再交回结果。Anthropic 的长任务案例用进度文件、Git 历史和功能清单在新会话接续工作。[会话管理](https://code.claude.com/docs/en/sessions) · [上下文窗口](https://code.claude.com/docs/en/context-window) · [子 agent](https://code.claude.com/docs/en/sub-agents) · [长任务 harness 工程案例](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) |
 
-最初的 harness 讨论由课程作者提供。公开分享页本次只返回页面标题，六项讲解角度依据本项目的交接笔记整理；技术细节可按表中原论文和工程说明复核。[原始讨论入口](https://chatgpt.com/share/6b0ad6c5-e74c-83ee-b70e-99d19edccbad) · [课程交接笔记](training-handoff.md)
+最初的 harness 讨论由课程作者提供。公开分享页本次只返回页面标题，六项讲解角度依据本项目的交接笔记整理；技术细节可按表中原论文和工程说明复核。[原始讨论入口](https://chatgpt.com/share/6b0ad6c5-e74c-83ee-b70e-99d19edccbad) · [课程交接笔记](../training-handoff.md)

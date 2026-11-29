@@ -188,4 +188,4 @@ Matt 的 `/pr` 负责写正文。读者要在很短的时间里看懂变化在�
 | 建立项目验证能力 | pstack `/create-verification-skill` 生成，项目自己的 verify skill 执行，`/maintain-verification-skill` 维护 | reviewer 能独立驱动真实入口；生成器实跑的功能和维护时覆盖的功能均可查。 |
 | 按计划执行到可审 PR | Matt 负责票图并明确委托到 PR，结合项目 verify 与 pstack Babysit；已按 PR 分项的队列也可直接选 Autopilot-stack | 已有 PR、最新 head、适用的独立验证与 CI 对得上，开发者接手审查。 |
 
-[讲师备课资料与上游原文](open-source-development-workflow-sources.md) · [课程大纲](training-outline.md)
+[讲师备课资料与上游原文](open-source-development-workflow-sources.md) · [课程大纲](../training-outline.md)

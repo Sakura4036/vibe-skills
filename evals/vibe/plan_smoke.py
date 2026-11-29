@@ -49,13 +49,9 @@ def git(repo, *args):
 
 
 def prepare(parent=None):
-    script = Path(__file__).resolve()
-    source_root = script.parents[3]
-    if parent is None and script == source_root / "skills/vibe/evals/plan_smoke.py":
-        if (source_root / ".codex-plugin/plugin.json").is_file():
-            parent = source_root / "tests/cases"
-    if parent is not None:
-        parent.mkdir(parents=True, exist_ok=True)
+    if parent is None:
+        parent = Path(__file__).resolve().parents[2] / "tests/cases"
+    parent.mkdir(parents=True, exist_ok=True)
     repo = Path(tempfile.mkdtemp(prefix="vibe-plan-smoke-", dir=parent)).resolve()
     for name, content in FILES.items():
         path = repo / name
