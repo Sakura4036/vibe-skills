@@ -23,9 +23,12 @@
 
 ## 二、常用开发流程和 skill · 70 分钟
 
-本节配套材料：[70 分钟讲稿](development-workflow.md) · [讲师备课资料](development-workflow-sources.md)
+本节有两份 70 分钟讲稿，同一时段任选一份。
 
-从一张需求单串起需求澄清、交互确认、spec、plan、实现、验证、review 和 PR。用 Matt Pocock 的 skills 讲清这条主线，用 pstack 引出按用户可观察的结果做验证，再用个人工作流说明如何取舍。贯穿本节的指令取自自包含的 vibe-skills，统一入口是 `$vibe`。[技能入口](../skills/vibe/SKILL.md) · [第一阶段底稿](phase-one-development-workflow.md) · [第二阶段底稿](phase-two-development-workflow.md)
+- **个人工作流版**沿用下表，用 `$vibe implement` 讲普通实现和“按 plan 执行到 PR”。[讲稿](development-workflow.md) · [备课资料](development-workflow-sources.md)
+- **开源版**用 Matt 的 `/implement` 带单票、用 `/implement-spec` 调度整份规格，再接 pstack 的项目验证和 PR 跟进。六段时长与下表一致。衔接第三讲时，复述和文字整理可直接举 pstack 的 `/in-your-own-words` 和 `/unslop`。[讲稿](open-source-development-workflow.md) · [备课资料](open-source-development-workflow-sources.md)
+
+从一张需求单串起需求澄清、交互确认、spec、plan、实现、验证、review 和 PR。用 Matt Pocock 的 skills 讲清这条主线，用 pstack 引出按用户可观察的结果做验证，再用个人工作流说明如何取舍。下表为个人工作流版，指令取自自包含的 vibe-skills，统一入口是 `$vibe`。[技能入口](../skills/vibe/SKILL.md) · [第一阶段底稿](phase-one-development-workflow.md) · [第二阶段底稿](phase-two-development-workflow.md)
 
 | 分钟 | 讲题 | 开发者需要掌握的判断与相关 skill |
 | --- | --- | --- |
