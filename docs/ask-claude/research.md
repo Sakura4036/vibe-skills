@@ -27,4 +27,4 @@
 
 [skills.sh 的 ask-claude 条目](https://www.skills.sh/materialofair/oh-my-codex/ask-claude) 是 OMX fork，仍依赖 wrapper。[SkillHub 的 hunvreus 条目](https://www.skillhub.club/skills/hunvreus-skill-issue-second-opinion) 和 [Trail of Bits 条目](https://www.skillhub.club/skills/trailofbits-skills-second-opinion) 可用于发现项目，但以固定 GitHub 源码为准。
 
-已存在的 Matt `ask-matt` 是技能路由器，`claude-handoff` 是后台任务移交；pstack `arena` 依赖宿主多候选与 judge。它们不实现这里的 Claude CLI 双向讨论与两种修复分工，因此未用作本 skill 的底座。来源适配及许可证原文随 `skills/ask-claude/licenses/` 分发。
+已存在的 Matt `ask-matt` 是技能路由器，`claude-handoff` 是后台任务移交；pstack `arena` 依赖宿主多候选与 judge。它们不实现这里的 Claude CLI 双向讨论与两种修复分工，因此未用作本 skill 的底座。来源适配记录见[第三方记录](../third-party-skills.md)。

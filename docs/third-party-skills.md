@@ -36,7 +36,7 @@ Matt 和 pstack 的版本沿用早期实现记录的固定引用。早期实现�
 | 疑难 bug | Matt `diagnosing-bugs` | 保留六阶段诊断和 human-loop 脚本，改为包内相对链接。沿用秘密脱敏、真实失败信号和回归要求。 |
 | handoff / retro | Matt 同名技能 | handoff 引用原始材料、保护敏感信息；plan 交接放在计划目录，保留阶段和授权。retro 保留环境改进分类，包内说明写作规则，按需运行并沿用项目知识分层。 |
 
-本次直接复用和改写以固定 Matt、pstack 快照为实际输入。所需原文例子和 helper 一并进入 `skills/vibe/`；许可原文保存在 `skills/vibe/licenses/`，`references/` 的安装快照不因包内适配而改写。
+本次直接复用和改写以固定 Matt、pstack 快照为实际输入。所需原文例子和 helper 一并进入 `skills/vibe/`；`references/` 的安装快照不因包内适配而改写。
 
 保存方式与进度扩展的后续验证见[专项记录](vibe/planning-storage-verification.md)，覆盖项目默认、逐次覆盖、唯一进度归属、执行及跨会话恢复。
 
@@ -51,7 +51,7 @@ Matt 和 pstack 的版本沿用早期实现记录的固定引用。早期实现�
 | [Yeachan-Heo/oh-my-codex](https://github.com/Yeachan-Heo/oh-my-codex/tree/e3d08fe5572c26eb059ca45a42514052ebec2de5) · `e3d08fe5572c26eb059ca45a42514052ebec2de5` | `skills/ask`，归档 `references/oh-my-codex/ask/` | 仅调查比较，未采用内容；外部 wrapper 依赖和缺少明确 session 合同不符合本包目标。MIT。 |
 | [trailofbits/skills](https://github.com/trailofbits/skills/tree/149d7b21f4067765b82e67029730b42d228ef4b4) · `149d7b21f4067765b82e67029730b42d228ef4b4` | `plugins/second-opinion/skills/second-opinion`，归档 `references/trailofbits-skills/second-opinion/` | 仅调查比较，未采用文本、schema 或实现；调用方向与会话要求不同。上游技能采用 CC-BY-SA-4.0。 |
 
-本地 Matt、pstack 的已有技能不覆盖此工作流，因此不作为本技能底座。保留所采用来源的方法和结束条件，再叠加用户确认的边界。许可原文保存在 `skills/ask-claude/licenses/`。[设计约定](ask-claude/design.md) · [接口调查](ask-claude/research.md)
+本地 Matt、pstack 的已有技能不覆盖此工作流，因此不作为本技能底座。保留所采用来源的方法和结束条件，再叠加用户确认的边界。[设计约定](ask-claude/design.md) · [接口调查](ask-claude/research.md)
 
 ## ask-codex
 
@@ -59,16 +59,16 @@ Matt 和 pstack 的版本沿用早期实现记录的固定引用。早期实现�
 
 保留同任务同 thread、文件 brief、串行调用、结果记录和有理由地采纳或拒绝意见的方法。CLI transport 按 OpenAI 官方接口适配为 exec / JSONL / 显式 resume；每轮核对模型、cwd 和 sandbox，审查只读、修复 workspace-write，再切回只读。四种分工、初审加两次复审上限和停止后用户决策沿用已确认约定。
 
-未引入 devdroid 的 managed Codex daemon、远程消息和默认全权限，未采用 oh-my-codex / Trail of Bits 的文本、schema 或实现。许可原文保存在 `skills/ask-codex/licenses/`。[设计约定](ask-codex/design.md) · [接口调查](ask-codex/research.md)
+未引入 devdroid 的 managed Codex daemon、远程消息和默认全权限，未采用 oh-my-codex / Trail of Bits 的文本、schema 或实现。[设计约定](ask-codex/design.md) · [接口调查](ask-codex/research.md)
 
 ## html-deck
 
 `skills/html-deck/` 的模板和页面规则来自本地 `ai-sharing` 项目的 V7，核对版本为 `747ec3fcb6d80901348e960cb49cc57ff23d6abd`。`AGENTS.md` 与 `decks/v7/redesign/` 记录逐页修改后的版式、节奏、编辑器和讲者备注；安装包把原始示例材料换成了独立的浏览器示例。[规则](../skills/html-deck/references/rules.md) · [示例页面](../skills/html-deck/assets/template/_parts/10-demo.html)
 
-静态 HTML、键盘放映与讲者视图的设计参考 [lewislulu/html-ppt-skill](https://github.com/lewislulu/html-ppt-skill/blob/fd1629067909ff55b36b905476de4e5f26062a1f/SKILL.md) 的快照 `fd1629067909ff55b36b905476de4e5f26062a1f`。生成、运行和审查所需文件均随包提供；许可原文保存在 `skills/html-deck/licenses/html-ppt-MIT.txt`。
+静态 HTML、键盘放映与讲者视图的设计参考 [lewislulu/html-ppt-skill](https://github.com/lewislulu/html-ppt-skill/blob/fd1629067909ff55b36b905476de4e5f26062a1f/SKILL.md) 的快照 `fd1629067909ff55b36b905476de4e5f26062a1f`。生成、运行和审查所需文件均随包提供。
 
 ## 许可与维护
 
-各包的 `licenses/` 目录保存上游许可原文，本页只记录来源与采用范围，不能替代上游许可条款。仓库整体以 [MIT](../LICENSE) 授权。
+本页只记录来源与采用范围，不能替代上游许可条款；仓库以 [MIT](../LICENSE) 授权。
 
 更新参考版本时，同时记录完整 SHA、具体文件、采用的内容及本包对应位置。未确认的历史版本继续标为未记录。

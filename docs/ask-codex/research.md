@@ -24,6 +24,6 @@
 | devdroid / ask，`26a97560d68e98df5650bd28ac343c9c9ea4bb63` | 同任务同 thread、文件 brief、串行调用和结果记录。使用原生 exec，未引入其 Codex daemon、跨会话消息或全权限默认。 |
 | hunvreus / second-opinion，`5d02207741cc3bb801298815ad6747f990b032fa` | proposal → feedback → 宿主核实后采纳或拒绝并解释理由，扩展成用户确认的有界多轮。 |
 
-上述 installable payload 已在 `references/devdroid/ask/` 与 `references/skill-issue/second-opinion/`，版本没有变更。Apache-2.0 / MIT 许可原文随本包 `skills/ask-codex/licenses/` 保留。
+上述 installable payload 已在 `references/devdroid/ask/` 与 `references/skill-issue/second-opinion/`，版本没有变更。Apache-2.0 / MIT 来源记录见[第三方记录](../third-party-skills.md)。
 
 此前已归档的 OMX 与 Trail of Bits 继续仅作候选比较，没有采用其文本、schema 或实现。尤其未沿用 ephemeral 会话或自动模型替换规则。具体来源、补充与适配登记在 [第三方记录](../third-party-skills.md)。

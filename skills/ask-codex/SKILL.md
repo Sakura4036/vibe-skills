@@ -42,4 +42,3 @@ review 类默认只授权本次任务的本地修改和相关验证。提交、�
 - [references/cli.md](references/cli.md)：调用示例、状态恢复、工具权限与 CLI 限制。首次运行和恢复任务时阅读。
 - [references/workflows.md](references/workflows.md)：四种模式的 brief、处理循环和通过标准。阅读本次模式对应部分。
 - `references/review.schema.json`：helper 使用的审查结果结构。
-- `licenses/`：随包保留的上游许可原文。
