@@ -1,4 +1,4 @@
-// node evals/explainer-deck/browser_smoke.cjs
+// node evals/html-deck/browser_smoke.cjs
 // Needs Playwright, Chromium and Python with pypdfium2. Optional paths:
 // PLAYWRIGHT_MODULE, CHROMIUM_EXECUTABLE, PYTHON.
 const assert = require('node:assert/strict');
@@ -11,7 +11,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const repo = path.resolve(__dirname, '../..');
 const parent = path.join(repo, 'tests/cases');
 fs.mkdirSync(parent, { recursive: true });
-const testCase = fs.mkdtempSync(path.join(parent, 'explainer-browser-'));
+const testCase = fs.mkdtempSync(path.join(parent, 'html-deck-browser-'));
 const screenshots = path.join(testCase, 'screenshots');
 const python = process.env.PYTHON || 'python3';
 const title = 'C++ vector<int> & "引用"';
@@ -19,7 +19,7 @@ const base = 'http://deck.test';
 
 function prepare() {
   console.log('Evidence directory:', testCase);
-  fs.cpSync(path.join(repo, 'skills/explainer-deck'), path.join(testCase, 'skill'), { recursive: true });
+  fs.cpSync(path.join(repo, 'skills/html-deck'), path.join(testCase, 'skill'), { recursive: true });
   fs.mkdirSync(screenshots);
   for (const name of ['demo', 'blank']) {
     const args = name === 'blank' ? ['--no-demo', '--title', title] : [];

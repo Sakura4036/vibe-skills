@@ -2,7 +2,7 @@
 
 一组面向 coding agent 的 skills，核心是 `$vibe`：用一个入口完成项目配置、需求讨论、实现、验证和代码审查。小改动直接做；复杂需求先确认 spec，需要分阶段验收或跨会话时再拆 plan。
 
-仓库同时提供 `ask-claude`、`ask-codex` 和 `explainer-deck`，各自独立安装、互不依赖。
+仓库同时提供 `ask-claude`、`ask-codex` 和 `html-deck`，各自独立安装、互不依赖。
 
 ## 技能一览
 
@@ -11,7 +11,7 @@
 | `vibe` | 项目配置、需求澄清、spec / plan、实现、验证、review、PR 和文字整理。 | `$vibe` |
 | `ask-claude` | 通过本机 Claude Code CLI 咨询、讨论决策，或执行代码审查与有界修复。 | `$ask-claude` |
 | `ask-codex` | 通过本机 Codex CLI 咨询、讨论决策，或执行代码审查与有界修复。 | `$ask-codex` |
-| `explainer-deck` | 制作讲解型 HTML 幻灯片，带讲者备注、讲者视图和可试讲示例。 | `$explainer-deck` |
+| `html-deck` | 制作讲解型 HTML 幻灯片，带讲者备注、讲者视图和可试讲示例。 | `$html-deck` |
 
 下文以 `$vibe` 为主线；其余技能各有独立章节。
 
@@ -43,7 +43,7 @@ Claude Code，在会话中运行：
 npx skills add Sakura4036/vibe-skills --global --agent codex --skill vibe
 ```
 
-`--skill` 换成 `ask-claude`、`ask-codex` 或 `explainer-deck` 可单独安装对应技能。安装到 `~/.agents/skills/`；其他客户端替换 `--agent`，Windows PowerShell 无法运行 `npx` 时使用 `npx.cmd`。从本地克隆安装时，可直接指向技能目录，例如 `npx skills add ./skills/explainer-deck --agent codex`。
+`--skill` 换成 `ask-claude`、`ask-codex` 或 `html-deck` 可单独安装对应技能。安装到 `~/.agents/skills/`；其他客户端替换 `--agent`，Windows PowerShell 无法运行 `npx` 时使用 `npx.cmd`。从本地克隆安装时，可直接指向技能目录，例如 `npx skills add ./skills/html-deck --agent codex`。
 
 ## vibe
 
@@ -143,15 +143,15 @@ npx skills add Sakura4036/vibe-skills --agent claude-code --skill ask-codex
 
 Codex 中使用 `$ask-codex`，其他 IDE 沿用各自的技能调用方式。`review` 由当前 agent 修复，`review-fix` 由 Codex 修复；初审后最多两次复审，仍有未决项就停止报告。每轮保持同一 thread，审查使用 read-only，修复使用 workspace-write，复审显式切回只读。[完整使用约定](skills/ask-codex/SKILL.md) · [接口与来源调查](docs/ask-codex/research.md)
 
-## explainer-deck
+## html-deck
 
-要为第一次接触主题的听众做分享或科普，可以单独使用 `$explainer-deck`。它生成可用方向键放映的 HTML 幻灯片，带讲者备注、讲者视图和一套可以试讲的 12 页示例。
+要为第一次接触主题的听众做分享或科普，可以单独使用 `$html-deck`。它生成可用方向键放映的 HTML 幻灯片，带讲者备注、讲者视图和一套可以试讲的 12 页示例。
 
 ```sh
-npx skills add Sakura4036/vibe-skills --agent codex --skill explainer-deck
+npx skills add Sakura4036/vibe-skills --agent codex --skill html-deck
 ```
 
-从本地克隆安装时运行 `npx skills add ./skills/explainer-deck --agent codex`。[制作流程与示例入口](skills/explainer-deck/SKILL.md)
+从本地克隆安装时运行 `npx skills add ./skills/html-deck --agent codex`。[制作流程与示例入口](skills/html-deck/SKILL.md)
 
 ## Reference
 

@@ -1,4 +1,4 @@
-/* explainer-deck runtime：缩放舞台、翻页和逐步出现、章节进度、讲者备注、讲者视图、深色切换。一般不用改。 */
+/* html-deck runtime：缩放舞台、翻页和逐步出现、章节进度、讲者备注、讲者视图、深色切换。一般不用改。 */
 (() => {
   const stage = document.getElementById('stage');
   const slides = [...document.querySelectorAll('.slide')];

@@ -1,9 +1,9 @@
 ---
-name: explainer-deck
+name: html-deck
 description: 制作、修改和审查用于培训、技术分享或科普的讲解型 HTML 幻灯片。适用于需要给第一次接触主题的听众讲清原理、步骤或判断方法的演示稿，含讲者备注、可操作示例和逐页审查。
 ---
 
-# explainer-deck
+# html-deck
 
 在 `_parts/*.html` 写页面，用 `build.py` 生成可在浏览器放映的 `index.html`。幻灯片呈现观众需要看的例子、过程和判断依据，讲者的解释写进每页的 notes。
 
@@ -36,7 +36,7 @@ description: 制作、修改和审查用于培训、技术分享或科普的讲�
 默认生成可试讲的 12 页示例《同一张首页，第二次还要下载吗？》。命令在目标项目运行，先把 `SKILL_DIR` 换成本机安装的 skill 目录。
 
 ```bash
-SKILL_DIR="/path/to/explainer-deck"
+SKILL_DIR="/path/to/html-deck"
 python3 "$SKILL_DIR/scripts/new_deck.py" ./browser-demo
 ```
 

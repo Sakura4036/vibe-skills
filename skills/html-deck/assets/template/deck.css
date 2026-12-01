@@ -1,4 +1,4 @@
-/* explainer-deck · 通用样式。part 专用的组件写在各自的 _parts/*.html 的 <style> 里，起不重复的 class 名。 */
+/* html-deck · 通用样式。part 专用的组件写在各自的 _parts/*.html 的 <style> 里，起不重复的 class 名。 */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=JetBrains+Mono:wght@300..700&family=Noto+Sans+SC:wght@300..700&display=swap');
 
 /* ───────── tokens：颜色只从这里取 ───────── */

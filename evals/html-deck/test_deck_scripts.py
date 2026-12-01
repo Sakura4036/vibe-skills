@@ -16,11 +16,11 @@ class DeckScripts(unittest.TestCase):
     def setUp(self):
         cases = ROOT / "tests" / "cases"
         cases.mkdir(parents=True, exist_ok=True)
-        case = tempfile.TemporaryDirectory(dir=cases, prefix="explainer-scripts-")
+        case = tempfile.TemporaryDirectory(dir=cases, prefix="html-deck-scripts-")
         self.addCleanup(case.cleanup)
         self.case = Path(case.name)
-        self.skill = self.case / "installed" / "explainer-deck"
-        shutil.copytree(ROOT / "skills" / "explainer-deck", self.skill)
+        self.skill = self.case / "installed" / "html-deck"
+        shutil.copytree(ROOT / "skills" / "html-deck", self.skill)
         self.project = self.case / "project"
         subprocess.run(["git", "init", "--quiet", self.project], check=True)
         self.deck = self.project / "deck"
