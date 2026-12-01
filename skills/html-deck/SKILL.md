@@ -1,6 +1,6 @@
 ---
 name: html-deck
-description: 制作、修改和审查用于培训、技术分享或科普的讲解型 HTML 幻灯片。适用于需要给第一次接触主题的听众讲清原理、步骤或判断方法的演示稿，含讲者备注、可操作示例和逐页审查。
+description: "Build teaching-style HTML slide decks with speaker notes and a presenter view. Use for training, tech talks or explainers for newcomers to a topic. Keywords: slides, deck, presentation, 幻灯片, 演示稿, 技术分享, 培训, 科普."
 ---
 
 # html-deck

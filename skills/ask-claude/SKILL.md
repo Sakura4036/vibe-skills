@@ -1,6 +1,6 @@
 ---
 name: ask-claude
-description: 通过本机 Claude Code CLI 向 Claude 咨询、讨论决策，或执行代码审查与有界修复循环。用于用户要求询问 Claude、获取第二意见、让 Claude review，或调用 ask-claude 时。
+description: "Ask Claude through the local Claude Code CLI for advice, a second opinion, or a bounded review-and-fix loop. Use when the user wants Claude's opinion or review. Keywords: ask Claude, second opinion, 问 Claude, 第二意见, 交叉审查."
 ---
 
 # ask-claude

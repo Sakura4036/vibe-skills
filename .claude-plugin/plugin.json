@@ -1,7 +1,7 @@
 {
   "name": "vibe-skills",
   "version": "0.3.0",
-  "description": "A coding workflow with project setup, planning, and evidence-based verification.",
+  "description": "Sakura4036's personal skill collection: the vibe coding workflow (setup, planning, implementation, verification, review, PR), ask-claude and ask-codex for cross-model consultation and review, and html-deck for teaching slides.",
   "license": "MIT",
   "author": {
     "name": "Sakura4036"

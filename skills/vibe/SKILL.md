@@ -1,6 +1,6 @@
 ---
 name: vibe
-description: "Use my coding workflow to prepare a repo, clarify or plan a change, implement a task, run or resume a whole staged plan, verify behavior, review a diff, write a PR, or polish prose. Accepts setup, repeat, grill, to-spec, to-plan, create-verification, maintain-verification, tdd, implement, pr, review, unslop, and auto."
+description: "My coding workflow: set up a repo, write specs and staged plans, implement or resume a plan, verify, review, open a PR and hand off. Use when the user invokes vibe or asks to plan, execute a plan, verify, review or ship a change. Keywords: spec, plan, handoff, review, 写 spec, 拆 plan, 按 plan 执行, 执行到 PR, 交接, 代码审查."
 ---
 
 # Vibe
@@ -17,9 +17,12 @@ Use a named command when the user requests it as the first argument, such as `$v
 | `create-verification` | [Create or complete a repository-local verification skill](references/verification.md#create-verification). |
 | `maintain-verification` | [Check and update affected verification instructions or helpers](references/verification.md#maintain-verification). |
 | `tdd` | [Drive a change through a failing public-behavior test](references/tdd.md). |
-| `implement` | [Implement one task or an agreed spec](references/development.md#tdd-and-implement). For a whole plan, [run or resume it stage by stage and update its authoritative progress](references/implement-plan.md). For an explicit “按 plan 执行到 PR”, [deliver the reviewed commit](references/plan-to-pr.md). |
+| `diagnose` | [Build a runnable failing signal for a hard bug, flake or performance regression before fixing it](references/diagnosing-bugs.md). |
+| `implement` | [Implement one task or an agreed spec](references/development.md#tdd-and-implement). For a whole plan, [run or resume it stage by stage and update its authoritative progress](references/implement-plan.md). When the user explicitly asks to carry the plan through opening a PR (e.g. “run the plan through to a PR”, “按 plan 执行到 PR”), [deliver the reviewed commit](references/plan-to-pr.md). |
 | `pr` | [Draft a PR from the diff and verification evidence](references/pr.md). |
 | `review` | [Review the spec and project standards as separate axes](references/review.md). |
+| `handoff` | [Write a portable handoff for a fresh session](references/handoff.md), including a plan's current stage and next action. |
+| `retro` | [Review a session and improve the project's agent environment](references/retro.md). |
 | `unslop` | [Edit prose for clarity while preserving the author's claims](references/unslop.md). |
 | `auto` | Choose a route below. |
 
@@ -27,7 +30,7 @@ Use a named command when the user requests it as the first argument, such as `$v
 
 - A clear local change goes straight to the smallest verifiable patch. For a hard bug, flake, or performance regression, [diagnose the failure](references/diagnosing-bugs.md) before implementing the fix. Add `tdd` when the user asks or a real regression or material risk needs a test.
 - For an open behavior or interaction decision, [grill the feature](references/grill.md) before writing the spec.
-- For an accepted spec, use `to-plan` if the work needs **either** stage acceptance **or** multiple sessions. Otherwise implement the spec directly. Execute or resume an existing local or tracker plan (e.g. “按整个 plan 执行”) through the [whole-plan route](references/implement-plan.md).
+- For an accepted spec, use `to-plan` if the work needs **either** stage acceptance **or** multiple sessions. Otherwise implement the spec directly. Execute or resume an existing local or tracker plan (e.g. “execute the whole plan”, “按整个 plan 执行”) through the [whole-plan route](references/implement-plan.md).
 - When asked to hand off, [write a portable handoff](references/handoff.md), including the current stage and next action for a plan, and return its path. The receiving session resumes the work.
 - Route review, PR drafting, and prose edits to their commands. For a standalone question, answer from evidence at the requested scope.
 - For a retro after repeated rework, missed verification, or a recurring mistake, [review the session and improve its environment](references/retro.md).

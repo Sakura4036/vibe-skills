@@ -27,14 +27,7 @@ Use Matt's dependency graph and tracer-bullet approach within the accepted stage
 
 Trace each behavioral acceptance item to an agreed decision or an existing contract. If two reasonable interpretations would give the user different results, keep the choice open and plan the shared cases. Ask for the decision before the affected work needs it. Check task definitions too: a proposed default in the overview can silently become a required test in a task.
 
-```text
-docs/vibe/features/<feature-id>/
-  spec.md
-  00-index.md
-  01-<stage>/
-    00-index.md
-    01-task-<task>.md
-```
+Lay out local artifacts as described in [local files](planning-storage.md#local-files).
 
 - **Overview.** Use a local root index or a tracker plan issue. Link the confirmed spec version or record the decisions the user confirmed so a fresh session can find them. Record goals, non-goals, current evidence, target design, constraints, stage order and dependencies, file ownership, verification strategy and requirement coverage. Identify each artifact and its authority. Initialize the [stage and review progress](progress.md).
 - **Stage.** Use a local stage index or a section of the tracker overview. Link its tasks and prior-stage dependencies. For each acceptance item, state the behavior, where to exercise it and the observable result that lets the lead start the next stage. Choose the [verification tier](verification.md#test-tiers), initialize its acceptance checkboxes and declare where task status lives.

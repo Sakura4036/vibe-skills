@@ -1,8 +1,8 @@
 # Vibe Skills
 
-一组面向 coding agent 的 skills，核心是 `$vibe`：用一个入口完成项目配置、需求讨论、实现、验证和代码审查。小改动直接做；复杂需求先确认 spec，需要分阶段验收或跨会话时再拆 plan。
+我的个人 skill 集合。核心是 `$vibe` 编码工作流：用一个入口完成项目配置、需求讨论、实现、验证和代码审查。小改动直接做；复杂需求先确认 spec，需要分阶段验收或跨会话时再拆 plan。
 
-仓库同时提供 `ask-claude`、`ask-codex` 和 `html-deck`，各自独立安装、互不依赖。
+集合里另有 `ask-claude`、`ask-codex` 和 `html-deck`，各自独立安装、互不依赖；`$vibe` 运行时不调用它们。
 
 ## 技能一览
 
@@ -69,10 +69,13 @@ $vibe 修复重试后旧响应覆盖已完成状态的问题，先别提交。
 | `$vibe to-plan` | 从已确认的 spec 拆出分阶段任务，支持独立选择保存位置并初始化进度。 |
 | `$vibe implement` | 实现单个 task、一份 spec，或执行、续接整份 plan。 |
 | `$vibe tdd` | 按测试先失败、再通过的顺序实现行为。 |
+| `$vibe diagnose` | 先建立可复现的失败信号，再定位并修复难缠的 bug、偶发失败或性能回退。 |
 | `$vibe create-verification` | 建立项目的 `verify-*` 技能，记录启动、操作、预期结果和证据。 |
 | `$vibe maintain-verification` | 对照当前代码实跑验证流程，更新受影响的步骤和辅助脚本。 |
 | `$vibe review` | 对照规格和项目规范审查改动，报告问题与验证情况。 |
 | `$vibe pr` | 根据实际 diff 和验证结果准备 PR 标题与正文，按授权发布。 |
+| `$vibe handoff` | 写交接文档，返回路径，供新会话续接。 |
+| `$vibe retro` | 复盘会话，改进项目的 agent 指引、检查和工具。 |
 | `$vibe unslop` | 精简文字，保留原意、术语和引用。 |
 | `$vibe auto` | 根据任务选择流程。省略命令时默认使用。 |
 

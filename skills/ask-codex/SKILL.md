@@ -1,6 +1,6 @@
 ---
 name: ask-codex
-description: 通过本机 Codex CLI 向 Codex 咨询、讨论决策，或执行代码审查与有界修复循环。用于用户要求询问 Codex、获取第二意见、让 Codex review，或调用 ask-codex 时。
+description: "Ask Codex through the local Codex CLI for advice, a second opinion, or a bounded review-and-fix loop. Use when the user wants Codex's or GPT's opinion or review. Keywords: ask Codex, second opinion, 问 Codex, 第二意见, 交叉审查."
 ---
 
 # ask-codex

@@ -2,7 +2,7 @@
 
 You are the lead agent. Read the plan authority, its accepted spec (or the confirmed decisions recorded there) and current stage, whether they are local files or tracker artifacts. Follow the [storage authority map](planning-storage.md#authority-and-identity) and [progress rules](progress.md). Each task definition is a local file or tracker issue. Capture the starting Git ref and existing working-tree changes so the final reviewer can identify the plan's full diff. On resume, recover the original comparison point from the plan record, handoff or stage history. An explicit request to execute a proposed plan confirms that referenced breakdown; material open behavior still needs a decision.
 
-Select the endpoint from the user’s instruction. “按整个 plan 执行” uses ordinary stage acceptance. When the user explicitly asks to execute the plan through opening a PR, apply [plan-to-PR delivery](plan-to-pr.md) from preflight through handover. On resume, recover that instruction and its limits from the handoff. A plan mentioning a future PR does not grant publication authority.
+Select the endpoint from the user’s instruction. A request to execute the whole plan (e.g. “按整个 plan 执行”) uses ordinary stage acceptance. When the user explicitly asks to execute the plan through opening a PR, apply [plan-to-PR delivery](plan-to-pr.md) from preflight through handover. On resume, recover that instruction and its limits from the handoff. A plan mentioning a future PR does not grant publication authority.
 
 ## Resume in a new session
 

@@ -5,7 +5,7 @@ Two-axis review of the requested change:
 - **Standards**: does the code conform to this repo's documented coding standards?
 - **Spec**: does the code faithfully implement the originating issue / spec?
 
-Both axes run as **parallel sub-agents** so they don't pollute each other's context, then this skill aggregates their findings. Start every sub-agent with a fresh context window.
+Both axes run as **parallel sub-agents** so they don't pollute each other's context, then this command aggregates their findings. Start every sub-agent with a fresh context window.
 
 Read the accepted spec and plan at their declared local or tracker authorities. Follow their [progress map](progress.md) when this review is part of plan execution. A standalone findings-only review returns its report without changing unrelated plan records. This package contains the review procedure.
 
@@ -19,8 +19,8 @@ Use the comparison point provided by the user, accepted plan, handoff or PR base
 
 Look for the originating spec, in this order:
 
-1. The accepted spec or confirmed decisions linked by the supplied plan or handoff.
-2. A path or issue the user passed.
+1. A path or issue the user passed for this review.
+2. The accepted spec or confirmed decisions linked by the supplied plan or handoff.
 3. The relevant feature under `docs/vibe/features/`, an existing `docs/vibe/specs/` tree or the project's established location, or an originating issue linked by the commits.
 4. If none establishes the intended behavior, ask for the source. If no spec exists, use an explicit confirmed request where available; otherwise skip the Spec axis and report "no spec available".
 

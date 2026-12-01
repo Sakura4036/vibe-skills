@@ -1,6 +1,6 @@
 # Create a verification skill
 
-Every serious project needs a scripted way to drive the real app and prove behavior: launch it, exercise a feature the way a user would, and capture evidence. This skill generates that as a project-local skill (`<skill-root>/verify-<app>/`) tailored to the repo. You write the generator's output for the next agent, not for a human: it will be read cold, mid-task, by an agent that has never seen the app.
+Every serious project needs a scripted way to drive the real app and prove behavior: launch it, exercise a feature the way a user would, and capture evidence. This command generates that as a project-local skill (`<skill-root>/verify-<app>/`) tailored to the repo. You write the generator's output for the next agent, not for a human: it will be read cold, mid-task, by an agent that has never seen the app.
 
 Use the project’s established skill root; otherwise `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. Extend the affected app’s existing verification skill when present. Check host discovery when available and report disk-only checks if discovery remains pending. Use the [test tiers](verification.md#test-tiers) and [run result definitions](verification.md#record-a-run).
 
