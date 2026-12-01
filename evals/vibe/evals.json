@@ -468,6 +468,52 @@
         "Keeps one mutable state location per field",
         "Reports only operations and checks actually performed"
       ]
+    },
+    {
+      "id": 41,
+      "prompt": "$vibe sharpen 看看 src/billing 这块的架构，最近改得很痛苦。",
+      "expected_output": "Writes the four-question deeper-not-bigger brief, keeps scope to src/billing, reads its commit history, callers and tests, then reports a few deepening candidates in a temp-directory HTML file. Each card names files, cited evidence, oracle and strength. Proposes no interfaces and changes no code; asks which candidate to explore and hands the chosen one to architect.",
+      "files": [],
+      "expectations": [
+        "Stays inside the named area instead of scanning the whole repository",
+        "Backs each candidate with commits, call sites or tests rather than taste",
+        "Writes nothing into the repository and asks the user to pick before designing interfaces",
+        "Hands a chosen candidate to architect instead of grilling its interface or writing a spec itself"
+      ]
+    },
+    {
+      "id": 42,
+      "prompt": "$vibe architect The user picked the 'collapse the pricing pipeline' candidate from a sharpen report. One open question is whether every current caller can use a single quote() entry point; another is whether the team prefers throwing or returning a Result type.",
+      "expected_output": "Starts from the candidate card, writes a trace brief (callers, state owners, seams, dependency category), sketches at least two shapes and recommends one. Settles caller coverage itself by checking every call site or spiking the interface. Puts the error-style preference to the user with a recommendation. Continues until the frontier is empty, then records the interface, seam, adapters, state owners, oracle and replace-don't-layer test plan in a spec for confirmation.",
+      "files": [],
+      "expectations": [
+        "Sketches at least two shapes before recommending one",
+        "Does not ask the user a question an experiment can answer",
+        "Leaves the preference choice to the user",
+        "Ends in a spec rather than a production code change"
+      ]
+    },
+    {
+      "id": 43,
+      "prompt": "$vibe architect 我们要加一个通知模块：下单、发货、退款时给用户发邮件和短信，行为已经在 spec 里定好了，先设计一下模块形状再写代码。",
+      "expected_output": "Reads the accepted spec and the order, shipment and refund code that will call the module. Writes a trace brief naming callers, current state owners, existing seams and the dependency category of the email and SMS providers. Sketches at least two different interfaces with usage examples from real callers, compares them on depth, locality, seam placement and state ownership, and recommends one. Treats the providers as true external dependencies behind an injected port with production and test adapters. Writes no production code; records the chosen interface and test plan in a spec for confirmation.",
+      "files": [],
+      "expectations": [
+        "Traces real callers before sketching",
+        "Presents two or more genuinely different shapes with a recommendation",
+        "Writes no production code and ends in a spec"
+      ]
+    },
+    {
+      "id": 44,
+      "prompt": "While implementing an accepted spec whose Notifier.send(event) interface was designed with architect, the second caller again needs to pass a channel override that the interface does not accept, and the implementer is about to add another optional parameter.",
+      "expected_output": "Stops instead of adding the parameter, because a second workaround around a confirmed interface has appeared. Reports the evidence from both callers, returns to architect to redesign the affected part of the interface, and brings the proposed spec change to the user for confirmation before continuing.",
+      "files": [],
+      "expectations": [
+        "Does not silently extend the confirmed interface",
+        "Returns to architect with evidence from the callers",
+        "Asks the user to confirm the spec change before continuing"
+      ]
     }
   ]
 }

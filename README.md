@@ -69,6 +69,8 @@ $vibe 修复重试后旧响应覆盖已完成状态的问题，先别提交。
 | `$vibe to-plan` | 从已确认的 spec 拆出分阶段任务，支持独立选择保存位置并初始化进度。 |
 | `$vibe implement` | 实现单个 task、一份 spec，或执行、续接整份 plan。 |
 | `$vibe tdd` | 按测试先失败、再通过的顺序实现行为。 |
+| `$vibe sharpen` | 诊断已有代码：从提交历史和调用点找出浅模块和泄漏的 seam，出一份带证据和 oracle 的深化候选报告，选中的候选交给 `architect`。想得更深，不扩大范围。 |
+| `$vibe architect` | 写代码前设计深模块：追踪涉及的模块、调用方和状态 owner，草拟至少两种 interface 形状并比较，把选定的 interface、seam、adapter 和测试方案写成 spec。实现中需要改已确认的 interface 时回到这里。 |
 | `$vibe diagnose` | 先建立可复现的失败信号，再定位并修复难缠的 bug、偶发失败或性能回退。 |
 | `$vibe create-verification` | 建立项目的 `verify-*` 技能，记录启动、操作、预期结果和证据。 |
 | `$vibe maintain-verification` | 对照当前代码实跑验证流程，更新受影响的步骤和辅助脚本。 |

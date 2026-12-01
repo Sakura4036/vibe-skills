@@ -16,7 +16,7 @@ A **seam** is the public boundary you test at: the interface where you observe b
 
 **Test at the agreed seam.** Reuse the accepted spec, task acceptance and repository test convention. For an existing public interface with settled behavior, state the chosen seam and proceed. Ask only when choosing the seam would change the agreed guarantee. Give a proposed new seam a one-line note on what it catches and what it misses. Use the [test tiers](verification.md#test-tiers) to match the check to that guarantee.
 
-When the interface itself is undecided, settle the boundary before encoding it in tests. Prefer an existing public interface that owns the behavior and hides its internal collaborators.
+When the shape of the interface is itself in question (how deep the module is, where the seam belongs, what the interface should expose), stop and [architect](architect.md) it before encoding it in tests; the [codebase design vocabulary](codebase-design.md) is the shared source of the module, interface, depth, seam and adapter terms. Write tests only at a confirmed interface.
 
 ## Anti-patterns
 
