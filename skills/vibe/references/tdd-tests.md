@@ -1,5 +1,3 @@
-> Reused from Matt Pocock; see [attribution](../NOTICE.md).
-
 # Good and Bad Tests
 
 ## Good Tests

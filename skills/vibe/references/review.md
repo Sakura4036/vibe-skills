@@ -1,5 +1,3 @@
-> Reused from Matt Pocock; see [attribution](../NOTICE.md).
-
 # Review
 
 Two-axis review of the requested change:

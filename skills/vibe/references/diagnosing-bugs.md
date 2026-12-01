@@ -1,5 +1,3 @@
-> Reused from Matt Pocock; see [attribution](../NOTICE.md).
-
 # Diagnosing Bugs
 
 A discipline for hard bugs. Skip phases only when explicitly justified.

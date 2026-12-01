@@ -2,6 +2,7 @@
   "name": "vibe-skills",
   "version": "0.3.0",
   "description": "A coding workflow with project setup, planning, and evidence-based verification.",
+  "license": "MIT",
   "author": {
     "name": "Sakura4036"
   },

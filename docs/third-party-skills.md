@@ -1,51 +1,74 @@
 # 第三方 Skills 来源与版本
 
-本页记录 vibe-skills 的设计来源，以及仓库课程中介绍的第三方技能。链接固定到完整 commit，便于回查原文。登记日期为 2026 年 11 月 28 日。
+本页按 `skills/` 中的安装单元记录第三方来源。链接固定到完整 commit，便于回查原文；登记日期为 2026 年 11 月 28 日。安装和执行时无需这些仓库，也不会自动同步上游。本地归档副本见[参考资料索引](../references/README.md)。
 
-本地下载的技能副本见[第三方 skills 参考资料](../references/README.md)。
+## vibe
 
-这些 commit 是参考资料的版本记录。`$vibe` 的工作步骤在本包内实现，安装和执行时无需安装或调用这些仓库，也不会自动同步上游。
-
-## 工作流的设计来源
+`skills/vibe/` 的工作流设计来源：
 
 | 仓库与作者 | 参考 commit | 参考内容与本包对应文件 |
 | --- | --- | --- |
 | [mattpocock/skills](https://github.com/mattpocock/skills)，Matt Pocock | [`bbadaa631c37af594e5a05c9cefacd9956136b18`](https://github.com/mattpocock/skills/tree/bbadaa631c37af594e5a05c9cefacd9956136b18) | `ask-matt`、项目 setup、grill、spec、任务拆分、implement、TDD、review、PR 和 handoff。对应 [setup](../skills/vibe/references/setup.md)、[planning](../skills/vibe/references/planning.md)、[development](../skills/vibe/references/development.md) 和 [implement-plan](../skills/vibe/references/implement-plan.md)。 |
 | [cursor/plugins · pstack](https://github.com/cursor/plugins/tree/b7b93c36be9bcc36a74db438e0fd385d660bc559/pstack)，Lauren Tan（poteto） | [`b7b93c36be9bcc36a74db438e0fd385d660bc559`](https://github.com/cursor/plugins/commit/b7b93c36be9bcc36a74db438e0fd385d660bc559) | 从真实入口验证结果、创建和维护项目验证技能、复述需求、精简文字及会话恢复。对应 [verification](../skills/vibe/references/verification.md)、[development](../skills/vibe/references/development.md) 和 [pr-ci-resume](../skills/vibe/references/pr-ci-resume.md)。commit 属于 `cursor/plugins`，技能位于 `pstack/`。 |
-| [humanlayer/skills · show-me](https://github.com/humanlayer/skills/tree/4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329/plugins/show-me)，Dex Horthy / Humanlayer | [`4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329`](https://github.com/humanlayer/skills/tree/4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329) | Matt 的 `pr` 技能原有署名指向 `show-me`。保留该署名，下载此插件的 installable skill 用于回查；未新增独立 `$vibe` 命令。此快照不代表 Matt 原作者当时参考的版本。 |
+| [humanlayer/skills · show-me](https://github.com/humanlayer/skills/tree/4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329/plugins/show-me)，Dex Horthy / Humanlayer | [`4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329`](https://github.com/humanlayer/skills/tree/4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329) | Matt 的 `pr` 技能可视化说明的来源。保留该署名，下载此插件的 installable skill 用于回查；未新增独立 `$vibe` 命令。此快照不代表 Matt 原作者当时参考的版本。 |
 | [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills)，Karpathy Guidelines 的技能整理项目 | [`2c606141936f1eeef17fa3043a72095b4765b9c2`](https://github.com/multica-ai/andrej-karpathy-skills/tree/2c606141936f1eeef17fa3043a72095b4765b9c2) | [karpathy-guidelines](https://github.com/multica-ai/andrej-karpathy-skills/blob/2c606141936f1eeef17fa3043a72095b4765b9c2/skills/karpathy-guidelines/SKILL.md) 中的先澄清假设、保持简单、限制改动范围和定义可验证目标。对应 [SKILL.md](../skills/vibe/SKILL.md) 和 [portable-agent-guide](../skills/vibe/references/portable-agent-guide.md)。该项目根据 Andrej Karpathy 的观察整理技能。 |
 
-Matt 和 pstack 的版本沿用本仓库既有备课资料中的固定引用。早期实现没有完整记录每次参考的上游版本，因此这两项表示可回查的参考基线，并非逐段导入记录。
+Matt 和 pstack 的版本沿用早期实现记录的固定引用。早期实现没有完整记录每次参考的上游版本，因此这两项表示可回查的参考基线，并非逐段导入记录。Karpathy Guidelines 的早期引用仅记录仓库和 `main` 路径，原始参考 commit 未记录；上表是本次通过远端 HEAD 解析并核对技能文件的参考快照，不代表历史导入版本。
 
-Karpathy Guidelines 的早期引用仅记录仓库和 `main` 路径，原始参考 commit 未记录。上表是本次通过远端 HEAD 解析并核对技能文件的参考快照，不代表历史导入版本。
+按用户确认的来源优先级：某一参考仓库独有的能力直接复用其技能和必要资源；相同或相近能力以 Matt 为基础，吸收 pstack 中具体有用的补充。独有是指本包提供的工作流能力，无须把参考仓库的全部技能加入命令表。直接复用保留原方法和完成条件，只适配宿主、包内路径及 vibe 已确认的流程；相近能力保留主来源的方法，避免压成两者各取几句的概述。
 
-本项目将这些做法改为统一的 `$vibe` 入口、本地 spec 和分阶段 plan。整份 plan 默认共享当前工作区，按阶段验收；明确要求“执行到 PR”时，才按该流程的授权交付远端 PR。具体行为以本包规则为准。
-
-后续按用户确认的保存与进度方案，恢复 Matt 的本地文件 / tracker 载体选择，增加项目默认、每次覆盖和已有文档归属继承。分阶段调度保留，任务、阶段验收和 review 状态由声明的索引或 tracker 字段维护；commits 与 handoff 用于追溯和恢复。具体适配见[采用记录](vibe/skill-adoption.md)。
-
-2026-11-28 按用户确认的来源优先级调整：独有能力直接复用；相同或相近能力以 Matt 为基础，按需补充 pstack，并服从 vibe 已确认的工作流。[逐项采用记录](vibe/skill-adoption.md)列出具体技能、保留的方法和必要适配。本次改动以固定 Matt、pstack 快照为实际输入，历史版本不明的限制仅适用于更早实现。已核对两者及 Humanlayer 的 MIT 许可，原文许可和署名随 [安装包 NOTICE](../skills/vibe/NOTICE.md) 分发。
-
-## 讲解型幻灯片的设计来源
-
-`explainer-deck` 的模板和页面规则来自本地 `ai-sharing` 项目的 V7。核对版本为 `747ec3fcb6d80901348e960cb49cc57ff23d6abd`。第一、二章提供教学顺序和页面实例，`AGENTS.md` 与 `decks/v7/redesign/` 记录逐页修改后的版式、节奏、编辑器和讲者备注。安装包把其中的课程内容换成了独立的浏览器示例。[规则](../skills/explainer-deck/references/rules.md) · [示例页面](../skills/explainer-deck/assets/template/_parts/10-demo.html)
-
-静态 HTML、键盘放映与讲者视图的设计另参考仓库已有的 `html-ppt` 快照。生成、运行和审查所需文件均随 `explainer-deck` 安装。[html-ppt 固定版本](https://github.com/lewislulu/html-ppt-skill/blob/fd1629067909ff55b36b905476de4e5f26062a1f/SKILL.md)
-
-## 课程介绍的其他技能
-
-以下版本来自本仓库的课程备课资料。这些技能供课程介绍和对照阅读，未打包为 `$vibe` 命令。
-
-| 仓库 | 参考 commit | 课程中的用途 |
+| 命令或内部流程 | 基础来源 | 保留的方法、补充与必要适配 |
 | --- | --- | --- |
-| [QingYunA/answer-me-with-html](https://github.com/QingYunA/answer-me-with-html) | [`4ad397361bcb59b0791b84783ed99ef91d4b2f07`](https://github.com/QingYunA/answer-me-with-html/blob/4ad397361bcb59b0791b84783ed99ef91d4b2f07/skills/answer-me-with-html/SKILL.md) | 将解释组织为单页 HTML。 |
-| [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | [`952435f63acece7d2fcb4b4d3c1786c1c43603e0`](https://github.com/Leonxlnx/taste-skill/blob/952435f63acece7d2fcb4b4d3c1786c1c43603e0/skills/taste-skill/SKILL.md) | 以 `design-taste-frontend` 建立页面视觉方向。 |
-| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | [`2fc5e1459efbbf06d92c7306517c286bf12490cf`](https://github.com/pbakaus/impeccable/blob/2fc5e1459efbbf06d92c7306517c286bf12490cf/plugin/skills/impeccable/SKILL.md) | 评估、审计和调整已有界面。 |
-| [edisonmbli/refactoring-ui-skill](https://github.com/edisonmbli/refactoring-ui-skill) | [`6a699669ce391c7901ca74a9935bc3641eceb496`](https://github.com/edisonmbli/refactoring-ui-skill/blob/6a699669ce391c7901ca74a9935bc3641eceb496/skills/refactoring-ui/SKILL.md) | 将层级、间距和分组规则落实到组件。该技能是根据 Adam Wathan 与 Steve Schoger 的《Refactoring UI》整理的独立项目。 |
-| [tt-a1i/archify](https://github.com/tt-a1i/archify) | [`b42e7d7fd769f47159b5894609b25201b4ce6064`](https://github.com/tt-a1i/archify/blob/b42e7d7fd769f47159b5894609b25201b4ce6064/archify/SKILL.md) | 生成可追溯源码依据的交互式架构图。 |
-| [lewislulu/html-ppt-skill](https://github.com/lewislulu/html-ppt-skill) | [`fd1629067909ff55b36b905476de4e5f26062a1f`](https://github.com/lewislulu/html-ppt-skill/blob/fd1629067909ff55b36b905476de4e5f26062a1f/SKILL.md) | 用 `html-ppt` 编排 HTML 演示稿。 |
+| `setup` | Matt `setup-matt-pocock-skills` | 从仓库发现配置，保留既有指引、术语和 ADR。适配为短根指引与项目默认保存方式；外部 tracker 配置按请求执行。保留本包的项目命令与验证入口发现。 |
+| `repeat` | pstack `in-your-own-words`，独有 | 复用原文复述要求；补充 vibe 的约束、成功示例和等待确认。 |
+| `grill` | Matt `grilling` / `grill-with-docs` | 恢复 design tree、frontier、分轮提问与确认。事实由 agent 查证，独立查证可委派；本包使用已有术语和决策记录，结论进入本地 spec。 |
+| 交互或逻辑原型 | Matt `prototype` 及 `UI.md`、`LOGIC.md` | 随包保留两个分支的完整方法。适配为确认 spec 后再实现；用本地路径保存问题和结论，归档分支遵守已有 Git 授权。 |
+| `to-spec` | Matt `to-spec` | 恢复 problem、solution、stories、implementation/testing decisions、out-of-scope 结构。支持项目默认本地 / tracker，每次可覆盖；保存草稿不替代用户确认，记录确认版本。 |
+| `to-plan` | Matt `to-tickets` | 保留 dependency graph、行为切片、宽重构例外及本地 / tracker 载体。适配分阶段验收、预计文件、项目默认与单次覆盖；初始化唯一权威的任务、阶段验收和 review 进度。 |
+| `tdd` | Matt `tdd` 及 `tests.md`、`mocking.md` | 保留公共 seam、red/green、逐个行为、反例和外部边界替身。已有确认不重问；从 pstack 验证原则补充持久化独立读回，避免把存储补证一概视为反模式。测试规模服从项目规则。 |
+| 单项 `implement` | Matt `implement` | 保留任务定位、约定 seam、定向测试、类型检查及完成后 review。适配为按实际风险使用 TDD、按授权提交和运行完整套件。 |
+| 整份 plan / 执行到 PR | Matt `implement-spec` 的依赖调度为参考，vibe 工作流为执行规则 | 当前工作区、写集冲突串行、阶段放行、独立 review、候选 SHA、PR 回读、当前 CI 与恢复。覆盖 Matt 默认每票 worktree、merger 和提前 draft PR 的流程。 |
+| `review` | Matt `code-review` | 恢复 Standards / Spec 独立子 agent、完整 smell baseline 和分轴结论。适配本地 spec、plan 比较点及未提交文件；补充调用链、影响范围、具体触发条件和 pstack 式真实入口复验。 |
+| `pr` | Matt `pr` | 保留 Summary / Evidence / Merge Danger 和可视化选择，保留 Dex Horthy / Humanlayer 原署名。优先遵循项目模板，并接入 vibe 的交付授权、候选 SHA 与当前 CI。 |
+| `create-verification` | pstack `create-verification-skill`，独有 | 复用完整发现、launch、doctor、drive、evidence、cleanup、feature map 和实跑交付要求；随包带原示例。适配 Codex/Claude 项目路径，保留本包 L1–L4 与关键断言故障对照。 |
+| `maintain-verification` | pstack `maintain-verification-skill`，独有 | 保留源码检查、协调者串行 live pass、三项清理/证据约束、产品回归与脚本漂移区分。适配按请求限定范围、无子 agent 时直接读源码、仅按授权发 PR；受阻仍为 BLOCKED。 |
+| `unslop` | pstack `unslop`，独有 | 保留原文规则及稳定编号；补充事实、术语、引用和代码原文保护。 |
+| 疑难 bug | Matt `diagnosing-bugs` | 保留六阶段诊断和 human-loop 脚本，改为包内相对链接。沿用秘密脱敏、真实失败信号和回归要求。 |
+| handoff / retro | Matt 同名技能 | handoff 引用原始材料、保护敏感信息；plan 交接放在计划目录，保留阶段和授权。retro 保留环境改进分类，包内说明写作规则，按需运行并沿用项目知识分层。 |
 
-## 版本与归属记录
+本次直接复用和改写以固定 Matt、pstack 快照为实际输入。所需原文例子和 helper 一并进入 `skills/vibe/`；许可原文保存在 `skills/vibe/licenses/`，`references/` 的安装快照不因包内适配而改写。
 
-本页的 commit 固定参考内容，不能替代上游的许可证或授权条款。今后复制或改写第三方材料时，需核对所用版本的许可证，保留要求的署名及声明，并将所需归属说明随 `skills/vibe/` 一起分发。
+保存方式与进度扩展的后续验证见[专项记录](vibe/planning-storage-verification.md)，覆盖项目默认、逐次覆盖、唯一进度归属、执行及跨会话恢复。
 
-更新参考版本时，同时记录完整 SHA、具体文件、采用的内容及本包对应位置。课程材料的版本记录与工作流的版本记录分别维护；未确认的历史版本继续标为未记录。
+## ask-claude
+
+`skills/ask-claude/` 是独立安装单元，未增加 `$vibe` 命令。四种模式、共享工作区、默认 Opus 5.5、同任务同会话、初审加最多两次复审及用户决策后的续接，来自 2026-11-30 用户确认的约定。
+
+| 上游与固定 commit | 参考内容 | 采用与适配 |
+| --- | --- | --- |
+| [inbarajaldrin/devdroid](https://github.com/inbarajaldrin/devdroid/tree/26a97560d68e98df5650bd28ac343c9c9ea4bb63) · `26a97560d68e98df5650bd28ac343c9c9ea4bb63` | `plugins/session-tools/skills/ask`，归档 `references/devdroid/ask/` | 会话与调用方法的主要来源。同任务同 session、文件 prompt、串行调用和本地 receipt；移除其他 provider、SSH、消息通信、全局发现与默认权限绕过。自带 helper 依据官方 CLI 合同重新实现。Apache-2.0。 |
+| [hunvreus/skill-issue](https://github.com/hunvreus/skill-issue/tree/5d02207741cc3bb801298815ad6747f990b032fa) · `5d02207741cc3bb801298815ad6747f990b032fa` | `skills/second-opinion`，归档 `references/skill-issue/second-opinion/` | advice 补充方法：proposal → feedback → 核实后采纳或拒绝并解释；从一次咨询适配成有界多轮讨论。MIT。 |
+| [Yeachan-Heo/oh-my-codex](https://github.com/Yeachan-Heo/oh-my-codex/tree/e3d08fe5572c26eb059ca45a42514052ebec2de5) · `e3d08fe5572c26eb059ca45a42514052ebec2de5` | `skills/ask`，归档 `references/oh-my-codex/ask/` | 仅调查比较，未采用内容；外部 wrapper 依赖和缺少明确 session 合同不符合本包目标。MIT。 |
+| [trailofbits/skills](https://github.com/trailofbits/skills/tree/149d7b21f4067765b82e67029730b42d228ef4b4) · `149d7b21f4067765b82e67029730b42d228ef4b4` | `plugins/second-opinion/skills/second-opinion`，归档 `references/trailofbits-skills/second-opinion/` | 仅调查比较，未采用文本、schema 或实现；调用方向与会话要求不同。上游技能采用 CC-BY-SA-4.0。 |
+
+本地 Matt、pstack 的已有技能不覆盖此工作流，因此不作为本技能底座。保留所采用来源的方法和结束条件，再叠加用户确认的边界。许可原文保存在 `skills/ask-claude/licenses/`。[设计约定](ask-claude/design.md) · [接口调查](ask-claude/research.md)
+
+## ask-codex
+
+`skills/ask-codex/` 从 ask-claude 适配而来，沿用 devdroid `26a97560d68e98df5650bd28ac343c9c9ea4bb63` 与 hunvreus `5d02207741cc3bb801298815ad6747f990b032fa` 的已归档版本及许可；没有新增第三方 skill 来源或改变参考快照。
+
+保留同任务同 thread、文件 brief、串行调用、结果记录和有理由地采纳或拒绝意见的方法。CLI transport 按 OpenAI 官方接口适配为 exec / JSONL / 显式 resume；每轮核对模型、cwd 和 sandbox，审查只读、修复 workspace-write，再切回只读。四种分工、初审加两次复审上限和停止后用户决策沿用已确认约定。
+
+未引入 devdroid 的 managed Codex daemon、远程消息和默认全权限，未采用 oh-my-codex / Trail of Bits 的文本、schema 或实现。许可原文保存在 `skills/ask-codex/licenses/`。[设计约定](ask-codex/design.md) · [接口调查](ask-codex/research.md)
+
+## explainer-deck
+
+`skills/explainer-deck/` 的模板和页面规则来自本地 `ai-sharing` 项目的 V7，核对版本为 `747ec3fcb6d80901348e960cb49cc57ff23d6abd`。`AGENTS.md` 与 `decks/v7/redesign/` 记录逐页修改后的版式、节奏、编辑器和讲者备注；安装包把原始示例材料换成了独立的浏览器示例。[规则](../skills/explainer-deck/references/rules.md) · [示例页面](../skills/explainer-deck/assets/template/_parts/10-demo.html)
+
+静态 HTML、键盘放映与讲者视图的设计参考 [lewislulu/html-ppt-skill](https://github.com/lewislulu/html-ppt-skill/blob/fd1629067909ff55b36b905476de4e5f26062a1f/SKILL.md) 的快照 `fd1629067909ff55b36b905476de4e5f26062a1f`。生成、运行和审查所需文件均随包提供；许可原文保存在 `skills/explainer-deck/licenses/html-ppt-MIT.txt`。
+
+## 许可与维护
+
+各包的 `licenses/` 目录保存上游许可原文，本页只记录来源与采用范围，不能替代上游许可条款。仓库整体以 [MIT](../LICENSE) 授权。
+
+更新参考版本时，同时记录完整 SHA、具体文件、采用的内容及本包对应位置。未确认的历史版本继续标为未记录。

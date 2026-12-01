@@ -1,5 +1,3 @@
-> Reused from Matt Pocock; see [attribution](../NOTICE.md).
-
 # When to Mock
 
 Mock at **system boundaries** only:

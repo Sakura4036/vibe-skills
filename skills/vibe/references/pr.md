@@ -1,12 +1,8 @@
-> Reused from Matt Pocock; see [attribution](../NOTICE.md).
-
 # PR
 
 Verify the target repository, base, head and full proposed diff before drafting. Read actual verification results and use the project’s domain language. Follow an existing PR template, preserving its required sections and including the evidence and merge-risk information below where appropriate.
 
 Commit, push and create or update the PR only within the user’s delivery instruction. A draft-only request returns the text. For an explicit plan-to-PR endpoint, follow [candidate review, publication and readback](plan-to-pr.md). The developer decides merge and deployment separately.
-
-The upstream PR template credits Dex Horthy at Humanlayer for `show-me`; that attribution is preserved in [the notice](../NOTICE.md).
 
 When the project has no PR template, use this structure for the PR body:
 

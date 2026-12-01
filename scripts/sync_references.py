@@ -18,7 +18,14 @@ ROOT = Path(__file__).resolve().parents[1]
 REFERENCES = ROOT / "references"
 SOURCES = REFERENCES / "README.md"
 CLI_VERSION = "1.9.1"
-SUBPATHS = {"cursor/plugins": "pstack", "humanlayer/skills": "plugins/show-me"}
+SUBPATHS = {
+    "cursor/plugins": "pstack",
+    "humanlayer/skills": "plugins/show-me",
+    "inbarajaldrin/devdroid": "plugins/session-tools/skills/ask",
+    "Yeachan-Heo/oh-my-codex": "skills/ask",
+    "hunvreus/skill-issue": "skills/second-opinion",
+    "trailofbits/skills": "plugins/second-opinion/skills/second-opinion",
+}
 
 
 def git(repository, *args):
@@ -60,7 +67,7 @@ def install(source, project, cli=None):
         subprocess.run(
             [*command, "add", str(source.resolve()), "--skill", "*", "--agent", "codex", "--copy", "--yes"],
             cwd=project,
-            env={**os.environ, "DISABLE_TELEMETRY": "1"},
+            env={**os.environ, "DISABLE_TELEMETRY": "1", "npm_config_cache": str(project / ".npm-cache")},
             stdout=log,
             stderr=subprocess.STDOUT,
             check=True,
@@ -93,8 +100,8 @@ def snapshot(source, verify_only):
     repo, sha, directory = source
     cases = ROOT / "tests/cases"
     cases.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix=f"reference-{directory}-", dir=cases) as temporary:
-        temporary = Path(temporary)
+    temporary = Path(tempfile.mkdtemp(prefix=f"reference-{directory}-", dir=cases))
+    try:
         repository = temporary / "source"
         subprocess.run(["git", "init", "--quiet", str(repository)], check=True)
         git(repository, "fetch", "--quiet", "--depth=1", f"https://github.com/{repo}.git", sha)
@@ -102,7 +109,11 @@ def snapshot(source, verify_only):
             raise ValueError(f"Commit differs: {repo}")
         git(repository, "checkout", "--quiet", "--detach", sha)
         installed, skills = install(repository / SUBPATHS.get(repo, ""), temporary / "target")
-        return save(source, installed, skills, verify_only)
+        record = save(source, installed, skills, verify_only)
+    except Exception as error:
+        raise RuntimeError(f"Reference installation failed; evidence retained at {temporary}") from error
+    shutil.rmtree(temporary)
+    return record
 
 
 def write_readme(records):
@@ -123,7 +134,7 @@ def write_readme(records):
         lines.append(f"| [{directory}/]({directory}/) | [{repo}](https://github.com/{repo}) | [`{sha}`](https://github.com/{repo}/tree/{sha}) | {len(skills)} | {count} |")
     lines += [
         "",
-        "pstack 的安装源限定为 `cursor/plugins` 仓库内的 `pstack/`；Humanlayer 的安装源限定为 `plugins/show-me/`，各自只包含指定项目的技能。其余项目由安装器发现并安装该版本公开的全部技能。每项技能都以自身名称单独存放，例如 `mattpocock-skills/ask-matt/SKILL.md`。",
+        "pstack 限定为 `pstack/`；Humanlayer 限定为 `plugins/show-me/`。devdroid 和 oh-my-codex 仅安装各自的 `ask`，skill-issue 和 Trail of Bits 仅安装各自的 `second-opinion`。准确的仓库内路径见 `scripts/sync_references.py` 的 `SUBPATHS`。其余项目安装该版本公开的全部技能。每项技能以自身名称单独存放，例如 `mattpocock-skills/ask-matt/SKILL.md`。",
         "",
         "## 技能索引",
         "",
@@ -153,12 +164,19 @@ def write_readme(records):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--verify", action="store_true", help="Reinstall in temporary projects and compare without changing references")
+    parser.add_argument("--source", action="append", help="Only sync this local source directory name; repeatable, preserves README")
     args = parser.parse_args()
     if not args.verify:
         REFERENCES.mkdir(exist_ok=True)
+    selected = sources()
+    if args.source:
+        unknown = set(args.source) - {item[2] for item in selected}
+        if unknown:
+            parser.error(f"Unknown sources: {sorted(unknown)}")
+        selected = [item for item in selected if item[2] in args.source]
     with ThreadPoolExecutor(max_workers=3) as pool:
-        records = list(pool.map(lambda source: snapshot(source, args.verify), sources()))
-    if not args.verify:
+        records = list(pool.map(lambda source: snapshot(source, args.verify), selected))
+    if not args.verify and not args.source:
         write_readme(records)
 
 

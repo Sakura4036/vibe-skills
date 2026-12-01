@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+"""Codex JSONL + transcript protocol fixture; never calls a real model."""
+
+import json
+import os
+from pathlib import Path
+import sys
+import subprocess
+import time
+import uuid
+
+
+args = sys.argv[1:]
+if "--version" in args:
+    print("codex-cli 0.172.0")
+    sys.exit(0)
+if "--help" in args:
+    print("--ignore-user-config --ignore-rules --json --output-schema --sandbox --cd SESSION_ID")
+    sys.exit(0)
+fixture = Path(os.environ["ASK_CODEX_FIXTURE"])
+with (fixture / "requests.jsonl").open("a") as output:
+    output.write(json.dumps({"args": args, "prompt": sys.stdin.read(), "cwd": os.getcwd()}) + "\n")
+queue = json.loads((fixture / "queue.json").read_text())
+scenario = queue.pop(0) if queue else {}
+(fixture / "queue.json").write_text(json.dumps(queue))
+if scenario.get("_spawn_child"):
+    subprocess.Popen([sys.executable, "-c", "import time; from pathlib import Path; time.sleep(2); Path('LATE_WRITE').write_text('unexpected')"])
+if scenario.get("_early_thread"):
+    print(json.dumps({"type": "thread.started", "thread_id": scenario["_early_thread"]}), flush=True)
+time.sleep(scenario.pop("_delay", 0))
+thread = args[args.index("resume") + 1] if "resume" in args else str(uuid.uuid4())
+thread = scenario.get("_thread", thread)
+model = args[args.index("--model") + 1]
+sandbox = args[args.index("--sandbox") + 1]
+reply = json.dumps(scenario.get("structured_output", {"verdict": "pass", "summary": "Checked", "findings": []})) if "--output-schema" in args else scenario.get("_reply", "Fixture answer")
+events = [
+    {"type": "thread.started", "thread_id": thread},
+    {"type": "turn.started"},
+    *scenario.get("_items", []),
+    {"type": "item.completed", "item": {"id": "item_1", "type": "agent_message", "text": reply}},
+    {"type": "turn.completed", "usage": {"input_tokens": 1, "output_tokens": 1, "cached_input_tokens": 0}},
+]
+if not scenario.get("_no_reply"):
+    Path(args[args.index("--output-last-message") + 1]).write_text(scenario.get("_file_reply", reply))
+if not scenario.get("_no_transcript"):
+    path = Path(os.environ["CODEX_HOME"]) / "sessions/2026/11/30" / f"rollout-fixture-{thread}.jsonl"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a") as out:
+        out.write(json.dumps({"type": "turn_context", "payload": {
+            "model": scenario.get("_model", model), "cwd": scenario.get("_cwd", os.getcwd()),
+            "sandbox_policy": {"type": scenario.get("_sandbox", sandbox)},
+            "approval_policy": scenario.get("_approval", "never"),
+        }}) + "\n")
+if "_raw" in scenario:
+    print(scenario["_raw"])
+else:
+    for event in scenario.get("_events", events):
+        print(json.dumps(event), flush=True)
+sys.exit(scenario.get("_exit", 0))

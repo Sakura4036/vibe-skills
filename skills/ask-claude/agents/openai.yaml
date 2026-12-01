@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ask Claude"
+  short_description: "通过 Claude Code 咨询、讨论决策或执行最多两轮复审的修复循环"
+  default_prompt: "使用 $ask-claude advice 与 Claude 讨论当前方案，给出有依据的建议和仍存分歧。"

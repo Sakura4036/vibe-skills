@@ -1,5 +1,3 @@
-> Reused from Matt Pocock; see [attribution](../NOTICE.md).
-
 Run this **retrospective** when requested or after repeated rework, missed verification or a recurring mistake. You are suggesting improvements to the coding agent's **environment** to improve future runs.
 
 ## Steps

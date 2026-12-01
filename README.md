@@ -1,10 +1,41 @@
 # Vibe Skills
 
-用一个 `$vibe` 入口完成项目配置、需求讨论、实现、验证和代码审查。小改动直接做；复杂需求先确认 spec，需要分阶段验收或跨会话时再拆 plan。
+一组面向 coding agent 的 skills，核心是 `$vibe`：用一个入口完成项目配置、需求讨论、实现、验证和代码审查。小改动直接做；复杂需求先确认 spec，需要分阶段验收或跨会话时再拆 plan。
+
+仓库同时提供 `ask-claude`、`ask-codex` 和 `explainer-deck`，各自独立安装、互不依赖。
+
+## 技能一览
+
+| 技能 | 用途 | 调用 |
+| --- | --- | --- |
+| `vibe` | 项目配置、需求澄清、spec / plan、实现、验证、review、PR 和文字整理。 | `$vibe` |
+| `ask-claude` | 通过本机 Claude Code CLI 咨询、讨论决策，或执行代码审查与有界修复。 | `$ask-claude` |
+| `ask-codex` | 通过本机 Codex CLI 咨询、讨论决策，或执行代码审查与有界修复。 | `$ask-codex` |
+| `explainer-deck` | 制作讲解型 HTML 幻灯片，带讲者备注、讲者视图和可试讲示例。 | `$explainer-deck` |
+
+下文以 `$vibe` 为主线；其余技能各有独立章节。
 
 ## 安装
 
 任选一种方式安装。
+
+### 插件
+
+Codex：
+
+```sh
+codex plugin marketplace add Sakura4036/vibe-skills
+codex plugin add vibe-skills@vibe-skills
+```
+
+Claude Code，在会话中运行：
+
+```text
+/plugin marketplace add Sakura4036/vibe-skills
+/plugin install vibe-skills@vibe-skills
+```
+
+插件方式安装仓库内的全部技能。
 
 ### npx skills
 
@@ -12,27 +43,11 @@
 npx skills add Sakura4036/vibe-skills --global --agent codex --skill vibe
 ```
 
-安装到 `~/.agents/skills/`。其他客户端替换 `--agent`；Windows PowerShell 无法运行 `npx` 时使用 `npx.cmd`。
+`--skill` 换成 `ask-claude`、`ask-codex` 或 `explainer-deck` 可单独安装对应技能。安装到 `~/.agents/skills/`；其他客户端替换 `--agent`，Windows PowerShell 无法运行 `npx` 时使用 `npx.cmd`。从本地克隆安装时，可直接指向技能目录，例如 `npx skills add ./skills/explainer-deck --agent codex`。
 
-### Codex 插件
+## vibe
 
-```sh
-codex plugin marketplace add Sakura4036/vibe-skills
-codex plugin add vibe-skills@vibe-skills
-```
-
-### Claude Code 插件
-
-在 Claude Code 会话中运行：
-
-```text
-/plugin marketplace add Sakura4036/vibe-skills
-/plugin install vibe-skills@vibe-skills
-```
-
-下文用 Codex 的 `$vibe` 举例。Claude Code 插件使用 `/vibe-skills:vibe`；通过 `npx skills` 安装到 Claude Code 时使用 `/vibe`。
-
-## 开始使用
+### 开始使用
 
 在目标项目中打开 agent 会话，先配置项目，再交任务：
 
@@ -40,6 +55,8 @@ codex plugin add vibe-skills@vibe-skills
 $vibe setup
 $vibe 修复重试后旧响应覆盖已完成状态的问题，先别提交。
 ```
+
+下文用 Codex 的 `$vibe` 举例。Claude Code 插件使用 `/vibe-skills:vibe`；通过 `npx skills` 安装到 Claude Code 时使用 `/vibe`。
 
 之后直接描述任务，或指定下表中的命令。
 
@@ -59,7 +76,7 @@ $vibe 修复重试后旧响应覆盖已完成状态的问题，先别提交。
 | `$vibe unslop` | 精简文字，保留原意、术语和引用。 |
 | `$vibe auto` | 根据任务选择流程。省略命令时默认使用。 |
 
-## 执行或续接 plan
+### 执行或续接 plan
 
 `setup` 沿用项目已记录的保存约定；未配置时询问本地文件或 tracker，并将选择写入项目指引。每次 `to-spec`、`to-plan` 都能覆盖：本次指定位置优先，其次沿用已有文档或当前功能的选择，再用项目默认。单次覆盖不改项目默认，也不迁移已有文档。
 
@@ -90,14 +107,56 @@ $vibe implement 按 plan 执行到 PR：docs/vibe/features/2026-11-28-filter/00-
 
 这条指令授权本次计划的提交、推送和创建或更新 PR。agent 在授权内修复明确缺陷并重验，完成独立复验后，核对远端 PR、当前 head 和适用 CI，再交给你审查。需求变更、合并和部署由你决定。
 
-## 讲解型幻灯片
+## ask-claude
 
-要为第一次接触主题的听众做培训或科普，可以单独使用 `$explainer-deck`。它生成可用方向键放映的 HTML 幻灯片，带讲者备注、讲者视图和一套可以试讲的 12 页示例。从本仓库安装时运行 `npx skills add ./skills/explainer-deck --agent codex`。[制作流程与示例入口](skills/explainer-deck/SKILL.md)
+独立的 `ask-claude` 通过本机 Claude Code CLI 调用 Opus 5.5，保持同一任务的会话。需要 Python 3.10+、Git 和已经登录的 Claude Code，支持 macOS / Linux / WSL。
+
+```sh
+npx skills add Sakura4036/vibe-skills --agent codex --skill ask-claude
+```
+
+在 Codex 中使用 `$ask-claude`；支持斜杠技能的客户端使用 `/ask-claude`：
+
+```text
+$ask-claude 当前方案有哪些遗漏？
+$ask-claude advice
+$ask-claude review
+$ask-claude review-fix 重点检查登录失败的回退路径
+```
+
+`advice` 由双方讨论后报告建议与分歧；`review` 由 Claude 审查、当前 agent 修复；`review-fix` 的审查和修复均由 Claude 完成。两种审查最多初审加两次复审，仍未解决就停止报告，由用户决策。prompt 可省略，默认从当前聊天提取任务。[完整使用约定](skills/ask-claude/SKILL.md) · [设计与来源调查](docs/ask-claude/research.md)
+
+## ask-codex
+
+独立的 `ask-codex` 沿用四种协作模式，通过本机已登录的 Codex CLI 调用，默认 `gpt-6.2-sol`，可按用户要求指定模型。需要 Python 3.10+、Git 和 Codex CLI 0.172.0+。
+
+```sh
+npx skills add Sakura4036/vibe-skills --agent claude-code --skill ask-codex
+```
+
+```text
+/ask-codex [prompt]
+/ask-codex advice [prompt]
+/ask-codex review [prompt]
+/ask-codex review-fix [prompt]
+```
+
+Codex 中使用 `$ask-codex`，其他 IDE 沿用各自的技能调用方式。`review` 由当前 agent 修复，`review-fix` 由 Codex 修复；初审后最多两次复审，仍有未决项就停止报告。每轮保持同一 thread，审查使用 read-only，修复使用 workspace-write，复审显式切回只读。[完整使用约定](skills/ask-codex/SKILL.md) · [接口与来源调查](docs/ask-codex/research.md)
+
+## explainer-deck
+
+要为第一次接触主题的听众做分享或科普，可以单独使用 `$explainer-deck`。它生成可用方向键放映的 HTML 幻灯片，带讲者备注、讲者视图和一套可以试讲的 12 页示例。
+
+```sh
+npx skills add Sakura4036/vibe-skills --agent codex --skill explainer-deck
+```
+
+从本地克隆安装时运行 `npx skills add ./skills/explainer-deck --agent codex`。[制作流程与示例入口](skills/explainer-deck/SKILL.md)
 
 ## Reference
 
-设计参考 Matt Pocock 的工程 skills、Lauren Tan 的 pstack 和 Karpathy Guidelines。[第三方 Skills 来源与版本](docs/third-party-skills.md)记录各仓库、完整 commit、参考内容，以及课程介绍的其他技能。
+设计参考 Matt Pocock 的工程 skills、Lauren Tan 的 pstack 和 Karpathy Guidelines。[第三方 Skills 来源与版本](docs/third-party-skills.md)按各 skill 记录来源仓库、完整 commit 和参考内容。
 
-独有能力直接复用来源技能；相同或相近能力以 Matt 为基础，按需补充 pstack 的方法。涉及本地 plan、共享工作区、阶段验收和交付授权时，以本项目已确认的 vibe 工作流为准。[逐项采用记录](docs/vibe/skill-adoption.md)说明来源选择和必要适配，所需署名和许可证随安装包分发。
+独有能力直接复用来源技能；相同或相近能力以 Matt 为基础，按需补充 pstack 的方法。涉及本地 plan、共享工作区、阶段验收和交付授权时，以本项目已确认的 vibe 工作流为准。[来源与采用记录](docs/third-party-skills.md#vibe)说明来源选择和必要适配，所需许可证原文随安装包 `licenses/` 分发，仓库整体以 [MIT](LICENSE) 授权。
 
-`skills/vibe/` 是完整安装单元，运行时无需安装这些参考仓库。目标项目提供自己的代码、测试工具、凭据和环境。
+`skills/` 下每个技能目录都是完整安装单元，运行时无需安装这些参考仓库。目标项目提供自己的代码、测试工具、凭据和环境。

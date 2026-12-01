@@ -1,6 +1,6 @@
 # 第三方 skills 参考资料
 
-本目录保存 10 个第三方项目经 `npx skills add` 安装后的技能内容，供学习和对照阅读。版本固定到下表所列的完整 commit；整理日期为 2026-11-28。
+本目录保存 14 个第三方项目经 `npx skills add` 安装后的技能内容，供学习和对照阅读。版本固定到下表所列的完整 commit；更新日期为 2026-11-30，原有 10 个项目的固定版本保持不变。
 
 使用 [skills CLI](https://github.com/vercel-labs/skills) `1.9.1`，在独立的临时项目中以 `--skill '*' --agent codex --copy --yes` 安装，将生成的 `.agents/skills/` 内容按来源保存到下面各目录。技能自带的 references、示例、脚本和资源随安装结果保留。项目安装记录 `skills-lock.json` 和 Git 历史留在临时项目中。
 
@@ -18,8 +18,12 @@
 | [refactoring-ui-skill/](refactoring-ui-skill/) | [edisonmbli/refactoring-ui-skill](https://github.com/edisonmbli/refactoring-ui-skill) | [`6a699669ce391c7901ca74a9935bc3641eceb496`](https://github.com/edisonmbli/refactoring-ui-skill/tree/6a699669ce391c7901ca74a9935bc3641eceb496) | 1 | 26 |
 | [archify/](archify/) | [tt-a1i/archify](https://github.com/tt-a1i/archify) | [`b42e7d7fd769f47159b5894609b25201b4ce6064`](https://github.com/tt-a1i/archify/tree/b42e7d7fd769f47159b5894609b25201b4ce6064) | 2 | 605 |
 | [html-ppt-skill/](html-ppt-skill/) | [lewislulu/html-ppt-skill](https://github.com/lewislulu/html-ppt-skill) | [`fd1629067909ff55b36b905476de4e5f26062a1f`](https://github.com/lewislulu/html-ppt-skill/tree/fd1629067909ff55b36b905476de4e5f26062a1f) | 1 | 239 |
+| [devdroid/](devdroid/) | [inbarajaldrin/devdroid](https://github.com/inbarajaldrin/devdroid) | [`26a97560d68e98df5650bd28ac343c9c9ea4bb63`](https://github.com/inbarajaldrin/devdroid/tree/26a97560d68e98df5650bd28ac343c9c9ea4bb63) | 1 | 18 |
+| [oh-my-codex/](oh-my-codex/) | [Yeachan-Heo/oh-my-codex](https://github.com/Yeachan-Heo/oh-my-codex) | [`e3d08fe5572c26eb059ca45a42514052ebec2de5`](https://github.com/Yeachan-Heo/oh-my-codex/tree/e3d08fe5572c26eb059ca45a42514052ebec2de5) | 1 | 1 |
+| [skill-issue/](skill-issue/) | [hunvreus/skill-issue](https://github.com/hunvreus/skill-issue) | [`5d02207741cc3bb801298815ad6747f990b032fa`](https://github.com/hunvreus/skill-issue/tree/5d02207741cc3bb801298815ad6747f990b032fa) | 1 | 2 |
+| [trailofbits-skills/](trailofbits-skills/) | [trailofbits/skills](https://github.com/trailofbits/skills) | [`149d7b21f4067765b82e67029730b42d228ef4b4`](https://github.com/trailofbits/skills/tree/149d7b21f4067765b82e67029730b42d228ef4b4) | 1 | 8 |
 
-pstack 的安装源限定为 `cursor/plugins` 仓库内的 `pstack/`；Humanlayer 的安装源限定为 `plugins/show-me/`，各自只包含指定项目的技能。其余项目由安装器发现并安装该版本公开的全部技能。每项技能都以自身名称单独存放，例如 `mattpocock-skills/ask-matt/SKILL.md`。
+pstack 限定为 `pstack/`；Humanlayer 限定为 `plugins/show-me/`。devdroid 和 oh-my-codex 仅安装各自的 `ask`，skill-issue 和 Trail of Bits 仅安装各自的 `second-opinion`。准确的仓库内路径见 `scripts/sync_references.py` 的 `SUBPATHS`。其余项目安装该版本公开的全部技能。每项技能以自身名称单独存放，例如 `mattpocock-skills/ask-matt/SKILL.md`。
 
 ## 技能索引
 
@@ -160,6 +164,22 @@ pstack 的安装源限定为 `cursor/plugins` 仓库内的 `pstack/`；Humanlaye
 
 - [show-me](humanlayer-show-me/show-me/SKILL.md)
 
+### devdroid
+
+- [ask](devdroid/ask/SKILL.md)
+
+### oh-my-codex
+
+- [ask](oh-my-codex/ask/SKILL.md)
+
+### skill-issue
+
+- [second-opinion](skill-issue/second-opinion/SKILL.md)
+
+### trailofbits-skills
+
+- [second-opinion](trailofbits-skills/second-opinion/SKILL.md)
+
 ## 重新下载与校验
 
 在本项目根目录运行，需要 Python 3、Git、Node.js、npm 和访问上游仓库及 npm 的网络：
@@ -167,6 +187,8 @@ pstack 的安装源限定为 `cursor/plugins` 仓库内的 `pstack/`；Humanlaye
 ```sh
 python3 scripts/sync_references.py
 python3 scripts/sync_references.py --verify
+# 仅校验某项，保留现有 README：
+python3 scripts/sync_references.py --source devdroid --verify
 ```
 
 脚本在 `tests/cases/` 的临时项目中获取固定 commit 并运行安装器，保存缺失的技能目录，对已有内容比较文件列表、SHA-256 和可执行权限。内容不符时会报错并保留原文件；更新前应将对应旧目录移走。`--verify` 重新安装后仅核对参考目录，不修改其中内容。
