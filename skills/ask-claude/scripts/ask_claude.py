@@ -338,7 +338,7 @@ def main():
     create.add_argument("--model", default="claude-opus-5-5", help="Override only when the user requests a different model")
     create.add_argument("--effort", choices=("low", "medium", "high", "xhigh", "max"), default="high")
     create.add_argument("--max-followups", type=integer_at_least(0), default=2, help="Consultation only; raise only with explicit user instruction")
-    create.add_argument("--max-turns", type=integer_at_least(1), default=16, help="CLI agentic turns per call, distinct from review rounds")
+    create.add_argument("--max-turns", type=integer_at_least(1), default=100, help="CLI agentic turns per call, distinct from review rounds")
     create.add_argument("--base", help="Review base commit, frozen to a full SHA")
     create.add_argument("--path", action="append", default=[], help="Literal task file/directory, repeatable")
     create.add_argument("--verify-command", action="append", default=[], help="Approved targeted test command for Claude fix turns")

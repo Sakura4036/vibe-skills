@@ -51,7 +51,7 @@ python3 "$SKILL_DIR/scripts/ask_claude.py" send --state "$TASK_STATE" --kind rev
 
 helper 强制 mode、回合类型、复审和追问上限；`fix` 只允许出现在 review-fix 的未通过审查之后，每次复审前至多一次。`claude_pass` 仅表示 Claude 报告通过，当前 agent 继续核对实际结果。
 
-`--max-followups N` 只在用户明确要求更多咨询轮数时调整；review 始终初审加最多两次复审。`--max-turns` 是每次 CLI 调用内部的 agentic turns 上限，默认 16，与这些业务轮数无关。`send --timeout` 默认 600 秒，超时会停止并保留证据。
+`--max-followups N` 只在用户明确要求更多咨询轮数时调整；review 始终初审加最多两次复审。`--max-turns` 是每次 CLI 调用内部的 agentic turns 上限，默认 100，与这些业务轮数无关。`send --timeout` 默认 600 秒，超时会停止并保留证据。
 
 ## 记录和续接
 
