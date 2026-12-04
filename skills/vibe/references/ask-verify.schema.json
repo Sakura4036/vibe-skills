@@ -1,0 +1,27 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["verdict", "summary", "revision", "checks"],
+  "properties": {
+    "verdict": {"type": "string", "enum": ["pass", "fail", "blocked"]},
+    "summary": {"type": "string"},
+    "revision": {"type": "string"},
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "target", "command", "expected", "observed", "verdict", "evidence"],
+        "properties": {
+          "id": {"type": "string"},
+          "target": {"type": "string"},
+          "command": {"type": "string"},
+          "expected": {"type": "string"},
+          "observed": {"type": "string"},
+          "verdict": {"type": "string", "enum": ["pass", "fail", "blocked"]},
+          "evidence": {"type": "string"}
+        }
+      }
+    }
+  }
+}

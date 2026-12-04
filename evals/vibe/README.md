@@ -12,6 +12,23 @@ python3 evals/vibe/check_package.py <目标项目>/.agents/skills/vibe
 
 检查 Markdown 本地文件和锚点是否在安装目录内解析。它不证明命令的行为；还需在该目标项目使用副本执行实际任务。
 
+## ask helper
+
+```sh
+python3 -m unittest evals/vibe/test_ask_agent.py -v
+```
+
+每个用例复制 `skills/vibe/` 到 `tests/cases/` 下的独立安装目录并初始化目标 Git 仓库，用 `fixtures/` 中的假 Codex / Claude Code CLI 逐一驱动两个后端，不调用真实模型。覆盖六种模式的回合顺序与上限、同会话恢复、prompt 字面传递、每轮的沙箱或工具切换、vibe 指引注入、完整范围快照、写范围外改动与非编辑回合改动、结构化审查与验证结论、错误与不完整输出、超时、并发锁、范围扩展和显式授权续接。
+
+真实演练需要已登录的对应 CLI，最多五次模型调用，可能计入额度或账单：
+
+```sh
+python3 evals/vibe/ask_live_smoke.py --agent codex --run-models
+python3 evals/vibe/ask_live_smoke.py --agent claude --run-models
+```
+
+证据在 `tests/cases/vibe-ask-<agent>-live-*/`：advice 同会话 canary，implement 新增函数后宿主独立跑测试，verify 与 review 各一轮。没有远端，不创建 PR。
+
 ## PR 快照脚本回归
 
 ```sh

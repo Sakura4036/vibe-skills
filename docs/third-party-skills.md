@@ -42,26 +42,18 @@ Matt 和 pstack 的版本沿用早期实现记录的固定引用。早期实现�
 
 保存方式与进度扩展的后续验证见[专项记录](vibe/planning-storage-verification.md)，覆盖项目默认、逐次覆盖、唯一进度归属、执行及跨会话恢复。
 
-## ask-claude
+## vibe ask
 
-`skills/ask-claude/` 是独立安装单元，未增加 `$vibe` 命令。四种模式、共享工作区、默认 Opus 5.5、同任务同会话、初审加最多两次复审及用户决策后的续接，来自 2026-11-30 用户确认的约定。
+`skills/vibe/` 的 `ask` 命令取代此前独立的 `ask-claude` 与 `ask-codex`（2026-12-03 用户确认废弃并并入）。两份 helper 合并为 `scripts/ask_agent.py`，按 `--agent` 选择 Codex 或 Claude Code 后端；新增的 `implement` 与 `verify` 模式复用 vibe 自身的 [TDD](../skills/vibe/references/tdd.md)、[verification](../skills/vibe/references/verification.md) 与 [review](../skills/vibe/references/review.md)，没有新增第三方来源或改变参考快照。
 
 | 上游与固定 commit | 参考内容 | 采用与适配 |
 | --- | --- | --- |
-| [inbarajaldrin/devdroid](https://github.com/inbarajaldrin/devdroid/tree/26a97560d68e98df5650bd28ac343c9c9ea4bb63) · `26a97560d68e98df5650bd28ac343c9c9ea4bb63` | `plugins/session-tools/skills/ask`，归档 `references/devdroid/ask/` | 会话与调用方法的主要来源。同任务同 session、文件 prompt、串行调用和本地 receipt；移除其他 provider、SSH、消息通信、全局发现与默认权限绕过。自带 helper 依据官方 CLI 合同重新实现。Apache-2.0。 |
+| [inbarajaldrin/devdroid](https://github.com/inbarajaldrin/devdroid/tree/26a97560d68e98df5650bd28ac343c9c9ea4bb63) · `26a97560d68e98df5650bd28ac343c9c9ea4bb63` | `plugins/session-tools/skills/ask`，归档 `references/devdroid/ask/` | 会话与调用方法的主要来源。同任务同 session、文件 prompt、串行调用和本地 receipt；移除其他 provider、SSH、消息通信、managed daemon、全局发现与默认权限绕过。helper 依据两个 CLI 的官方接口重新实现。Apache-2.0。 |
 | [hunvreus/skill-issue](https://github.com/hunvreus/skill-issue/tree/5d02207741cc3bb801298815ad6747f990b032fa) · `5d02207741cc3bb801298815ad6747f990b032fa` | `skills/second-opinion`，归档 `references/skill-issue/second-opinion/` | advice 补充方法：proposal → feedback → 核实后采纳或拒绝并解释；从一次咨询适配成有界多轮讨论。MIT。 |
 | [Yeachan-Heo/oh-my-codex](https://github.com/Yeachan-Heo/oh-my-codex/tree/e3d08fe5572c26eb059ca45a42514052ebec2de5) · `e3d08fe5572c26eb059ca45a42514052ebec2de5` | `skills/ask`，归档 `references/oh-my-codex/ask/` | 仅调查比较，未采用内容；外部 wrapper 依赖和缺少明确 session 合同不符合本包目标。MIT。 |
 | [trailofbits/skills](https://github.com/trailofbits/skills/tree/149d7b21f4067765b82e67029730b42d228ef4b4) · `149d7b21f4067765b82e67029730b42d228ef4b4` | `plugins/second-opinion/skills/second-opinion`，归档 `references/trailofbits-skills/second-opinion/` | 仅调查比较，未采用文本、schema 或实现；调用方向与会话要求不同。上游技能采用 CC-BY-SA-4.0。 |
 
-本地 Matt、pstack 的已有技能不覆盖此工作流，因此不作为本技能底座。保留所采用来源的方法和结束条件，再叠加用户确认的边界。[设计约定](ask-claude/design.md) · [接口调查](ask-claude/research.md)
-
-## ask-codex
-
-`skills/ask-codex/` 从 ask-claude 适配而来，沿用 devdroid `26a97560d68e98df5650bd28ac343c9c9ea4bb63` 与 hunvreus `5d02207741cc3bb801298815ad6747f990b032fa` 的已归档版本及许可；没有新增第三方 skill 来源或改变参考快照。
-
-保留同任务同 thread、文件 brief、串行调用、结果记录和有理由地采纳或拒绝意见的方法。CLI transport 按 OpenAI 官方接口适配为 exec / JSONL / 显式 resume；每轮核对模型、cwd 和 sandbox，审查只读、修复 workspace-write，再切回只读。四种分工、初审加两次复审上限和停止后用户决策沿用已确认约定。
-
-未引入 devdroid 的 managed Codex daemon、远程消息和默认全权限，未采用 oh-my-codex / Trail of Bits 的文本、schema 或实现。[设计约定](ask-codex/design.md) · [接口调查](ask-codex/research.md)
+本地 Matt、pstack 的已有技能不覆盖跨 CLI 委派，因此不作为底座。Codex 后端按 OpenAI 官方接口适配为 exec / JSONL / 显式 resume 并逐轮核对 sandbox；Claude Code 后端使用 `--safe-mode --restricted` 和按回合限定的工具。[设计约定](vibe/ask/design.md) · [Claude Code 接口调查](vibe/ask/claude-research.md) · [Codex 接口调查](vibe/ask/codex-research.md)
 
 ## html-deck
 

@@ -1,6 +1,6 @@
 {
   "name": "vibe-skills",
-  "metadata": { "description": "Install Sakura4036's personal skill collection: vibe, ask-claude, ask-codex and html-deck." },
+  "metadata": { "description": "Install Sakura4036's personal skill collection: vibe and html-deck." },
   "owner": {
     "name": "Sakura4036"
   },
@@ -8,7 +8,7 @@
     {
       "name": "vibe-skills",
       "source": "./",
-      "description": "Sakura4036's personal skill collection: the vibe coding workflow (setup, planning, implementation, verification, review, PR), ask-claude and ask-codex for cross-model consultation and review, and html-deck for teaching slides."
+      "description": "Sakura4036's personal skill collection: the vibe coding workflow (setup, planning, implementation, verification, review, PR, and asking Codex or Claude Code to consult, review, implement or verify) and html-deck for teaching slides."
     }
   ]
 }

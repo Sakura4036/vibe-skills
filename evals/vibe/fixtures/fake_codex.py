@@ -10,6 +10,8 @@ import time
 import uuid
 
 
+VERIFY_PASS = {"verdict": "pass", "summary": "Checked", "revision": "HEAD", "checks": [
+    {"id": "V1", "target": "unit", "command": "python3 -m unittest", "expected": "ok", "observed": "ok", "verdict": "pass", "evidence": "stdout"}]}
 args = sys.argv[1:]
 if "--version" in args:
     print("codex-cli 0.172.0")
@@ -17,7 +19,7 @@ if "--version" in args:
 if "--help" in args:
     print("--ignore-user-config --ignore-rules --json --output-schema --sandbox --cd SESSION_ID")
     sys.exit(0)
-fixture = Path(os.environ["ASK_CODEX_FIXTURE"])
+fixture = Path(os.environ["ASK_FIXTURE"])
 with (fixture / "requests.jsonl").open("a") as output:
     output.write(json.dumps({"args": args, "prompt": sys.stdin.read(), "cwd": os.getcwd()}) + "\n")
 queue = json.loads((fixture / "queue.json").read_text())
@@ -28,11 +30,18 @@ if scenario.get("_spawn_child"):
 if scenario.get("_early_thread"):
     print(json.dumps({"type": "thread.started", "thread_id": scenario["_early_thread"]}), flush=True)
 time.sleep(scenario.pop("_delay", 0))
+for name, content in scenario.get("_write", {}).items():
+    Path(name).write_text(content)
 thread = args[args.index("resume") + 1] if "resume" in args else str(uuid.uuid4())
 thread = scenario.get("_thread", thread)
 model = args[args.index("--model") + 1]
 sandbox = args[args.index("--sandbox") + 1]
-reply = json.dumps(scenario.get("structured_output", {"verdict": "pass", "summary": "Checked", "findings": []})) if "--output-schema" in args else scenario.get("_reply", "Fixture answer")
+if "--output-schema" in args:
+    verify = "verify" in args[args.index("--output-schema") + 1]
+    default = VERIFY_PASS if verify else {"verdict": "pass", "summary": "Checked", "findings": []}
+    reply = json.dumps(scenario.get("structured_output", default))
+else:
+    reply = scenario.get("_reply", "Fixture answer")
 events = [
     {"type": "thread.started", "thread_id": thread},
     {"type": "turn.started"},

@@ -18,6 +18,6 @@ Follow [diagnosis](diagnosing-bugs.md): establish a runnable failing signal, min
 
 - **Review.** Follow [the two-axis review](review.md), keeping Standards and Spec findings separate.
 - **Separate review session.** When asked to review and finish, fix clear deviations in that session and verify them. For findings only, return the report. Bring proposed changes to the accepted spec to the user.
-- **Findings from another model.** Check each claim against the spec, code and tests. Explain disagreements with evidence, fix confirmed issues, and return changes and new results for re-review. For an entire plan, follow the [independent review loop](implement-plan.md#review-the-whole-plan).
+- **Findings from another model.** Check each claim against the spec, code and tests. Explain disagreements with evidence, fix confirmed issues, and return changes and new results for re-review. For an entire plan, follow the [independent review loop](implement-plan.md#review-the-whole-plan). To get findings from Codex or Claude Code directly, run an [ask review](ask.md).
 - **PR.** Follow [the PR procedure and evidence structure](pr.md). For an explicit plan-to-PR endpoint, also follow [delivery and remote readback](plan-to-pr.md).
 - **Unslop.** Apply [the reused prose rules](unslop.md), preserving facts, terminology and citations.
