@@ -3,6 +3,7 @@
 
 import argparse
 from contextlib import contextmanager
+from datetime import datetime, timezone
 import fcntl
 import hashlib
 import json
@@ -231,6 +232,112 @@ class Codex:
 
 class ClaudeSessionNotFound(ValueError):
     pass
+
+
+class ClaudeHistoryUnwritable(ValueError):
+    def __init__(self, directory):
+        self.directory = directory
+        super().__init__(f"Claude Code cannot write its project session directory: {directory}. No Claude turn was sent.")
+
+
+class ClaudeHistory:
+    def __init__(self, state):
+        self.session_id = str(uuid.UUID(state["session_id"]))
+        self.projects = (Path(state["claude_config_dir"]) / "projects").resolve()
+        named = os.environ.get("CLAUDE_CODE_PROJECT_DIR_NAME", "")
+        if (os.environ.get("CLAUDE_CONFIG_DIR") and re.fullmatch(r"[A-Za-z0-9_-]{1,64}", named)
+                and not re.fullmatch(r"(?i:con|prn|aux|nul|com[1-9]|lpt[1-9])", named)):
+            self.project_name = named
+        else:
+            # Claude replaces each non-ASCII UTF-16 code unit, including both halves of a surrogate pair.
+            self.project_name = re.sub(r"[^a-zA-Z0-9]", lambda match: "--" if ord(match[0]) > 0xFFFF else "-", state["cwd"])
+        self.path = self.transcript_path()
+        self.before = None
+
+    def transcript_path(self):
+        filename = f"{self.session_id}.jsonl"
+        if len(self.project_name) <= 200:
+            return self.projects / self.project_name / filename
+        # The native hash suffix is opaque. Look up only this UUID under the documented prefix.
+        matches = list(self.projects.glob(f"{self.project_name[:200]}*/{filename}"))
+        if len(matches) > 1:
+            raise ValueError("Claude session matches multiple project transcripts")
+        return matches[0] if matches else None
+
+    def preflight(self):
+        skip = os.environ.get("CLAUDE_CODE_SKIP_PROMPT_HISTORY", "").lower()
+        if skip in ("1", "true", "yes", "on"):
+            raise ValueError("Claude transcript writes are disabled by CLAUDE_CODE_SKIP_PROMPT_HISTORY. No Claude turn was sent.")
+        if self.path is None:
+            raise ValueError(
+                "Claude's hashed project directory is unresolved. For a new session with this long working directory, "
+                "use an explicit CLAUDE_CONFIG_DIR and CLAUDE_CODE_PROJECT_DIR_NAME. No Claude turn was sent."
+            )
+        directory = self.path.parent
+        try:
+            directory.mkdir(parents=True, exist_ok=True)
+            with tempfile.TemporaryFile(dir=directory, prefix=".vibe-write-check-") as probe:
+                probe.write(b"vibe")
+                probe.flush()
+            try:
+                with self.path.open("r+b") as transcript:
+                    self.before = os.fstat(transcript.fileno())
+            except FileNotFoundError:
+                pass
+        except PermissionError as error:
+            raise ClaudeHistoryUnwritable(directory) from error
+        self.began_at = datetime.now(timezone.utc)
+
+    def contains_turn(self, transcript, prompt, since=None):
+        saw_prompt = False
+        for line in transcript:
+            try:
+                record = json.loads(line)
+            except (UnicodeError, json.JSONDecodeError):
+                continue
+            if not isinstance(record, dict) or record.get("sessionId") != self.session_id:
+                continue
+            message = record.get("message")
+            if not isinstance(message, dict):
+                continue
+            content = message.get("content")
+            if record.get("type") == "user" and content == prompt:
+                if since is not None:
+                    try:
+                        recorded_at = datetime.fromisoformat(str(record.get("timestamp")).replace("Z", "+00:00"))
+                    except ValueError:
+                        continue
+                    if recorded_at.tzinfo is None or recorded_at < since:
+                        continue
+                saw_prompt = True
+            if saw_prompt and record.get("type") == "assistant" and content:
+                return True
+        return False
+
+    def evidence(self, prompt):
+        value = {"status": "unverified", "path": str(self.path)}
+        try:
+            with self.path.open("rb") as transcript:
+                found = False
+                if self.before:
+                    current = os.fstat(transcript.fileno())
+                    if os.path.samestat(self.before, current):
+                        if current.st_size == self.before.st_size and current.st_mtime_ns == self.before.st_mtime_ns:
+                            return value
+                        if current.st_size > self.before.st_size:
+                            transcript.seek(self.before.st_size)
+                            found = self.contains_turn(transcript, prompt, since=self.began_at)
+                    if not found:
+                        # A compacted history can contain old copies of the same prompt.
+                        transcript.seek(0)
+                        found = self.contains_turn(transcript, prompt, since=self.began_at)
+                else:
+                    found = self.contains_turn(transcript, prompt)
+                if found:
+                    return {**value, "status": "verified", "resume_command": f"/resume {self.session_id}"}
+        except (OSError, ValueError):
+            pass
+        return value
 
 
 class Claude:
@@ -660,6 +767,9 @@ def send(args):
         retry_digest = state.get("retry_brief_sha256")
         if is_first_turn and retry_digest and hashlib.sha256(user_prompt.encode()).hexdigest() != retry_digest:
             raise ValueError("Use the original brief for the authorized first-turn retry")
+        history = ClaudeHistory(state) if is_claude else None
+        if history:
+            history.preflight()
         prompt = turn_prefix(directory, state, args.kind, backend) + HOST_BRIEF + user_prompt
         turn = directory / f"turn-{len(state['calls']) + 1:03d}-{args.kind}"
         turn.mkdir(mode=0o700)
@@ -682,6 +792,7 @@ def send(args):
                 returncode = run_turn(cmd, prompt, state["cwd"], out, err, args.timeout)
             if is_claude:
                 entry["exit_code"] = returncode
+                entry["claude_history"] = history.evidence(prompt)
             response, evidence = backend.result(state, args.kind, turn, returncode)
             after = workspace(state["cwd"], directory)
             if before is not None and after is not None and before["head"] != after["head"]:
@@ -704,6 +815,8 @@ def send(args):
                 entry["changed_paths"] = changed
                 entry["out_of_scope"] = [name for name in changed if not within(name, state["paths"])]
             state["status"] = next_status(state, args.kind, verdict)
+            if is_claude and entry["claude_history"]["status"] != "verified":
+                state["status"] = "blocked"
             dump(directory / "state.json", state)
             result = {
                 "state": str(directory), "agent": state["agent"], "status": state["status"],
@@ -712,9 +825,15 @@ def send(args):
             }
             if args.kind in EDIT_KINDS:
                 result.update(changed_paths=entry["changed_paths"], out_of_scope=entry["out_of_scope"])
+            if is_claude:
+                result["claude_history"] = entry["claude_history"]
+                if entry["claude_history"]["status"] == "verified":
+                    result["resume_command"] = entry["claude_history"]["resume_command"]
             return result
         except (Exception, KeyboardInterrupt) as error:
             backend.salvage(state, turn)
+            if is_claude and "claude_history" not in entry:
+                entry["claude_history"] = history.evidence(prompt)
             if isinstance(error, ClaudeSessionNotFound):
                 entry["failure"] = "session_not_found"
             if is_claude and args.kind in COMMAND_KINDS:
@@ -838,6 +957,10 @@ def main():
             "continue": lambda: continue_task(args), "scope": lambda: extend_scope(args),
         }
         print(json.dumps(handlers[args.command](), ensure_ascii=False, indent=2))
+    except ClaudeHistoryUnwritable as error:
+        print(json.dumps({"error": str(error), "failure": "claude_history_unwritable",
+                          "history_directory": str(error.directory)}, ensure_ascii=False), file=sys.stderr)
+        return 1
     except (ValueError, OSError, subprocess.SubprocessError) as error:
         print(json.dumps({"error": str(error)}, ensure_ascii=False), file=sys.stderr)
         return 1

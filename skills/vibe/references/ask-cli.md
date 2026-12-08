@@ -78,6 +78,26 @@ python3 "$SKILL_DIR/scripts/ask_agent.py" continue --state "$TASK_STATE" --autho
 
 This keeps earlier counts and the authorization text, then opens another bounded cycle in the same session. An implement task keeps its single implementation turn and returns to host checking. `running` blocks further calls. After a forced stop, check the process, output and workspace before deciding how to recover.
 
+### Claude session persistence
+
+1. Attempt the intended `send` under the host's current permissions. The helper probes the project's native Claude history directory before launching Claude or recording a turn.
+2. On `failure: claude_history_unwritable`, name the returned `history_directory` in a one-time approval request. Scope the approved run to that project history directory and the task evidence directory. Run the exact same `send` after approval. Leave the default sandbox and approval policies as configured. If permission is declined or the host cannot limit the grant, surface the outcome and stop before dispatch.
+3. Read `claude_history` in the result. `verified` means the native transcript contains new records for this turn. Give the user the returned `resume_command` verbatim. If the reply arrived but persistence is `unverified`, report the reply and saved evidence and leave the task blocked. A valid reply in `stdout.json` alone does not justify resending or promising native resume.
+
+For a Codex host that supports `codex sandbox` with named permissions and already allows networking for the Claude call, use this command **inside the one-time approved invocation**. Preserve the original filesystem and network restrictions. If the example would relax them, use the host's scoped approval mechanism or extend the original profile. Use the saved `cwd` for `TASK_CWD`, the returned `history_directory` for `CLAUDE_HISTORY_DIR`, and the original `send` arguments. `TASK_TIMEOUT` is the original `--timeout`, or 600 if omitted. Use `:read-only` for consult, review and verify. Use `:workspace` only for an authorized editing turn.
+
+```sh
+VIBE_CLAUDE_BASE=':read-only'
+VIBE_CLAUDE_WRITES=$(python3 -c 'import json, sys; print("permissions.vibe-claude-turn.filesystem={" + ",".join(json.dumps(path) + "=\"write\"" for path in sys.argv[1:]) + "}")' "$CLAUDE_HISTORY_DIR" "$TASK_STATE")
+codex sandbox --include-managed-config -P vibe-claude-turn -C "$TASK_CWD" \
+  -c "permissions.vibe-claude-turn.extends=\"$VIBE_CLAUDE_BASE\"" \
+  -c "$VIBE_CLAUDE_WRITES" -c 'permissions.vibe-claude-turn.network.enabled=true' -- \
+  python3 "$SKILL_DIR/scripts/ask_agent.py" send --state "$TASK_STATE" --kind "$TASK_KIND" \
+    --prompt-file "$PROMPT_FILE" --timeout "${TASK_TIMEOUT:-600}"
+```
+
+This profile applies to the one command. For a new session in a long working directory where the exact hashed path is not yet known, use an explicit `CLAUDE_CONFIG_DIR` and a valid `CLAUDE_CODE_PROJECT_DIR_NAME`. Check the exact directory before requesting access. For a failed call, read the latest turn's `claude_history` in `status` and use its `resume_command` if verification succeeded. The standard Claude session picker hides sessions created with `claude -p`. Use `/resume <ID>` inside Claude Code or `claude --resume <ID>` from the shell in the original Claude configuration environment.
+
 ### Claude first-turn recovery
 
 1. After a failed turn, read `status` and the saved output. Fix prerequisites such as login or the original configuration directory. When the user asks to continue, use `continue` and the appropriate next `send`. Claude Code checks the original ID through `--resume`. A UUID or a transcript file alone can exist before Claude has saved recoverable messages.
@@ -104,4 +124,4 @@ python3 "$SKILL_DIR/scripts/ask_agent.py" continue --state "$TASK_STATE" \
 - `--safe-mode` disables plugins, skills, hooks, MCP, auto memory and automatic CLAUDE.md loading; `--restricted` limits file tools to the working directory and MCP tools are denied. Organization policy may still apply.
 - Consult and review get Read, Glob and Grep. Implement and fix add Edit and Write. Implement, fix and verify add Bash only for the listed verification commands. `dontAsk` with `--permission-prompts none` turns anything else into a recorded denial, which stops the task. These are CLI tool limits, not an OS sandbox.
 - The result must be a success for the same session, with no permission denials and model usage only for the requested model. `--max-turns` (default 100) bounds tool turns inside one call.
-- Claude Code stores transcripts in its configuration directory, usually `~/.claude`. The helper records the resolved directory and checks it before continuing. Older receipts bind to the directory in use at their first updated `send` or `continue`. Run in the original environment. A sandbox can allow a reply while preventing transcript writes, so verify actual recovery through Claude Code.
+- Claude Code stores transcripts in its configuration directory, usually `~/.claude`. The helper records the resolved directory and checks it before continuing. Older receipts bind to the directory in use at their first updated `send` or `continue`. Run in the original environment and follow [Claude session persistence](#claude-session-persistence) when the host blocks writes.

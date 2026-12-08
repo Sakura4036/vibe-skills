@@ -63,6 +63,10 @@ class Shared:
         self.binary.chmod(0o755)
         self.queue()
         self.env = {**os.environ, "ASK_FIXTURE": str(self.fixture), "CODEX_HOME": str(self.fixture / "codex-home")}
+        if self.AGENT == "claude":
+            self.env["CLAUDE_CONFIG_DIR"] = str(self.fixture / "claude-config")
+            self.env.pop("CLAUDE_CODE_PROJECT_DIR_NAME", None)
+            self.env.pop("CLAUDE_CODE_SKIP_PROMPT_HISTORY", None)
         self.state = self.case / "evidence"
         self.brief = self.case / "brief.txt"
         self.brief.write_text("Review the task. Literal `backticks`, $(touch HACKED), $HOME, 中文.\n")
@@ -523,8 +527,109 @@ class ClaudeTest(Shared, unittest.TestCase):
 
     def test_session_id_is_preassigned_and_reused(self):
         initial = self.start()
-        self.assertEqual(self.send()["session_id"], initial["session_id"])
+        result = self.send()
+        self.assertEqual(result["session_id"], initial["session_id"])
+        self.assertEqual(result["resume_command"], f"/resume {initial['session_id']}")
+        self.assertTrue(Path(result["claude_history"]["path"]).is_file())
         self.assertIn("--session-id", self.requests()[0]["args"])
+
+    @unittest.skipIf(os.geteuid() == 0, "root can write to read-only test directories")
+    def test_unwritable_history_stops_before_sending_or_counting_a_turn(self):
+        self.env["CLAUDE_CODE_PROJECT_DIR_NAME"] = "named-workspace"
+        self.start()
+        projects = self.fixture / "claude-config/projects"
+        projects.mkdir(parents=True)
+        project = projects / "named-workspace"
+        project.mkdir(mode=0o500)
+        self.addCleanup(project.chmod, 0o700)
+        before = self.status()
+        failure = self.send(ok=False)
+        self.assertEqual(failure["failure"], "claude_history_unwritable")
+        self.assertEqual(failure["history_directory"], str(project))
+        self.assertEqual(self.status(), before)
+        self.assertEqual(self.requests(), [])
+        project.chmod(0o700)
+        recovered = self.send()
+        self.assertEqual(recovered["session_id"], before["session_id"])
+        self.assertEqual(Path(recovered["claude_history"]["path"]).parent, project)
+
+    def test_old_transcript_does_not_verify_a_turn_that_failed_to_persist(self):
+        first = self.start()
+        self.send()
+        self.queue({"_history": "metadata"})
+        result = self.send()
+        self.assertEqual(result["response"], "Fixture answer")
+        self.assertEqual(result["status"], "blocked")
+        self.assertEqual(result["claude_history"]["status"], "unverified")
+        self.assertNotIn("resume_command", result)
+        self.assertEqual(self.status()["calls"][-1]["status"], "completed")
+        self.assertEqual(result["session_id"], first["session_id"])
+
+    def test_new_turn_in_rewritten_transcript_is_verified(self):
+        self.start()
+        self.queue({"result": "Previous response " * 250}, {"_history": "rewrite"})
+        first = self.send()
+        path = Path(first["claude_history"]["path"])
+        size = path.stat().st_size
+        second = self.send()
+        self.assertLess(path.stat().st_size, size)
+        self.assertEqual(second["resume_command"], first["resume_command"])
+
+    def test_first_reply_without_a_transcript_is_available_but_cannot_claim_resume(self):
+        self.start()
+        self.queue({"_history": "missing"})
+        result = self.send()
+        self.assertEqual(result["response"], "Fixture answer")
+        self.assertEqual(result["status"], "blocked")
+        self.assertNotIn("resume_command", result)
+        self.assertFalse(Path(result["claude_history"]["path"]).exists())
+
+    def test_disabled_history_stops_before_the_first_turn(self):
+        self.env["CLAUDE_CODE_SKIP_PROMPT_HISTORY"] = "1"
+        original = self.start()
+        self.assertIn("CLAUDE_CODE_SKIP_PROMPT_HISTORY", self.send(ok=False)["error"])
+        self.assertFalse(self.requests())
+        self.assertEqual(self.status()["counts"], original["counts"])
+
+    def test_non_bmp_workspace_name_matches_native_transcript_directory(self):
+        unicode_path = self.case / "target-蛋白-🚀"
+        self.repo.rename(unicode_path)
+        self.repo = unicode_path
+        original = self.start()
+        result = self.send()
+        self.assertEqual(result["resume_command"], f"/resume {original['session_id']}")
+        self.assertTrue(Path(result["claude_history"]["path"]).parent.name.endswith("-target------"))
+
+    def test_long_project_requires_exact_session_directory_before_dispatch(self):
+        long_path = self.case / ("long-path-" * 16) / ("nested/" * 10) / "target"
+        long_path.parent.mkdir(parents=True)
+        self.repo.rename(long_path)
+        self.repo = long_path
+        initial = self.start()
+        self.assertIn("hashed project directory is unresolved", self.send(ok=False)["error"])
+        self.assertFalse(self.requests())
+        self.env["CLAUDE_CODE_PROJECT_DIR_NAME"] = "long-workspace"
+        result = self.send()
+        self.assertEqual(Path(result["claude_history"]["path"]).parent.name, "long-workspace")
+        self.assertEqual(result["resume_command"], f"/resume {initial['session_id']}")
+
+    def test_existing_transcript_identifies_hashed_project_directory_on_resume(self):
+        long_path = self.case / ("long-path-" * 16) / ("nested/" * 10) / "target"
+        long_path.parent.mkdir(parents=True)
+        self.repo.rename(long_path)
+        self.repo = long_path
+        # The native CLI already owns this hashed directory in a legacy task.
+        initial = self.start()
+        subprocess.run([str(self.binary), "--session-id", initial["session_id"], "--model", initial["model"]],
+                       cwd=long_path, env=self.env, input="Legacy turn", text=True, capture_output=True, check=True)
+        state_file = self.state / "state.json"
+        legacy = json.loads(state_file.read_text())
+        legacy["calls"] = [{"kind": "consult", "status": "completed", "directory": str(self.state / "turn-001-consult")}]
+        legacy["counts"]["consult"] = 1
+        state_file.write_text(json.dumps(legacy))
+        result = self.send()
+        self.assertTrue(Path(result["claude_history"]["path"]).parent.name.endswith("-fixture-hash"))
+        self.assertEqual(result["resume_command"], f"/resume {initial['session_id']}")
 
     def test_metadata_only_timeout_requires_separate_authorization_to_restart(self):
         original = self.start(guide="architect.md")
@@ -637,9 +742,9 @@ class ClaudeTest(Shared, unittest.TestCase):
         self.assertEqual(self.send("implement")["session_id"], new_state["session_id"])
 
     def test_changed_claude_config_dir_is_rejected_before_dispatch(self):
-        self.env["CLAUDE_CONFIG_DIR"] = "test-profile"
+        self.env["CLAUDE_CONFIG_DIR"] = "../test-profile"
         original = self.start()
-        self.assertEqual(original["claude_config_dir"], str(self.repo / "test-profile"))
+        self.assertEqual(original["claude_config_dir"], str(self.case / "test-profile"))
         self.send()
         self.env["CLAUDE_CONFIG_DIR"] = str(self.case / "other-profile")
         self.assertIn("configuration directory changed", self.send(ok=False)["error"])
