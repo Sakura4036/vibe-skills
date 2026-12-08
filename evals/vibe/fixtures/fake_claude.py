@@ -18,14 +18,27 @@ fixture = Path(os.environ["ASK_FIXTURE"])
 request = {"args": args, "prompt": sys.stdin.read(), "cwd": os.getcwd()}
 with (fixture / "requests.jsonl").open("a") as output:
     output.write(json.dumps(request) + "\n")
+session_flag = "--resume" if "--resume" in args else "--session-id"
+session_id = args[args.index(session_flag) + 1]
+sessions = fixture / "sessions"
+sessions.mkdir(exist_ok=True)
+session = sessions / session_id
+if session_flag == "--resume":
+    if not session.is_file() or session.read_text() != "conversation":
+        print(f"No conversation found with session ID: {session_id}", file=sys.stderr)
+        sys.exit(1)
+elif session.exists():
+    print(f"Error: Session ID {session_id} is already in use.", file=sys.stderr)
+    sys.exit(1)
 queue = json.loads((fixture / "queue.json").read_text())
 scenario = queue.pop(0) if queue else {}
 (fixture / "queue.json").write_text(json.dumps(queue))
-time.sleep(scenario.pop("_delay", 0))
+session_content = scenario.pop("_session", "conversation")
+if session_flag == "--session-id" and session_content != "missing":
+    session.write_text(session_content)
 for name, content in scenario.pop("_write", {}).items():
     Path(name).write_text(content)
-session_flag = "--resume" if "--resume" in args else "--session-id"
-session_id = args[args.index(session_flag) + 1]
+time.sleep(scenario.pop("_delay", 0))
 model = args[args.index("--model") + 1]
 payload = {
     "type": "result", "subtype": "success", "is_error": False,

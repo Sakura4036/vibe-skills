@@ -28,6 +28,11 @@ COMMAND_KINDS = ("implement", "fix", "verify")
 GUIDES = {"review": ("review.md",), "implement": ("tdd.md", "verification.md"), "verify": ("verification.md",)}
 TERMINAL = ("blocked", "running", "limit_reached", "agent_pass")
 STRUCTURED = ("review", "verify")
+HOST_BRIEF = "\nHost brief:\n"
+
+
+def first_session_turn(state):
+    return len(state["calls"]) == state.get("session_start_call", 0)
 
 
 def dump(path, value):
@@ -224,6 +229,10 @@ class Codex:
 # ---------------------------------------------------------------- Claude Code
 
 
+class ClaudeSessionNotFound(ValueError):
+    pass
+
+
 class Claude:
     name, label, model, efforts, stdout = "claude", "Claude Code", "claude-opus-5-5", ("low", "medium", "high", "xhigh", "max"), "stdout.json"
 
@@ -243,10 +252,70 @@ class Claude:
     def initial(state, args):
         state["session_id"] = str(uuid.uuid4())
         state["max_turns"] = args.max_turns
+        Claude.preflight(state)
 
     @staticmethod
     def preflight(state):
-        pass
+        config = os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude"
+        directory = str((Path(state["cwd"]) / config).resolve())
+        if state.setdefault("claude_config_dir", directory) != directory:
+            raise ValueError(f"Claude configuration directory changed; restore {state['claude_config_dir']} before continuing")
+
+    @staticmethod
+    def missing_session_message(turn, session_id):
+        if (turn / Claude.stdout).read_bytes().strip():
+            return None
+        message = (turn / "stderr.txt").read_text(errors="replace").strip()
+        if message == f"No conversation found with session ID: {session_id}":
+            return message
+        return None
+
+    @staticmethod
+    def original_session_missing(state):
+        if first_session_turn(state):
+            return False
+        entry = state["calls"][-1]
+        if "session_action" in entry:
+            return entry.get("failure") == "session_not_found"
+        # Receipts before session classification still have the exact command and CLI output.
+        if entry.get("error") != "ValueError: Claude exited 1; inspect saved stdout/stderr":
+            return False
+        turn = Path(entry["directory"])
+        try:
+            command = json.loads((turn / "command.json").read_text())
+            if not isinstance(command, list) or not any(
+                flag == "--resume" and argument == state["session_id"] for flag, argument in zip(command, command[1:])
+            ):
+                return False
+            return bool(Claude.missing_session_message(turn, state["session_id"]))
+        except (OSError, ValueError):
+            return False
+
+    @staticmethod
+    def original_brief(state):
+        turn = Path(state["calls"][0]["directory"])
+        try:
+            return (turn / "brief.txt").read_text()
+        except FileNotFoundError:
+            _, delimiter, brief = (turn / "prompt.txt").read_text().partition(HOST_BRIEF)
+            if not delimiter or not brief.strip() or HOST_BRIEF in brief:
+                raise ValueError("The original brief is ambiguous in the legacy receipt. Ask the user to authorize a new task.")
+            return brief
+
+    @staticmethod
+    def retry_first_turn(state, continuation, effects_reviewed):
+        calls = state["calls"]
+        if not Claude.original_session_missing(state):
+            raise ValueError("Retry the first turn only after Claude Code reports that the original session could not be resumed")
+        if any(call["status"] == "completed" for call in calls):
+            raise ValueError("This task already completed a turn. Start a new task only with the user's authorization.")
+        if any(call["kind"] in COMMAND_KINDS for call in calls) and not effects_reviewed:
+            raise ValueError("Review earlier file changes and command effects before retrying; record that with --effects-reviewed")
+        brief_digest = hashlib.sha256(Claude.original_brief(state).encode()).hexdigest()
+        new_id = str(uuid.uuid4())
+        continuation.update(previous_session_id=state["session_id"], session_id=new_id, effects_reviewed=effects_reviewed)
+        state.update(session_id=new_id, session_start_call=len(calls), started=False, retry_brief_sha256=brief_digest)
+        state["counts"]["implement"] = 0
 
     @staticmethod
     def command(state, kind, turn):
@@ -265,7 +334,7 @@ class Claude:
             "--permission-mode", "dontAsk", "--permission-prompts", "none",
             "--tools", ",".join(tools), "--allowedTools", *allowed,
             "--max-turns", str(state["max_turns"]),
-            "--resume" if state["started"] else "--session-id", state["session_id"],
+            "--session-id" if first_session_turn(state) else "--resume", state["session_id"],
         ]
         if kind in STRUCTURED:
             cmd += ["--json-schema", SCHEMAS[kind].read_text()]
@@ -278,6 +347,10 @@ class Claude:
     @staticmethod
     def result(state, kind, turn, returncode):
         if returncode:
+            if returncode == 1 and state["calls"][-1]["session_action"] == "resume":
+                message = Claude.missing_session_message(turn, state["session_id"])
+                if message:
+                    raise ClaudeSessionNotFound(message)
             raise ValueError(f"Claude exited {returncode}; inspect saved stdout/stderr")
         value = json.loads((turn / Claude.stdout).read_text())
         if not isinstance(value, dict) or value.get("type") != "result" or value.get("subtype") != "success" or value.get("is_error") is not False:
@@ -289,7 +362,6 @@ class Claude:
         usage = value.get("modelUsage")
         if not isinstance(usage, dict) or set(usage) != {state["model"]}:
             raise ValueError("Model metadata is missing or differs from the requested model; report possible fallback")
-        state["started"] = True
         if kind in STRUCTURED:
             return value.get("structured_output"), {"model": state["model"]}
         if not isinstance(value.get("result"), str) or not value["result"].strip():
@@ -532,7 +604,7 @@ def turn_prefix(directory, state, kind, backend):
                    "Return the requested structured output; keep finding IDs stable. A disputed or unfixed required finding prevents pass.\n")
         prefix += snapshot(directory, state).read_text(errors="replace") + "\n"
     guides = [name for name in GUIDES.get(kind, ()) if name not in state["guided"]]
-    if not state["calls"]:
+    if first_session_turn(state):
         guides += [name for name in state["guides"] if name not in guides]
     if guides:
         prefix += "\nVibe workflow guidance. Follow it where it applies to this turn; its links may point to files you cannot open.\n"
@@ -578,26 +650,38 @@ def send(args):
     with locked(directory):
         state = load(directory)
         backend = BACKENDS[state["agent"]]
+        is_claude = backend is Claude
         check_kind(state, args.kind)
         backend.preflight(state)
         user_prompt = Path(args.prompt_file).read_text()
         if not user_prompt.strip():
             raise ValueError("Write a concrete prompt before sending")
-        prompt = turn_prefix(directory, state, args.kind, backend) + "\nHost brief:\n" + user_prompt
+        is_first_turn = first_session_turn(state)
+        retry_digest = state.get("retry_brief_sha256")
+        if is_first_turn and retry_digest and hashlib.sha256(user_prompt.encode()).hexdigest() != retry_digest:
+            raise ValueError("Use the original brief for the authorized first-turn retry")
+        prompt = turn_prefix(directory, state, args.kind, backend) + HOST_BRIEF + user_prompt
         turn = directory / f"turn-{len(state['calls']) + 1:03d}-{args.kind}"
         turn.mkdir(mode=0o700)
         cmd = backend.command(state, args.kind, turn)
         (turn / "prompt.txt").write_text(prompt)
+        if is_claude and is_first_turn:
+            (turn / "brief.txt").write_text(user_prompt)
         dump(turn / "command.json", cmd)
         state["counts"][args.kind] += 1
         state["status"] = "running"
         entry = {"kind": args.kind, "directory": str(turn), "status": "running"}
+        if is_claude:
+            entry.update(session_id=state["session_id"], session_action="start" if is_first_turn else "resume")
         state["calls"].append(entry)
         dump(directory / "state.json", state)
+        before = after = None
         try:
             before = workspace(state["cwd"], directory)
             with (turn / backend.stdout).open("w") as out, (turn / "stderr.txt").open("w") as err:
                 returncode = run_turn(cmd, prompt, state["cwd"], out, err, args.timeout)
+            if is_claude:
+                entry["exit_code"] = returncode
             response, evidence = backend.result(state, args.kind, turn, returncode)
             after = workspace(state["cwd"], directory)
             if before is not None and after is not None and before["head"] != after["head"]:
@@ -612,6 +696,8 @@ def send(args):
                 verdict = check_verification(response)
             dump(turn / "session-evidence.json", evidence)
             entry.update(model_evidence=evidence, status="completed")
+            if is_claude:
+                state["started"] = True
             if verdict:
                 entry["verdict"] = verdict
             if args.kind in EDIT_KINDS:
@@ -629,11 +715,25 @@ def send(args):
             return result
         except (Exception, KeyboardInterrupt) as error:
             backend.salvage(state, turn)
+            if isinstance(error, ClaudeSessionNotFound):
+                entry["failure"] = "session_not_found"
+            if is_claude and args.kind in COMMAND_KINDS:
+                try:
+                    if after is None:
+                        after = workspace(state["cwd"], directory)
+                    if before is None or after is None:
+                        raise ValueError("A before or after Git snapshot is unavailable")
+                    changed = changed_paths(before, after)
+                    entry.update(changed_paths=changed, head_before=before["head"], head_after=after["head"])
+                    entry["out_of_scope"] = [name for name in changed if not within(name, state["paths"])]
+                except (OSError, ValueError, subprocess.SubprocessError) as snapshot_error:
+                    entry["workspace_check_error"] = str(snapshot_error)
             state["status"] = "blocked"
             entry["status"] = "failed"
             entry["error"] = f"{type(error).__name__}: {error}"
             dump(directory / "state.json", state)
-            raise ValueError(f"Stopped. {entry['error']}. Evidence: {turn}. Session retained: {state['session_id']}") from error
+            session_label = "Claude session ID" if is_claude else "Session retained"
+            raise ValueError(f"Stopped. {entry['error']}. Evidence: {turn}. {session_label}: {state['session_id']}") from error
 
 
 def continue_task(args):
@@ -647,17 +747,26 @@ def continue_task(args):
             raise ValueError("Reconcile the interrupted or active process before continuing")
         if state["calls"] and not state["session_id"]:
             raise ValueError("No thread ID survived the failed attempt. Ask the user before creating a new task.")
-        state.setdefault("continuations", []).append({
+        continuation = {
             "authorization": authorization, "after_calls": len(state["calls"]),
             "previous_status": state["status"], "counts": dict(state["counts"]),
-        })
+        }
+        if args.effects_reviewed and not args.retry_first_turn:
+            raise ValueError("Use --effects-reviewed with --retry-first-turn")
+        if state["agent"] == "claude":
+            Claude.preflight(state)
+            if args.retry_first_turn:
+                Claude.retry_first_turn(state, continuation, args.effects_reviewed)
+        else:
+            if args.retry_first_turn:
+                raise ValueError("--retry-first-turn applies to Claude Code")
+            # An attempted Codex turn can leave a thread before its result validates.
+            state["started"] = bool(state["calls"])
+        state.setdefault("continuations", []).append(continuation)
         for kind in ("consult", "review", "fix", "verify"):
             state["counts"][kind] = 0
         state["status"] = "needs_host_check" if state["mode"] == "implement" and state["counts"]["implement"] else "ready"
         state["guided"] = []  # A failed turn may not have delivered its guidance.
-        # An attempted call may have created a transcript even if validation failed.
-        # Always resume its known ID; a missing transcript must fail, never fork.
-        state["started"] = bool(state["calls"])
         dump(directory / "state.json", state)
         return state
 
@@ -712,9 +821,11 @@ def main():
     call.add_argument("--timeout", type=integer_at_least(1), default=600)
     inspect = sub.add_parser("status", help="Read receipts without making a model request")
     inspect.add_argument("--state", required=True)
-    continuation = sub.add_parser("continue", help="New bounded cycle in the SAME session, only after explicit user instruction")
+    continuation = sub.add_parser("continue", help="Open another bounded cycle after explicit user authorization")
     continuation.add_argument("--state", required=True)
     continuation.add_argument("--authorization-file", required=True, help="Verbatim user instruction authorizing continuation")
+    continuation.add_argument("--retry-first-turn", action="store_true", help="Retry an unfinished first turn in a new Claude session after the original ID could not be resumed")
+    continuation.add_argument("--effects-reviewed", action="store_true", help="Confirm review of earlier file changes and command effects before retrying the first turn")
     scope = sub.add_parser("scope", help="Add repair paths within the same task; preserves base and budgets")
     scope.add_argument("--state", required=True)
     scope.add_argument("--path", action="append", required=True)

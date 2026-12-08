@@ -76,7 +76,18 @@ After the user explicitly asks to continue, save their words to a file:
 python3 "$SKILL_DIR/scripts/ask_agent.py" continue --state "$TASK_STATE" --authorization-file "$TASK_STATE/authorization.txt"
 ```
 
-This keeps earlier counts and the authorization text, then opens another bounded cycle in the same session. An implement task keeps its single implementation turn and returns to host checking. If the session is lost, stop and let the user decide on a new task. `running` blocks further calls; after a forced stop, check the process, output and workspace before deciding how to recover.
+This keeps earlier counts and the authorization text, then opens another bounded cycle in the same session. An implement task keeps its single implementation turn and returns to host checking. `running` blocks further calls. After a forced stop, check the process, output and workspace before deciding how to recover.
+
+### Claude first-turn recovery
+
+1. After a failed turn, read `status` and the saved output. Fix prerequisites such as login or the original configuration directory. When the user asks to continue, use `continue` and the appropriate next `send`. Claude Code checks the original ID through `--resume`. A UUID or a transcript file alone can exist before Claude has saved recoverable messages.
+2. If the turn reports `failure: session_not_found` in `status`, report the original ID and evidence. If the task previously completed a turn, get the user's authorization for a separate new task. If the first turn never completed, get explicit authorization to resend the initial brief in a new Claude session within the existing task.
+3. For a retry after an `implement`, `fix` or `verify` attempt, inspect the failed turn's workspace evidence and reconcile file changes and command effects before recording authorization. Add `--effects-reviewed` to the retry command. The retry allocates a fresh UUID because a file without recoverable messages can still reserve the old UUID. It records both IDs and preserves the original receipts. Send the original brief and first turn kind again.
+
+```sh
+python3 "$SKILL_DIR/scripts/ask_agent.py" continue --state "$TASK_STATE" \
+  --authorization-file "$TASK_STATE/retry-authorization.txt" --retry-first-turn
+```
 
 ## Codex specifics
 
@@ -93,4 +104,4 @@ This keeps earlier counts and the authorization text, then opens another bounded
 - `--safe-mode` disables plugins, skills, hooks, MCP, auto memory and automatic CLAUDE.md loading; `--restricted` limits file tools to the working directory and MCP tools are denied. Organization policy may still apply.
 - Consult and review get Read, Glob and Grep. Implement and fix add Edit and Write. Implement, fix and verify add Bash only for the listed verification commands. `dontAsk` with `--permission-prompts none` turns anything else into a recorded denial, which stops the task. These are CLI tool limits, not an OS sandbox.
 - The result must be a success for the same session, with no permission denials and model usage only for the requested model. `--max-turns` (default 100) bounds tool turns inside one call.
-- The host must let Claude Code persist its transcript under `~/.claude`. Some sandboxes let the first turn succeed but drop the transcript, so the next turn fails with `No conversation found`; report that as an environment limit instead of starting a new session.
+- Claude Code stores transcripts in its configuration directory, usually `~/.claude`. The helper records the resolved directory and checks it before continuing. Older receipts bind to the directory in use at their first updated `send` or `continue`. Run in the original environment. A sandbox can allow a reply while preventing transcript writes, so verify actual recovery through Claude Code.

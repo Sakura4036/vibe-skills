@@ -526,6 +526,137 @@ class ClaudeTest(Shared, unittest.TestCase):
         self.assertEqual(self.send()["session_id"], initial["session_id"])
         self.assertIn("--session-id", self.requests()[0]["args"])
 
+    def test_metadata_only_timeout_requires_separate_authorization_to_restart(self):
+        original = self.start(guide="architect.md")
+        self.queue({"_delay": 4, "_session": "metadata"})
+        self.send("consult", False, "--timeout", "1")
+
+        authorization = self.case / "authorization.txt"
+        authorization.write_text("Continue the original conversation.")
+        self.run_cli("continue", "--state", self.state, "--authorization-file", authorization)
+        failure = self.send(ok=False)
+        self.assertIn("No conversation found", failure["error"])
+        blocked = self.status()
+        self.assertEqual(blocked["status"], "blocked")
+        self.assertEqual(blocked["calls"][-1]["failure"], "session_not_found")
+        self.assertEqual(blocked["session_id"], original["session_id"])
+        self.send(ok=False)
+        self.assertEqual(len(self.requests()), 2)
+
+        authorization.write_text("Resend the initial brief in a new Claude session.")
+        self.run_cli("continue", "--state", self.state, "--authorization-file", authorization, "--retry-first-turn")
+        original_brief = self.brief.read_text()
+        self.brief.write_text("A different task which the user did not authorize.")
+        self.assertIn("original brief", self.send(ok=False)["error"])
+        self.assertEqual(len(self.requests()), 2)
+        self.brief.write_text(original_brief)
+        result = self.send()
+        first, resume, restarted = self.requests()
+        self.assertTrue(self.resumed(resume))
+        self.assertEqual(self.session(first), self.session(resume))
+        self.assertFalse(self.resumed(restarted))
+        self.assertNotEqual(result["session_id"], original["session_id"])
+        self.assertEqual(self.session(restarted), result["session_id"])
+        self.assertEqual(restarted["prompt"], first["prompt"])
+        retry = self.status()["continuations"][-1]
+        self.assertEqual(retry["previous_session_id"], original["session_id"])
+        self.assertEqual(retry["session_id"], result["session_id"])
+        self.assertEqual(self.send()["session_id"], result["session_id"])
+
+    def test_existing_legacy_missing_session_receipt_allows_authorized_retry(self):
+        original = self.start()
+        self.queue({"_session": "missing", "_exit": 1, "is_error": True, "result": "Not logged in"})
+        self.send(ok=False)
+        self.run_cli("continue", "--state", self.state, "--authorization-file", self.brief)
+        self.send(ok=False)
+        old_state = self.status()
+        old_state.pop("claude_config_dir", None)
+        old_state["started"] = True
+        for call in old_state["calls"]:
+            for field in ("exit_code", "session_id", "session_action", "failure"):
+                call.pop(field, None)
+            call["error"] = "ValueError: Claude exited 1; inspect saved stdout/stderr"
+            (Path(call["directory"]) / "brief.txt").unlink(missing_ok=True)
+        (self.state / "state.json").write_text(json.dumps(old_state))
+
+        authorization = self.case / "authorization.txt"
+        authorization.write_text("Retry the initial brief in a new Claude session.")
+        retried = self.run_cli("continue", "--state", self.state, "--authorization-file", authorization, "--retry-first-turn")
+        self.assertEqual(len(self.requests()), 2)
+        self.assertNotEqual(retried["session_id"], original["session_id"])
+        self.assertEqual(self.send()["session_id"], retried["session_id"])
+
+    def test_failed_authentication_with_saved_history_resumes_same_id(self):
+        original = self.start()
+        self.queue({"_exit": 1, "is_error": True, "result": "Not logged in"})
+        self.send(ok=False)
+        authorization = self.case / "authorization.txt"
+        authorization.write_text("Logged in again. Continue the original conversation.")
+        self.run_cli("continue", "--state", self.state, "--authorization-file", authorization)
+        self.assertEqual(self.send()["session_id"], original["session_id"])
+        self.assertTrue(self.resumed(self.requests()[-1]))
+        self.assertEqual(self.status()["calls"][0]["exit_code"], 1)
+
+    def test_missing_history_after_completed_legacy_turn_does_not_allow_restart(self):
+        self.start()
+        first = self.send()
+        state_path = self.state / "state.json"
+        old_state = self.status()
+        old_state.pop("claude_config_dir")
+        old_state["calls"][0] = {key: old_state["calls"][0][key] for key in ("directory", "kind", "status", "model_evidence")}
+        state_path.write_text(json.dumps(old_state))
+        (self.fixture / "sessions" / first["session_id"]).unlink()
+
+        self.assertIn("No conversation found", self.send(ok=False)["error"])
+        error = self.run_cli("continue", "--state", self.state, "--authorization-file", self.brief, "--retry-first-turn", ok=False)
+        self.assertIn("already completed a turn", error["error"])
+        self.assertEqual(self.status()["session_id"], first["session_id"])
+        self.assertEqual(len(self.requests()), 2)
+
+    def test_failed_implementation_records_edits_and_requires_effects_review_before_retry(self):
+        original = self.start("implement")
+        self.queue({"_session": "metadata", "_delay": 4, "_write": {"src/value.py": "VALUE = 2\n", "notes.txt": "outside scope\n"}})
+        self.send("implement", False, "--timeout", "1")
+        receipt = self.status()["calls"][0]
+        self.assertEqual(receipt["changed_paths"], ["notes.txt", "src/value.py"])
+        self.assertEqual(receipt["out_of_scope"], ["notes.txt"])
+        self.assertEqual((receipt["head_before"], receipt["head_after"]), (self.base, self.base))
+
+        authorization = self.case / "authorization.txt"
+        authorization.write_text("Resume the original implementation session.")
+        continuation = ("continue", "--state", self.state, "--authorization-file", authorization)
+        self.run_cli(*continuation)
+        self.assertIn("No conversation found", self.send("fix", ok=False)["error"])
+        authorization.write_text("I reviewed the partial changes and authorize a new Claude session for the initial turn.")
+        self.run_cli(*continuation, "--retry-first-turn", ok=False)
+        self.assertEqual(len(self.requests()), 2)
+        self.assertEqual(self.status()["session_id"], original["session_id"])
+        new_state = self.run_cli(*continuation, "--retry-first-turn", "--effects-reviewed")
+        self.assertTrue(new_state["continuations"][-1]["effects_reviewed"])
+        self.assertEqual(new_state["paths"], original["paths"])
+        self.assertEqual(self.send("implement")["session_id"], new_state["session_id"])
+
+    def test_changed_claude_config_dir_is_rejected_before_dispatch(self):
+        self.env["CLAUDE_CONFIG_DIR"] = "test-profile"
+        original = self.start()
+        self.assertEqual(original["claude_config_dir"], str(self.repo / "test-profile"))
+        self.send()
+        self.env["CLAUDE_CONFIG_DIR"] = str(self.case / "other-profile")
+        self.assertIn("configuration directory changed", self.send(ok=False)["error"])
+        self.run_cli("continue", "--state", self.state, "--authorization-file", self.brief, ok=False)
+        self.assertEqual(len(self.requests()), 1)
+
+    def test_model_output_mentioning_missing_session_does_not_enable_retry(self):
+        original = self.start()
+        self.queue({"_exit": 1, "is_error": True})
+        self.send(ok=False)
+        self.run_cli("continue", "--state", self.state, "--authorization-file", self.brief)
+        self.queue({"_raw": f"No conversation found with session ID: {original['session_id']}", "_exit": 1})
+        self.send(ok=False)
+        self.run_cli("continue", "--state", self.state, "--authorization-file", self.brief, "--retry-first-turn", ok=False)
+        self.assertEqual(len(self.requests()), 2)
+        self.assertEqual(self.status()["session_id"], original["session_id"])
+
     def test_invalid_results_stop_without_new_session_or_extra_call(self):
         cases = [
             {"_raw": "not JSON"}, {"_exit": 1}, {"is_error": True},
