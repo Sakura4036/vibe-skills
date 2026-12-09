@@ -384,13 +384,34 @@ class CodexTest(Shared, unittest.TestCase):
         for flag in ("--last", "--ephemeral", "--dangerously-bypass-approvals-and-sandbox"):
             self.assertNotIn(flag, call["args"])
 
+    def test_verified_session_returns_copyable_resume_command(self):
+        self.start()
+        first = self.send()
+        second = self.send()
+        command = f"codex resume --include-non-interactive {first['session_id']}"
+        self.assertEqual(first["resume_command"], command)
+        self.assertEqual(second["resume_command"], command)
+        self.assertEqual(self.status()["calls"][-1]["model_evidence"]["resume_command"], command)
+
+    def test_old_transcript_cannot_verify_identical_brief_and_reply(self):
+        self.start()
+        first = self.send()
+        self.queue({"_no_transcript": True})
+        error = self.send(ok=False)
+        self.assertIn("current turn was not verified", error["error"])
+        self.assertNotIn("resume_command", error)
+        state = self.status()
+        self.assertEqual(state["session_id"], first["session_id"])
+        self.assertEqual(state["status"], "blocked")
+        self.assertIn("Fixture answer", (Path(state["calls"][-1]["directory"]) / "reply.txt").read_text())
+
     def test_invalid_results_stop_without_new_session_or_extra_call(self):
         cases = [
             {"_raw": "not JSON"}, {"_exit": 1}, {"_no_reply": True},
             {"_events": [{"type": "error", "message": "Failed"}]},
             {"_items": [{"type": "item.completed", "item": {"type": "command_execution", "status": "declined"}}]},
             {"_model": "another-model"}, {"_model": None},
-            {"_no_transcript": True}, {"_sandbox": "danger-full-access"},
+            {"_no_transcript": True}, {"_no_transcript_completion": True}, {"_sandbox": "danger-full-access"},
             {"_approval": "on-request"}, {"_reply": ""},
         ]
         for number, payload in enumerate(cases):

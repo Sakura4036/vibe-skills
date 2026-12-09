@@ -20,8 +20,9 @@ if "--help" in args:
     print("--ignore-user-config --ignore-rules --json --output-schema --sandbox --cd SESSION_ID")
     sys.exit(0)
 fixture = Path(os.environ["ASK_FIXTURE"])
+prompt = sys.stdin.read()
 with (fixture / "requests.jsonl").open("a") as output:
-    output.write(json.dumps({"args": args, "prompt": sys.stdin.read(), "cwd": os.getcwd()}) + "\n")
+    output.write(json.dumps({"args": args, "prompt": prompt, "cwd": os.getcwd()}) + "\n")
 queue = json.loads((fixture / "queue.json").read_text())
 scenario = queue.pop(0) if queue else {}
 (fixture / "queue.json").write_text(json.dumps(queue))
@@ -54,12 +55,23 @@ if not scenario.get("_no_reply"):
 if not scenario.get("_no_transcript"):
     path = Path(os.environ["CODEX_HOME"]) / "sessions/2026/11/30" / f"rollout-fixture-{thread}.jsonl"
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("a") as out:
-        out.write(json.dumps({"type": "turn_context", "payload": {
-            "model": scenario.get("_model", model), "cwd": scenario.get("_cwd", os.getcwd()),
+    turn = str(uuid.uuid4())
+    records = [
+        {"type": "event_msg", "payload": {"type": "task_started", "turn_id": turn}},
+        {"type": "turn_context", "payload": {
+            "turn_id": turn, "model": scenario.get("_model", model), "cwd": scenario.get("_cwd", os.getcwd()),
             "sandbox_policy": {"type": scenario.get("_sandbox", sandbox)},
             "approval_policy": scenario.get("_approval", "never"),
-        }}) + "\n")
+        }},
+        {"type": "response_item", "payload": {"type": "message", "role": "user", "content": [
+            {"type": "input_text", "text": prompt},
+        ]}},
+    ]
+    if not scenario.get("_no_transcript_completion"):
+        records.append({"type": "event_msg", "payload": {"type": "task_complete", "turn_id": turn, "last_agent_message": reply}})
+    with path.open("a") as out:
+        for record in records:
+            out.write(json.dumps(record) + "\n")
 if "_raw" in scenario:
     print(scenario["_raw"])
 else:
