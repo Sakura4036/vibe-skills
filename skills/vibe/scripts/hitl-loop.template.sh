@@ -7,38 +7,47 @@
 #   bash hitl-loop.template.sh
 #
 # Two helpers:
-#   step "<instruction>"          → show instruction, wait for Enter
-#   capture VAR "<question>"      → show question, read response into VAR
+#   step "<instruction>"                    → wait for Enter
+#   capture VAR "<question>" "<pattern>"    → accept a bounded observation
 #
 # At the end, captured values are printed as KEY=VALUE for the agent to parse.
 #
-# `capture` prints its value back to the terminal, where the agent reads it,
-# so capture observations, and leave signing in to the user as a `step`.
+# Choose patterns for known-safe observations, such as a fixed set of answers
+# or a status code. Leave sign-in to the user as a `step`.
 
 set -euo pipefail
 
 step() {
   printf '\n>>> %s\n' "$1"
-  read -r -p "    [Enter when done] " _
+  read -rs -p "    [Enter when done] " _
 }
 
 capture() {
-  local var="$1" question="$2" answer
+  local var="$1" question="$2" pattern="$3" answer
   printf '\n>>> %s\n' "$question"
-  read -r -p "    > " answer
-  printf -v "$var" '%s' "$answer"
+  while true; do
+    read -rs -p "    > " answer
+    if [[ -t 0 ]]; then
+      printf '\n'
+    fi
+    if [[ $answer =~ ^($pattern)$ ]]; then
+      printf -v "$var" '%s' "$answer"
+      return
+    fi
+    printf '    Enter only the requested value.\n'
+  done
 }
 
 # --- edit below ---------------------------------------------------------
 
 step "Open the app at http://localhost:3000 and sign in."
 
-capture ERRORED "Click the 'Export' button. Did it throw an error? (y/n)"
+capture ERRORED "Click the 'Export' button. Did it throw an error? (y/n)" 'y|n'
 
-capture ERROR_MSG "Paste the error message (or 'none'):"
+capture HTTP_STATUS "Enter the HTTP status if visible, or 'none'." '[1-5][0-9]{2}|none'
 
 # --- edit above ---------------------------------------------------------
 
 printf '\n--- Captured ---\n'
 printf 'ERRORED=%s\n' "$ERRORED"
-printf 'ERROR_MSG=%s\n' "$ERROR_MSG"
+printf 'HTTP_STATUS=%s\n' "$HTTP_STATUS"
