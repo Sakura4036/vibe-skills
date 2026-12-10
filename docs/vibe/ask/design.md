@@ -1,5 +1,7 @@
 # vibe ask 功能约定
 
+2026-12-09 从 vibe 安装包移除 `ask` 命令及其 `with codex`、`with claude` 入口。下文记录移除前的设计。
+
 ## 2026-12-03：并入 vibe
 
 用户确认废弃独立的 `ask-claude` 与 `ask-codex`，以 `$vibe ask` 为唯一入口，并新增 `implement` 与 `verify` 两种模式（不设 `test` 命令）。目的是让被调用的 Codex / Claude Code 在 vibe 工作流内工作：宿主按已确认的 spec、plan、阶段和仓库规范写 brief，helper 在各类回合首次附带对应的 vibe reference，宿主保留验收、进度和交付授权。

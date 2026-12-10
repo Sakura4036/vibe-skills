@@ -44,6 +44,8 @@ Matt 和 pstack 的版本沿用早期实现记录的固定引用。早期实现�
 
 ## vibe ask
 
+2026-12-09 从 vibe 安装包移除 `ask` 命令。以下保留原实现的来源记录。
+
 `skills/vibe/` 的 `ask` 命令取代此前独立的 `ask-claude` 与 `ask-codex`（2026-12-03 用户确认废弃并并入）。两份 helper 合并为 `scripts/ask_agent.py`，按 `--agent` 选择 Codex 或 Claude Code 后端；新增的 `implement` 与 `verify` 模式复用 vibe 自身的 [TDD](../skills/vibe/references/tdd.md)、[verification](../skills/vibe/references/verification.md) 与 [review](../skills/vibe/references/review.md)，没有新增第三方来源或改变参考快照。
 
 | 上游与固定 commit | 参考内容 | 采用与适配 |

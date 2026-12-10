@@ -8,7 +8,7 @@
     {
       "name": "vibe-skills",
       "source": "./",
-      "description": "Sakura4036's personal skill collection: the vibe coding workflow (setup, planning, implementation, verification, review, PR, and asking Codex or Claude Code to consult, review, implement or verify) and html-deck for teaching slides."
+      "description": "Sakura4036's personal skill collection includes the vibe coding workflow (setup, planning, implementation, verification, review, and PR) and html-deck for teaching slides."
     }
   ]
 }

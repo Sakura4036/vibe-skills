@@ -2,13 +2,13 @@
 
 我的个人 skill 集合。核心是 `$vibe` 编码工作流：用一个入口完成项目配置、需求讨论、实现、验证和代码审查。小改动直接做；复杂需求先确认 spec，需要分阶段验收或跨会话时再拆 plan。
 
-集合里另有独立安装的 `html-deck`；`$vibe` 运行时不调用它。向 Codex 或 Claude Code 咨询、委派审查、实现或验证由 `$vibe ask` 完成。
+集合里另有独立安装的 `html-deck`。
 
 ## 技能一览
 
 | 技能 | 用途 | 调用 |
 | --- | --- | --- |
-| `vibe` | 项目配置、需求澄清、spec / plan、实现、验证、review、PR、文字整理，以及让 Codex / Claude Code 在同一工作流内咨询、审查、实现或验证。 | `$vibe` |
+| `vibe` | 项目配置、需求澄清、spec / plan、实现、验证、review、PR 和文字整理。 | `$vibe` |
 | `html-deck` | 制作讲解型 HTML 幻灯片，带讲者备注、讲者视图和可试讲示例。 | `$html-deck` |
 
 下文以 `$vibe` 为主线；其余技能各有独立章节。
@@ -75,7 +75,6 @@ $vibe 修复重试后旧响应覆盖已完成状态的问题，先别提交。
 | `$vibe verify` | 用项目的 `verify-*` 技能或测试命令验证改动，逐项记录 PASS / FAIL / BLOCKED。 |
 | `$vibe review` | 对照规格和项目规范审查改动，报告问题与验证情况。 |
 | `$vibe pr` | 根据实际 diff 和验证结果准备 PR 标题与正文，按授权发布。 |
-| `$vibe ask` | 让 Codex 或 Claude Code 在 vibe 工作流内咨询、审查、实现或验证；其他命令可加 `with codex` / `with claude`。[说明](#问-codex--claude-code) |
 | `$vibe handoff` | 写交接文档，返回路径，供新会话续接。 |
 | `$vibe retro` | 复盘会话，改进项目的 agent 指引、检查和工具。 |
 | `$vibe unslop` | 精简文字，保留原意、术语和引用。 |
@@ -111,30 +110,6 @@ $vibe implement 按 plan 执行到 PR：docs/vibe/features/2026-11-28-filter/00-
 ```
 
 这条指令授权本次计划的提交、推送和创建或更新 PR。agent 在授权内修复明确缺陷并重验，完成独立复验后，核对远端 PR、当前 head 和适用 CI，再交给你审查。需求变更、合并和部署由你决定。
-
-### 问 Codex / Claude Code
-
-`ask` 通过本机已登录的 CLI 调用另一个 agent，并按 vibe 的 spec、plan、验证和双轴 review 规则给它写 brief；验收、进度和交付授权仍归当前 agent。需要 Python 3.10+、Git，以及 Codex CLI 0.172.0+（默认 `gpt-6.2-sol`）或 Claude Code 2.1.280+（默认 Opus 5.5）。
-
-```text
-$vibe ask codex 当前方案有哪些遗漏？
-$vibe ask claude advice
-$vibe ask codex review
-$vibe ask claude review-fix 重点检查登录失败的回退路径
-$vibe ask codex implement plan 第 2 阶段的过滤器 task
-$vibe ask claude verify
-$vibe implement stage 2 with codex
-```
-
-| 模式 | 对方 | 当前 agent | 上限 |
-| --- | --- | --- | --- |
-| `ask` / `advice` | 回答、独立评估 | 核实、给出判断和分歧 | 首答加两次追问 |
-| `review` | 双轴审查 | 修复 | 初审加两次复审 |
-| `review-fix` | 审查并修复 | 核对 diff 与验证 | 初审加两次复审 |
-| `implement` | 在写范围内实现 | 验证、双轴审查、确认问题后回传修复 | 实现加两次修复 |
-| `verify` | 运行约定的验证命令，逐项报告 PASS / FAIL / BLOCKED | 选定命令与层级、核对证据、修复失败 | 首次加两次重跑 |
-
-省略 mode 时按 prompt 推断；会改文件或执行命令的模式只在你明确要求对方做时使用。省略 agent 时选与当前宿主不同的 CLI。`$vibe` 的其他路由不会主动委派。[完整约定](skills/vibe/references/ask.md) · [设计记录](docs/vibe/ask/design.md)
 
 ## html-deck
 
