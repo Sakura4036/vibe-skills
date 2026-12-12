@@ -37,6 +37,10 @@ Matt 和 pstack 的版本沿用早期实现记录的固定引用。早期实现�
 | `architect` | pstack `architect`（正向设计流程独有），词汇与方法取自 Matt `codebase-design` 及 `DEEPENING.md`、`DESIGN-IT-TWICE.md`，并承接 Matt `improve-codebase-architecture` 的设计后半段 | 流程骨架取自 pstack：写代码前追踪所有涉及的系统、草拟至少两种形状、按“每份状态一个 owner、每件事一种做法、调用方需知最少”挑选、反复出现变通写法就重新设计、实现期保持跟进。与 Matt 的 depth、locality、seam 位置、“一个 adapter 只是假想 seam”并列比较；依赖分类与 replace-don't-layer 测试策略取自 `DEEPENING.md`；能实验决定的选择先 spike 或原型，偏好类交给用户；glossary 维护取自 Matt。适配：要求行为已定（否则先 `grill`）；默认由当前 agent 写两种形状，大型或有争议的设计用包内 design-it-twice 替代 pstack `arena`；产出 vibe spec 而非代码；`implement` 需要改已确认 interface 或再次出现变通写法时回到本命令。`codebase-design.md` 作为共用词汇保持 Matt 原文。 |
 | 疑难 bug | Matt `diagnosing-bugs` | 保留六阶段诊断和 human-loop 脚本，改为包内相对链接。沿用秘密脱敏、真实失败信号和回归要求。 |
 | handoff / retro | Matt 同名技能 | handoff 引用原始材料、保护敏感信息；plan 交接放在计划目录，保留阶段和授权。retro 保留环境改进分类，包内说明写作规则，按需运行并沿用项目知识分层。 |
+| [moonshot](../skills/vibe/references/moonshot.md) | Lauren Tan（poteto）的 X 提示词「your prompts should feel a little delusional」 | 沿用提速、删代码、历史 bug 属性测试和不变量证明四类挑战。补充无目标时的候选选择，以及优化、重设和消除工作三条路径。参考 pstack 的 `principle-attack-the-premise`、`principle-explain-the-number` 与 `benchmark-checklist` 核验瓶颈和实际工作量。 |
+| [clean-docs](../skills/vibe/references/clean-docs.md) | Lauren Tan（poteto）的 X 提示词「Audit all unstructured agent-facing text」 | 保留逐条盘点、先落实自动检查、再做[盲评消融](../skills/vibe/references/clean-docs-eval.md)的方法。检查选择沿用 Matt `retro`，按需加载沿用 Matt `writing-for-agents`，吸收 pstack `principle-encode-lessons-in-structure`。增加单独审计与评估入口，保护产品文档和未获有效证据的指令。 |
+
+以上两条 X 提示词由用户提供，原帖链接未提供。它们单独署名，未引入新仓库。
 
 本次直接复用和改写以固定 Matt、pstack 快照为实际输入。所需原文例子和 helper 一并进入 `skills/vibe/`；`references/` 的安装快照不因包内适配而改写。
 

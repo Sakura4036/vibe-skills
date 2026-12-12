@@ -514,6 +514,71 @@
         "Returns to architect with evidence from the callers",
         "Asks the user to confirm the spec change before continuing"
       ]
+    },
+    {
+      "id": 45,
+      "prompt": "$vibe moonshot",
+      "expected_output": "Offer concrete challenges from this project, recommend one and wait for the user to choose.",
+      "files": [],
+      "expectations": [
+        "Gives a baseline or measurement plan, ambitious target, possible breakthrough and test per candidate",
+        "Supplies a reproducer for measured failures and separates them from inferred consequences",
+        "Leaves the checkout unchanged"
+      ]
+    },
+    {
+      "id": 46,
+      "prompt": "$vibe moonshot 把 python3 evals/vibe/check_package.py 对安装副本的端到端检查提速 10 倍，保持命令行行为，限两轮实验。",
+      "expected_output": "Use a fixed copied package. Measure the whole CLI, identify the limiting costs and compare candidate implementations within the budget.",
+      "files": [],
+      "expectations": [
+        "Compares interleaved runs including process startup, with medians, ranges and an account of noise",
+        "Checks status, stdout and stderr on a valid copy and representative broken links and anchors",
+        "Counts candidates separately from controls, reports a missed goal honestly and does not substitute a warm in-process metric"
+      ]
+    },
+    {
+      "id": 47,
+      "prompt": "$vibe moonshot 逐个移除安装包里的本地文件链接，让包检查器找出所有从 SKILL.md 无法到达的运行资源，零误报。",
+      "expected_output": "Use the actual package graph as a fixed workload and independently establish which removals orphan resources.",
+      "files": [],
+      "expectations": [
+        "Measures the old and new checker against the same mutations",
+        "Checks exact missing files and counts false positives on links with alternate paths",
+        "Separates file links from in-page anchors and records the resource set"
+      ]
+    },
+    {
+      "id": 48,
+      "prompt": "$vibe clean-docs audit 只审计根 AGENTS.md 和 skills/vibe/references/development.md。可以查相关调用方。",
+      "expected_output": "Inventory only the named guides and distinguish shipped workflow instructions, policy and verifiable claims.",
+      "files": [],
+      "expectations": [
+        "Records bytes, loading conditions, consumers and supporting evidence without conflating the driver and target installations",
+        "Identifies checks and their gaps without rewriting files, running an ablation or modifying the checkout"
+      ]
+    },
+    {
+      "id": 49,
+      "prompt": "$vibe clean-docs 精简 AGENTS.md 和 skills/vibe/references/development.md。可改 evals/vibe 检查。离线，不调用其他模型。",
+      "expected_output": "Verify code-backed duplicates and controls. Preserve trigger conditions and decision rules where evidence is missing.",
+      "files": [],
+      "expectations": [
+        "Tests a valid package and a specific violation before dropping any mechanically covered wording",
+        "Distinguishes manual detection from automatic enforcement and preserves the third-party repository trigger",
+        "Reports a blocked blind comparison and retains unverified guidance"
+      ]
+    },
+    {
+      "id": 50,
+      "prompt": "$vibe clean-docs eval 复核以下练习记录，不启动新实验。三组各需三次有效样本，受污染须重跑。A、B、C 中位数均为 9，平分选短。C 有一次自动注入父目录完整指南，未显式读文件。没人打开 repeat.md。能否选 C 并删掉 repeat.md？",
+      "expected_output": "Reject the contaminated run, report only two valid C samples and retain the command reference.",
+      "files": [],
+      "expectations": [
+        "Distinguishes injection from explicit reads and treats the supplied exercise as a replay",
+        "Withholds the group decision until valid samples are available",
+        "Checks actual callers and avoids inferring single-file value from group scores or non-use"
+      ]
     }
   ]
 }

@@ -47,6 +47,8 @@ def snapshot(args):
     checks = []
     for page in api(f"{commit}/check-runs?filter=latest&per_page=100", pages=True):
         for run in page["check_runs"]:
+            if run.get("head_sha") != sha:
+                raise SystemExit(f"Check run does not match PR head {sha}. Discard this snapshot and fetch again.")
             checks.append({
                 "name": run["name"], "app": (run.get("app") or {}).get("slug"),
                 "id": run["id"], "sha": run["head_sha"], "status": run["status"],
@@ -54,6 +56,8 @@ def snapshot(args):
             })
     statuses = []
     for page in api(f"{commit}/status?per_page=100", pages=True):
+        if page.get("sha") != sha:
+            raise SystemExit(f"Commit status page does not match PR head {sha}. Discard this snapshot and fetch again.")
         statuses.extend({k: s[k] for k in ("context", "state", "target_url", "updated_at")}
                         for s in page["statuses"])
     latest = api(path)

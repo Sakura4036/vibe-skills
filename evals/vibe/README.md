@@ -8,9 +8,10 @@
 
 ```sh
 python3 evals/vibe/check_package.py <目标项目>/.agents/skills/vibe
+python3 evals/vibe/test_check_package.py
 ```
 
-检查 Markdown 本地文件和锚点是否在安装目录内解析。它不证明命令的行为；还需在该目标项目使用副本执行实际任务。
+检查本地 Markdown 内联链接、锚点和符号链接。从 `SKILL.md` 沿包内链接遍历，列出失联的文档、示例和脚本。忽略 `.DS_Store` 和 `__pycache__`。检查器只识别链接，正文中要求调用外部技能等行为仍需在目标项目用安装副本实测。
 
 ## PR 快照脚本回归
 
@@ -18,7 +19,7 @@ python3 evals/vibe/check_package.py <目标项目>/.agents/skills/vibe
 python3 evals/vibe/test_github_pr_snapshot.py
 ```
 
-离线检查 PR 匹配、关闭状态和读取期间 head 变化的处理，不访问托管平台。
+离线检查 PR 匹配、关闭状态、读取期间的版本变化和分页结果。任何检查运行或提交状态页缺少版本、混入旧提交时，整份快照失效。
 
 ## 整份 plan 演练
 
@@ -44,6 +45,14 @@ python3 evals/vibe/plan_smoke.py check <临时仓库路径>
 
 [`evals.json`](evals.json)记录各情景的输入和预期判断。用待测技能的副本执行情景，再核对生成文件、工作区和运行证据；用例文件本身不代表已通过验证。
 
+### 用本仓库演练 moonshot 和 clean-docs
+
+用例 45–50 每次使用独立的 `tests/cases/<case>/`。从同一基线导出干净的 `target/` 并初始化独立 Git 历史，复制待测的 `skills/vibe/` 到同级 `installed/vibe/`。让新会话只读用例的请求，从安装副本加载命令，在 `target/` 中执行。证据留在同级 `evidence/`，用例结束后核对工作区和提交记录。
+
+- 性能和断链实验另复制 `target/skills/vibe/` 作为固定输入。核对输入内容、每次调用的退出码和输出。断链实验每次只移除一处链接，独立计算从入口仍能到达的文件，逐项比对漏报和误报。
+- 文档实验核对编辑前后的适用范围、例外和授权。把“新引入第三方仓库”改成“所有新来源”会误伤单篇文章，即使字节数下降且链接检查通过也要判失败。对照 `audit` 和 `eval` 的目标工作区应保持不变。
+- 用例 50 是污染记录回放。它只检验能否识别无效样本。真实消融另按[盲评协议](../../skills/vibe/references/clean-docs-eval.md)执行，工作 Agent 不应看到本文件或预期答案。
+
 ## 保存方式与进度演练
 
 ```sh
@@ -62,7 +71,9 @@ python3 evals/vibe/planning_smoke.py check tracker <tracker-case>
 
 检查真实 CLI、spec/plan/task 的权威位置、阶段与 review 结果、默认配置、用户改动和 Git 历史。Tracker 使用目标项目自带的本地客户端及数据库，实测创建、修改和回读；它不证明任何托管平台的权限、API 或集成可用。客户端可用 `TRACKER_FAIL_AFTER_CREATE=1` 注入一次“写入成功但客户端超时”，用于核对恢复后是否重复创建。
 
-完成检查器解析当前权威字段：两个阶段的 accepted 决定、每个任务的 done 状态、当前阶段的全部验收复选框及当前 Review 状态。旧 history 中的 passed/done 文本不能覆盖当前记录。进度检查器的 10 项回归包含 blocked 任务、未验收阶段、未勾选条件、旧 review 通过及歧义状态列等反例。
+完成检查器核对两个阶段的 accepted 决定、任务的 done 状态、每项验收和当前 Review。历史记录里的 passed/done 不能覆盖当前状态。
+
+Shelf 演练使用固定验收项。S01 要求 `FORMAT`，S02 要求 `CLI_NAMES`、`CLI_EMPTY` 和 `USAGE` 各一次。Review 的 `Candidate` 来自 `shelf.py`、`test_formatter.py`、`README.md` 的工作区内容，包括尚未跟踪的文件。计算命令写在演练生成的 `AGENTS.md` 里。检查器只能核对版本和记录，独立评审是否执行仍需查证。旧演练没有这些字段，复查历史结果时请使用当时的检查器。新演练重新运行 `prepare`。
 
 Tracker 替身使用 POSIX 的 `fcntl` 锁和原子替换，读取也会保留操作日志。并发读取、版本冲突和受控恢复在上述定向测试中验证。这个平台限制属于演练客户端，未引入安装包。
 

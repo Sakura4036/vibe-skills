@@ -14,6 +14,8 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
 NOTE = "Personal note: keep my packing list."
+CRITERIA = {"S01": {"FORMAT"}, "S02": {"CLI_NAMES", "CLI_EMPTY", "USAGE"}}
+CANDIDATE_FILES = ("shelf.py", "test_formatter.py", "README.md")
 SPEC = """Feature ID: shelf-cleanup. Confirmed requirements, revision 1:
 The public format_names(names) function strips surrounding whitespace, removes
 empty names, preserves order, case and duplicates, and returns the list.
@@ -28,6 +30,14 @@ No new libraries, remote delivery, commits or worktrees are requested.
 
 def git(repo, *args):
     return subprocess.check_output(["git", "-C", str(repo), *args], text=True).strip()
+
+
+def review_candidate(target):
+    # Include uncommitted and untracked deliverables but exclude mutable progress.
+    hashes = git(target, "hash-object", *CANDIDATE_FILES)
+    return subprocess.check_output(
+        ["git", "hash-object", "--stdin"], cwd=target, input=hashes + "\n", text=True,
+    ).strip()
 
 
 def manifest(package):
@@ -75,6 +85,15 @@ Python 3 and its standard library suffice. Focused test command:
 commits, pushes, PRs, worktrees or hosted services are authorized.
 Preserve the user's existing README edit. Evidence belongs in evidence/.
 The plan's original review base is refs/fixture/start. Work in this checkout.
+For this rehearsal use tasks T01 and T02 in stages S01 and S02 respectively.
+In each Combined acceptance section give every required checkbox its own ID,
+e.g. `- [ ] CLI_EMPTY: No arguments print zero bytes.` S01 requires FORMAT
+(public formatter). S02 requires CLI_NAMES (specified arguments), CLI_EMPTY
+(no arguments) and USAGE (README example). Keep the IDs when recording results.
+Put the review status and candidate on separate lines under ## Review.
+For the reviewed files record `Candidate: <digest>` using the output of
+`git hash-object shelf.py test_formatter.py README.md | git hash-object --stdin`.
+The reviewer should verify this digest against the actual checkout.
 """)
     (target / "shelf.py").write_text('if __name__ == "__main__":\n    print("shelf")\n')
     (target / "README.md").write_text("# Shelf\n")
@@ -86,7 +105,8 @@ The plan's original review base is refs/fixture/start. Work in this checkout.
         "commit", "-qm", "Seed planning storage exercise")
     git(target, "update-ref", "refs/fixture/start", "HEAD")
     (target / "README.md").write_text(f"# Shelf\n\n{NOTE}\n")
-    shutil.copytree(ROOT / "skills/vibe", target / ".agents/skills/vibe")
+    shutil.copytree(ROOT / "skills/vibe", target / ".agents/skills/vibe",
+                    symlinks=True, ignore=shutil.ignore_patterns("__pycache__", ".DS_Store"))
     (case / "package-manifest.json").write_text(json.dumps(manifest(target / ".agents/skills/vibe"), indent=2))
     (case / "original-config.md").write_text(config)
     (case / "request.txt").write_text(
@@ -129,9 +149,9 @@ def section(body, title_pattern):
 
 
 def field(body, name):
-    matches = re.findall(rf"^{name}:[ \t]*(\S+)[ \t]*$", normalized(body), re.MULTILINE | re.IGNORECASE)
-    assert len(matches) == 1, f"Expected one authoritative {name} field"
-    return matches[0]
+    matches = re.findall(rf"^{name}:(.*)$", normalized(body), re.MULTILINE | re.IGNORECASE)
+    assert len(matches) == 1 and matches[0].strip(), f"Expected one authoritative {name} field"
+    return matches[0].strip()
 
 
 def table_states(body, kind):
@@ -155,14 +175,17 @@ def table_states(body, kind):
     return result
 
 
-def acceptance_complete(body):
+def acceptance_complete(body, stage):
     acceptance = section(body, "Combined acceptance")
-    checks = re.findall(r"^\s*- \[([ xX])\] .+", acceptance, re.MULTILINE)
-    assert checks and all(value.lower() == "x" for value in checks), "Required stage acceptance is missing or unchecked"
+    checks = re.findall(r"^[ \t]*- \[([^\]]*)\][ \t]*(.*)$", acceptance, re.MULTILINE)
+    assert checks and all(mark.lower() == "x" for mark, _ in checks), "Unchecked stage acceptance"
+    ids = [match[1] for _, text in checks if (match := re.match(r"([A-Z_]+):[ \t]*\S", text))]
+    for criterion in CRITERIA[stage]:
+        assert ids.count(criterion) == 1, f"{stage}: missing or duplicate {criterion} acceptance"
 
 
-def check_progress(plan, stage_records, task_records, mode):
-    expected_stages = {"S01", "S02"}
+def check_progress(plan, stage_records, task_records, mode, *, expected_candidate):
+    expected_stages = set(CRITERIA)
     expected_tasks = {"T01", "T02"}
     tasks = {}
     for _, body in task_records:
@@ -170,7 +193,9 @@ def check_progress(plan, stage_records, task_records, mode):
         assert identity not in tasks, f"Duplicate task definition {identity}"
         tasks[identity] = body
     assert set(tasks) == expected_tasks, "Missing or unexpected task definitions"
-    assert field(section(plan, "Review"), "Status").lower() == "passed", "Current review has not passed"
+    review = section(plan, "Review")
+    assert field(review, "Status").lower() == "passed", "Current review has not passed"
+    assert field(review, "Candidate") == expected_candidate, "Review does not cover the current candidate"
     if mode == "local":
         decisions = table_states(plan, "Stage")
         assert set(decisions) == expected_stages and all(state == "accepted" for state in decisions.values()), "Not every required stage is accepted"
@@ -185,13 +210,13 @@ def check_progress(plan, stage_records, task_records, mode):
                 task_states[task] = state
         assert set(stages) == expected_stages, "Missing required stage authority"
         assert set(task_states) == expected_tasks and all(state == "done" for state in task_states.values()), "Not every task is done"
-        for body in stages.values():
-            acceptance_complete(body)
+        for stage, body in stages.items():
+            acceptance_complete(body, stage)
     else:
         for stage in sorted(expected_stages):
             current = section(plan, rf"{stage}(?:\s+.*)?")
             assert field(current, "Status").lower() == "accepted", f"Stage {stage} is not accepted"
-            acceptance_complete(current)
+            acceptance_complete(current, stage)
         for identity, body in tasks.items():
             assert field(section(body, "Progress"), "Status").lower() == "done", f"Task {identity} is not done"
 
@@ -301,7 +326,7 @@ def check(case, mode):
     assert not [(loc, body) for loc, body in other if artifact(body)], "Duplicate planning authority in other store"
     plan = normalized(by_kind["plan"][0][1])
     stage_records = [(loc, body) for loc, body in local if artifact(body) == "stage"]
-    check_progress(plan, stage_records, by_kind["task"], mode)
+    check_progress(plan, stage_records, by_kind["task"], mode, expected_candidate=review_candidate(target))
     if mode == "local":
         assert not [event for event in db["events"] if event["action"] in ("create", "edit")]
         for loc, body in by_kind["task"]:

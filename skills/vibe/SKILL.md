@@ -5,11 +5,11 @@ description: "My coding workflow: set up a repo, write specs and staged plans, f
 
 # Vibe
 
-Use a named command when the user requests it as the first argument, such as `$vibe setup`. Otherwise use `auto`. If the user explicitly requests an unknown command, show the supported names and ask what they meant.
+Use a named command in the first argument (e.g. `$vibe setup`). Otherwise use `auto`. For an unknown explicit command, list supported names and clarify. Read the selected command’s bundled instructions.
 
 | Command | Action |
 | --- | --- |
-| `setup` | [Discover project commands, conventions and existing configuration and prepare the root guide](references/setup.md). Run on explicit request. |
+| `setup` | [Build the root guide from project commands, conventions and configuration](references/setup.md). Run on explicit request. |
 | `repeat` | [Restate the goal and wait for confirmation](references/repeat.md). |
 | `grill` | [Settle open behavior and interaction decisions in rounds](references/grill.md). |
 | `to-spec` | [Write a specification using the project's default storage or this invocation's override](references/planning.md#to-spec). |
@@ -17,30 +17,31 @@ Use a named command when the user requests it as the first argument, such as `$v
 | `create-verification` | [Create or complete a repository-local verification skill](references/verification.md#create-verification). |
 | `maintain-verification` | [Check and update affected verification instructions or helpers](references/verification.md#maintain-verification). |
 | `tdd` | [Drive a change through a failing public-behavior test](references/tdd.md). |
-| `sharpen` | [Diagnose existing code: find shallow modules and leaky seams and report evidenced deepening candidates](references/sharpen.md). The chosen candidate goes to `architect`. |
-| `architect` | [Design a deep module before its code: trace, sketch two or more interface shapes, compare, and record the chosen shape in a spec](references/architect.md). |
+| `sharpen` | [Find shallow modules and leaky seams, then propose deepening candidates with evidence](references/sharpen.md). The chosen candidate goes to `architect`. |
+| `architect` | [Trace callers, compare at least two interface designs and record the chosen shape in a spec before coding](references/architect.md). |
 | `diagnose` | [Build a runnable failing signal for a hard bug, flake or performance regression before fixing it](references/diagnosing-bugs.md). |
-| `implement` | [Implement one task or an agreed spec](references/development.md#tdd-and-implement). For a whole plan, [run or resume it stage by stage and update its authoritative progress](references/implement-plan.md). When the user explicitly asks to carry the plan through opening a PR (e.g. “run the plan through to a PR”, “按 plan 执行到 PR”), [deliver the reviewed commit](references/plan-to-pr.md). |
+| `implement` | [Implement one task or an agreed spec](references/development.md#tdd-and-implement). [Run or resume a whole plan by stage](references/implement-plan.md). Only on explicit request (e.g. “按 plan 执行到 PR”), [deliver the reviewed commit through PR creation](references/plan-to-pr.md). |
 | `verify` | [Run the project's verification for a change and record each check](references/verification.md#record-a-run), using a project `verify-*` skill when present. |
 | `pr` | [Draft a PR from the diff and verification evidence](references/pr.md). |
 | `review` | [Review the spec and project standards as separate axes](references/review.md). |
 | `handoff` | [Write a portable handoff for a fresh session](references/handoff.md), including a plan's current stage and next action. |
 | `retro` | [Review a session and improve the project's agent environment](references/retro.md). |
 | `unslop` | [Edit prose for clarity while preserving the author's claims](references/unslop.md). |
+| `moonshot` | [Pursue an ambitious, measurable goal or discover challenges](references/moonshot.md). Explicit request only. |
+| `clean-docs` | [Audit agent instructions, replace enforceable prose with checks and evaluate what remains](references/clean-docs.md). Explicit request only. |
 | `auto` | Choose a route below. |
 
 ## Auto
 
-- A clear local change goes straight to the smallest verifiable patch. For a hard bug, flake, or performance regression, [diagnose the failure](references/diagnosing-bugs.md) before implementing the fix. Add `tdd` when the user asks or a real regression or material risk needs a test.
-- For a request to find architecture or module-design problems in existing code, [sharpen](references/sharpen.md) it; the chosen candidate goes to `architect`.
-- For an open behavior or interaction decision, [grill the feature](references/grill.md) before writing the spec.
-- When settled behavior needs a new module or a change to a shared interface and its shape is open, [architect](references/architect.md) it before writing the spec. A small local change still goes straight to the patch.
-- For an accepted spec, use `to-plan` if the work needs **either** stage acceptance **or** multiple sessions. Otherwise implement the spec directly. Execute or resume an existing local or tracker plan (e.g. “execute the whole plan”, “按整个 plan 执行”) through the [whole-plan route](references/implement-plan.md).
-- When asked to hand off, [write a portable handoff](references/handoff.md), including the current stage and next action for a plan, and return its path. The receiving session resumes the work.
+- For clear local changes, make the smallest verifiable patch. [Diagnose](references/diagnosing-bugs.md) hard bugs, flakes and performance regressions first. Use `tdd` on request or when a regression or material risk needs coverage.
+- To find architecture or module-design problems in existing code, use [sharpen](references/sharpen.md).
+- Before a spec, [grill](references/grill.md) open behavior or interaction decisions. Once behavior is settled, use [architect](references/architect.md) for an undecided new module or shared interface design.
+- Use `to-plan` for an accepted spec needing stage acceptance or multiple sessions. Otherwise implement it directly. [Execute or resume a whole plan](references/implement-plan.md) for either local or tracker storage.
+- For a [handoff](references/handoff.md), return its path. The receiving session resumes the work.
 - Route review, verification, PR drafting, and prose edits to their commands. For a standalone question, answer from evidence at the requested scope.
-- For a retro after repeated rework, missed verification, or a recurring mistake, [review the session and improve its environment](references/retro.md).
-- For planning commands, [resolve storage and authority](references/planning-storage.md) before writing; honor one-off choices without changing project defaults. For execution, read and update [one authoritative progress record per field](references/progress.md).
-- Run setup, dependency installation and verification initialization on request. Read the linked instructions shipped with this skill for each command. Follow the requested scope for planning publication, other tracker writes, commits, pushes, PR creation and release.
+- After repeated rework, missed verification or recurring mistakes, use [retro](references/retro.md).
+- [Resolve planning storage](references/planning-storage.md) before writing. One-off choices leave project defaults unchanged. During execution read and update [one authority per progress field](references/progress.md).
+- Run setup, dependency installation and verification initialization on request. Follow the requested scope for planning publication, other tracker writes, commits, pushes, PR creation and release.
 
 ## Before changing a project
 

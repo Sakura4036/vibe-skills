@@ -26,13 +26,39 @@ class SnapshotTests(unittest.TestCase):
     def test_discovers_exact_fork_and_preserves_empty_checks(self):
         with patch.object(reader, "api", side_effect=[
             [[pull(source="other/notebook", number=2)], [pull()]],
-            pull(), [{"check_runs": []}], [{"statuses": []}], pull(),
+            pull(), [{"check_runs": []}], [{"sha": "reviewed", "statuses": []}], pull(),
         ]) as api:
             observed = reader.snapshot(self.args)
         self.assertEqual(observed["number"], 1)
         self.assertEqual(observed["head_checks"], [])
         self.assertEqual(observed["head_statuses"], [])
         self.assertIn("/commits/reviewed/check-runs?", api.call_args_list[2].args[0])
+
+    def test_paged_head_results_preserve_same_name_from_different_apps(self):
+        self.args.pr = 1
+        checks = [{"check_runs": [dict(name="test", app={"slug": app}, id=i, head_sha="reviewed",
+                                       status="completed", conclusion="success", details_url=None)]}
+                  for i, app in enumerate(("first", "second"))]
+        status = dict(context="lint", state="pending", target_url=None, updated_at="now")
+        pages = [{"sha": "reviewed", "statuses": []}, {"sha": "reviewed", "statuses": [status]}]
+        with patch.object(reader, "api", side_effect=[pull(), checks, pages, pull()]):
+            snapshot = reader.snapshot(self.args)
+        self.assertEqual([c["app"] for c in snapshot["head_checks"]], ["first", "second"])
+        self.assertEqual(snapshot["head_statuses"], [status])
+
+    def test_stale_or_unattributed_page_invalidates_snapshot(self):
+        self.args.pr = 1
+        for sha in ("stale", None):
+            run = dict(name="test", id=1, head_sha=sha, status="completed",
+                       conclusion="success", details_url=None)
+            for checks, statuses in (
+                ([{"check_runs": []}, {"check_runs": [run]}], [{"sha": "reviewed", "statuses": []}]),
+                ([{"check_runs": []}], [{"sha": "reviewed", "statuses": []}, {"sha": sha, "statuses": []}]),
+            ):
+                with self.subTest(sha=sha, checks=checks), patch.object(
+                    reader, "api", side_effect=[pull(), checks, statuses, pull()]
+                ), self.assertRaisesRegex(SystemExit, "head"):
+                    reader.snapshot(self.args)
 
     def test_known_pr_is_rechecked_for_closure(self):
         self.args.pr = 1
@@ -46,7 +72,7 @@ class SnapshotTests(unittest.TestCase):
     def test_head_moving_during_check_reads_invalidates_snapshot(self):
         self.args.pr = 1
         with patch.object(reader, "api", side_effect=[
-            pull(), [{"check_runs": []}], [{"statuses": []}], pull(head="newer"),
+            pull(), [{"check_runs": []}], [{"sha": "reviewed", "statuses": []}], pull(head="newer"),
         ]), self.assertRaisesRegex(SystemExit, "changed during"):
             reader.snapshot(self.args)
 
