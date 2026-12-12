@@ -122,6 +122,8 @@ If a correct seam exists:
 4. Watch it pass.
 5. Re-run the Phase 1 feedback loop against the original (un-minimised) scenario.
 
+For a recurring cause, identify the strongest feasible [constraint](constraints.md) after replay. Report wider prevention work outside the requested fix separately.
+
 ## Phase 6: Cleanup
 
 Required before declaring done:

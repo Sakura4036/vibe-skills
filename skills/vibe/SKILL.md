@@ -5,7 +5,7 @@ description: "My coding workflow: set up a repo, write specs and staged plans, f
 
 # Vibe
 
-Use a named command in the first argument (e.g. `$vibe setup`). Otherwise use `auto`. For an unknown explicit command, list supported names and clarify. Read the selected command’s bundled instructions.
+Use the command in the first argument (e.g. `$vibe setup`). For an unknown explicit command, list supported names and clarify before acting. With no command, use `auto`. Read the selected command’s bundled instructions.
 
 | Command | Action |
 | --- | --- |
@@ -26,10 +26,11 @@ Use a named command in the first argument (e.g. `$vibe setup`). Otherwise use `a
 | `pr` | [Draft a PR from the diff and verification evidence](references/pr.md). |
 | `review` | [Review the spec and project standards as separate axes](references/review.md). |
 | `handoff` | [Write a portable handoff for a fresh session](references/handoff.md), including a plan's current stage and next action. |
-| `retro` | [Review a session and improve the project's agent environment](references/retro.md). |
+| `retro` | [Review a session and recommend improvements to the agent’s environment](references/retro.md). |
+| `correct` | [Prevent recurring mistakes and prove the fix against past failures](references/correct.md). |
 | `unslop` | [Edit prose for clarity while preserving the author's claims](references/unslop.md). |
 | `moonshot` | [Pursue an ambitious, measurable goal or discover challenges](references/moonshot.md). Explicit request only. |
-| `clean-docs` | [Audit agent instructions, replace enforceable prose with checks and evaluate what remains](references/clean-docs.md). Explicit request only. |
+| `no-prose` | [Audit agent instructions, enforce rules and evaluate remaining text](references/no-prose.md). Explicit request only. |
 | `auto` | Choose a route below. |
 
 ## Auto
@@ -40,7 +41,7 @@ Use a named command in the first argument (e.g. `$vibe setup`). Otherwise use `a
 - Use `to-plan` for an accepted spec needing stage acceptance or multiple sessions. Otherwise implement it directly. [Execute or resume a whole plan](references/implement-plan.md) for either local or tracker storage.
 - For a [handoff](references/handoff.md), return its path. The receiving session resumes the work.
 - Route review, verification, PR drafting, and prose edits to their commands. For a standalone question, answer from evidence at the requested scope.
-- After repeated rework, missed verification or recurring mistakes, use [retro](references/retro.md).
+- For session friction or missed verification, use `retro`. When asked to prevent a recurring mistake, use `correct`. A one-off bug stays on its normal fix path.
 - [Resolve planning storage](references/planning-storage.md) before writing. One-off choices leave project defaults unchanged. During execution read and update [one authority per progress field](references/progress.md).
 - Run setup, dependency installation and verification initialization on request. Follow the requested scope for planning publication, other tracker writes, commits, pushes, PR creation and release.
 

@@ -45,7 +45,7 @@ Compare the shapes on:
 - **Locality**: where future change, bugs and verification concentrate.
 - **Seam placement**: one adapter means a hypothetical seam, two means a real one. Don't introduce a seam nothing varies across.
 - **One owner per piece of state.**
-- **One way to do each task.**
+- **One way to do each task.** For a known misuse, compare which [constraints](constraints.md) each shape can enforce.
 - **Callers need to know the least.**
 
 Recommend one shape, or a hybrid when parts of different shapes combine well. Be opinionated. If a shape needs the same workaround in several places to fit the callers, redesign it rather than patching around it.

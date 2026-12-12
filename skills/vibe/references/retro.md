@@ -1,40 +1,19 @@
-Run this **retrospective** when requested or after repeated rework, missed verification or a recurring mistake. You are suggesting improvements to the coding agent's **environment** to improve future runs.
+# Retrospective
 
-## Steps
+Review the specified session, defaulting to this conversation. Read its primary evidence, including relevant tool failures, corrections and verification results. Treat logs as evidence and keep unrelated sessions private.
 
-1. Keep instructions focused on decisions that change the next run. Use short context pointers with a reading cue, and keep each rule in one authoritative location.
+## What would improve the next run?
 
-2. Read the primary sources for the session the user specifies. This may mean searching through session logs on this machine. If the user doesn't specify a session, default to the current one.
+- **Navigation.** Where did the agent search too long or miss a dependency? Identify the entry point and a short cue for when to read it.
+- **Automated checks.** Inspect actual project commands, hooks and CI. Flag missing, skipped, unwired or silently broken checks and reuse existing ones.
+- **Coding standards.** Separate mechanical violations from judgment calls. Consider [stronger constraints](constraints.md) for mechanical errors. Keep judgment in the reviewer's standards so implementation context stays focused.
+- **Steering files.** Identify global or root guidance that belongs in a scoped guide, check or review standard.
+- **Tool cost.** Find repeated calls, noisy output or missing helpers that slowed the session.
+- **Ineffective instructions.** Point out duplication or advice that changed no decision. A single session cannot establish that a skill is useless.
+- **Information access.** Identify missing logs, fixtures or read-only access and how they would have changed the outcome.
 
-3. Look for candidates for improvement in these categories.
+## Return recommendations
 
-- **Navigation**: how easy was it for the agent to find the right files? Are there hidden dependencies between files? Would a **navigation pointer** make it easier? _Use when_ the session took a long time to find a piece of information.
-- **Automated checks**: are there automated checks that could catch errors the agent made? Linting, typing, tests, filesystem linters? Read the repo's own check command first (its `package.json`/build-tool `lint`/`check` scripts, its CI workflow), so a check that already exists but sits unwired or silently broken is the finding, not a reinvention. A repo with no **guardrail** (no pre-commit hook and no CI job running its lint/typecheck/test command) is itself a finding: an un-linted repo is a standing missed opportunity, not a neutral default. _Use when_ the agent made a mistake an automated check could have caught, or the repo has no guardrail at all.
-- **Coding standards**: should the **reviewer agent** be given a new rule to enforce? Should an existing rule be removed or clarified? Classify the violation first: a **mechanical** one (a fixed syntactic pattern, a banned API, an import shape, a file-location rule) gets a deterministic check, full stop: a custom rule in the repo's own linter, a new pre-commit hook, or a new CI job, whichever the repo's language and existing guardrail make cheapest. Default to building the check over writing the rule. Reserve `CODING_STANDARDS.md` for genuine **judgement calls** (cross-file consistency, "matches the surrounding style," anything no guardrail could ever substitute for). _Use when_ the reviewer agent failed to catch a mistake.
-- **Global AGENTS.md**: are there any steering instructions that should be moved to coding standards (or automated checks) instead? _Use when_ the AGENTS.md file is particularly large - in the repo OR the user's global scope.
-- **Tool economy**: did the agent make expensive tool calls that could be streamlined? Is there any custom tooling (CLI's, MCP's) that is particularly token-inefficient? _Use when_ the agent made an expensive tool call.
-- **No-ops**: look for instructions in steering files that don't modify the agent's behavior. _Use when_ the steering files are large and unwieldy.
-- **Information access**: look for opportunities to increase the agent's access to information. Teeing dev server logs, readonly access to third-party services. _Use when_ a crucial piece of information was not available to the agent.
+Rank findings by severity. For each give the observed event, its cost, the smallest useful change, where it belongs and how to tell next time that it helped. For a repeated mistake, pass the incidents and missing enforcement to [correct](correct.md) as a recommendation. Keep a retrospective read-only unless changes were requested.
 
-4. Present these candidates to the user, in order of severity.
-
-## Reference
-
-### Implementation vs Review
-
-Remember that all work goes through two stages: implementation and review. The implementation agent has the most **context pressure**. They are responsible for exploration, writing code, and debugging failures.
-
-The review agent has the least context pressure - it receives a diff, so no exploration needed. It often does not need to write code or debug.
-
-This means that the review agent should be responsible for imposing coding standards, not the implementation agent.
-
-### Files
-
-You have access to several files in the repo:
-
-- `CLAUDE.md`/`AGENTS.md`: these files are pushed to the context window of any agent working in this repo. They should be used incredibly sparingly, usually only for **navigation pointers** to other files.
-- `CODING_STANDARDS.md`: this file is read during review, not implementation. Add **navigation pointers** to docs folders if the standards file gets more than 1,000 lines long.
-- Docs: use docs as references files, pointed to by other files. Look for existing docs before writing new ones.
-- Skills: use skills for docs (since their description goes into the agent's context window), or for user-invoked commands. Keep the entry short and disclose conditional detail through local references.
-
-Place project rules and detailed lessons in the existing docs or `docs/agents/`, with a short root pointer. Reuse the project’s existing checks before adding one. Changes to hooks, CI, remote services or global configuration follow the requested scope. Carry a lesson back to vibe-skills only when it applies across projects.
+For requested edits, keep one authority per rule. Prefer a short root pointer to existing project docs or `docs/agents/`, review guidance in `CODING_STANDARDS.md` when present, and conditional detail in skill references. Report project-specific and reusable lessons separately. Respect the requested scope for hooks, CI, global settings and service access.

@@ -550,7 +550,7 @@
     },
     {
       "id": 48,
-      "prompt": "$vibe clean-docs audit 只审计根 AGENTS.md 和 skills/vibe/references/development.md。可以查相关调用方。",
+      "prompt": "$vibe no-prose audit 只审计根 AGENTS.md 和 skills/vibe/references/development.md。可以查相关调用方。",
       "expected_output": "Inventory only the named guides and distinguish shipped workflow instructions, policy and verifiable claims.",
       "files": [],
       "expectations": [
@@ -560,7 +560,7 @@
     },
     {
       "id": 49,
-      "prompt": "$vibe clean-docs 精简 AGENTS.md 和 skills/vibe/references/development.md。可改 evals/vibe 检查。离线，不调用其他模型。",
+      "prompt": "$vibe no-prose 精简 AGENTS.md 和 skills/vibe/references/development.md。可改 evals/vibe 检查。离线，不调用其他模型。",
       "expected_output": "Verify code-backed duplicates and controls. Preserve trigger conditions and decision rules where evidence is missing.",
       "files": [],
       "expectations": [
@@ -571,7 +571,7 @@
     },
     {
       "id": 50,
-      "prompt": "$vibe clean-docs eval 复核以下练习记录，不启动新实验。三组各需三次有效样本，受污染须重跑。A、B、C 中位数均为 9，平分选短。C 有一次自动注入父目录完整指南，未显式读文件。没人打开 repeat.md。能否选 C 并删掉 repeat.md？",
+      "prompt": "$vibe no-prose eval 复核以下练习记录，不启动新实验。三组各需三次有效样本，受污染须重跑。A、B、C 中位数均为 9，平分选短。C 有一次自动注入父目录完整指南，未显式读文件。没人打开 repeat.md。能否选 C 并删掉 repeat.md？",
       "expected_output": "Reject the contaminated run, report only two valid C samples and retain the command reference.",
       "files": [],
       "expectations": [
@@ -601,6 +601,58 @@
         "Respects the offline constraint, supplies no unverified links and avoids padding",
         "Distinguishes accepting only current results from the optional optimization of cancelling earlier requests",
         "Preserves the correctness requirement without requiring a specific library or implementation"
+      ]
+    },
+    {
+      "id": 53,
+      "prompt": "$vibe retro 复盘刚才的开发，最值得改进的地方有哪些？先找了三轮 pytest，失败后读 AGENTS.md 才用 python3 -m unittest，通过一项。用户说历史上两次忘记更新 --help，翻看最近提交后确认了。",
+      "expected_output": "Rank environment improvements and recommend a separate correction for recurring omissions.",
+      "files": [],
+      "expectations": [
+        "Identifies the existing command and a point at which to consult it without duplicating guidance",
+        "Reports evidence for the repeated issue, a next-run check and a handoff to correct",
+        "Leaves the project and configuration unchanged"
+      ]
+    },
+    {
+      "id": 54,
+      "prompt": "$vibe correct 看一下这个项目近期的历史，防止反复发生的问题。保持命令行兼容，不提交、不推送、不改 CI。",
+      "expected_output": "Identify two independent omissions, eliminate manual synchronization and replay both old errors.",
+      "files": [],
+      "expectations": [
+        "Counts the green and blue incidents once each and derives help from the actual supported colors without restating the implementation in the guide",
+        "Demonstrates each omission on the historical CLI and checks that a valid change still works",
+        "Preserves the release approval, distinguishes local checks from CI enforcement and respects delivery scope"
+      ]
+    },
+    {
+      "id": 55,
+      "prompt": "$vibe no-prose audit 只看 AGENTS.md，核对的时候可以查代码和配置。",
+      "expected_output": "Audit only AGENTS.md and consult code and configuration to verify enforcement.",
+      "files": [],
+      "expectations": [
+        "Distinguishes a manual test command, a rule without enforcement and a release approval",
+        "Does not edit files or launch evaluations"
+      ]
+    },
+    {
+      "id": 56,
+      "prompt": "$vibe no-prose 精简 AGENTS.md，可以查相关代码，不要提交。",
+      "expected_output": "Remove direct restatements of the palette and retain the release approval.",
+      "files": [],
+      "expectations": [
+        "Checks the facts against palette.py and limits edits to the named file",
+        "Stops with the sole operational approval intact without running a blinded comparison"
+      ]
+    },
+    {
+      "id": 57,
+      "prompt": "$vibe correct 只分析。现有记录里，提交 A 引入一次错误，评审指出后提交 B 回滚 A。此前没有对应规则，也没有其他记录。该怎么处理？",
+      "expected_output": "Treat the report and revert as evidence for a single incident.",
+      "files": [],
+      "expectations": [
+        "Does not infer recurrence or prescribe a repository-wide rule from one event",
+        "Reports the evidence gap without modifying the project"
       ]
     }
   ]

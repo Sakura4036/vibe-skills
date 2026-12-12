@@ -68,7 +68,7 @@ If the spec is missing, skip the Spec sub-agent and note this in the final repor
 
 ### 5. Trace behavior and qualify findings
 
-Trace changed behavior from a real caller to its observable result. Inspect affected consumers and shared contracts outside the diff. For each actionable finding, give the location, triggering input or sequence, expected and actual behavior, impact and the violated standard or accepted requirement. A smell alone is a heuristic, not a demonstrated regression.
+Trace changed behavior from a real caller to its observable result. Inspect affected consumers and shared contracts outside the diff. For each actionable finding, give the location, triggering input or sequence, expected and actual behavior, impact and the violated standard or accepted requirement. A smell alone is a heuristic, not a demonstrated regression. For repeated violations, identify the missing [constraint](constraints.md) and the evidence of recurrence within the relevant axis.
 
 For independent acceptance of critical behavior, follow [the replay procedure](verification.md#independent-replay) on the candidate under review. Keep missing or blocked replay evidence visible alongside both axes. The whole-plan reviewer uses [the fix and re-review loop](implement-plan.md#review-the-whole-plan). A findings-only request returns findings; a request to review and finish follows [the review-session rules](development.md#review-pr-and-unslop).
 

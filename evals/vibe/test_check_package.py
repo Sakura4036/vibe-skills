@@ -1,6 +1,7 @@
 """Exercise the public checker against isolated installed copies."""
 
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -34,11 +35,22 @@ class PackageTests(unittest.TestCase):
     def test_installed_copy_and_removed_command_link(self):
         shutil.copytree(ROOT / "skills/vibe", self.package, dirs_exist_ok=True, symlinks=True)
         self.run_check()
-        self.entry.write_text(self.entry.read_text().replace("(references/clean-docs.md)", ""))
+        self.entry.write_text(self.entry.read_text().replace("(references/no-prose.md)", ""))
         self.assertEqual(self.run_check(1), [
-            "Unreachable from SKILL.md: references/clean-docs-eval.md",
-            "Unreachable from SKILL.md: references/clean-docs.md",
+            "Unreachable from SKILL.md: references/no-prose-eval.md",
+            "Unreachable from SKILL.md: references/no-prose.md",
         ])
+
+    def test_documented_commands_match_installed_routes(self):
+        shutil.copytree(ROOT / "skills/vibe", self.package, dirs_exist_ok=True)
+        documented = re.findall(r"^\|\s*`\$vibe ([a-z-]+)`\s*\|", (ROOT / "README.md").read_text(), re.M)
+        routes = re.findall(r"^\|\s*`([a-z-]+)`\s*\|(.+)$", self.entry.read_text(), re.M)
+        self.assertTrue(documented)
+        self.assertCountEqual(documented, [name for name, _ in routes])
+        self.assertEqual(len(routes), len(dict(routes)))
+        for name, action in routes:
+            if name != "auto":
+                self.assertIn("](references/", action, name)
 
     def test_alternate_path_and_disconnected_cycle(self):
         self.entry.write_text("[one](one.md) [two](two.md)")

@@ -52,4 +52,4 @@ Use the cheapest tier that can observe the actual behavior. Map these tiers to t
 
 ## Maintain these instructions
 
-After repeated rework, a missed check, or a recurring mistake, run a retro. Keep the root `AGENTS.md` short. Link to detailed project rules, lessons and architecture decisions under `docs/agents/` (or the project's established equivalent) with a cue for when to read each one. Turn a reproducible miss into a test or verification step. Carry lessons that apply across projects back to `vibe-skills`.
+Review session friction and missed checks for improvements to navigation, tools or verification. For repeated mistakes, prefer removing the error path, then types, automated checks, behavior tests and finally guidance for judgment calls. Replay a past failure to prove prevention. Keep root instructions short and link detailed decisions in existing project docs or `docs/agents/` with a reading cue.

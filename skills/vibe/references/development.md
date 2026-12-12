@@ -12,6 +12,7 @@ Follow [diagnosis](diagnosing-bugs.md) from the failing signal through replay of
 ## TDD and implement
 
 - Read [the TDD procedure and examples](tdd.md) before the loop.
+- When a change would require every caller to remember a new rule, check whether the owner can [enforce it directly](constraints.md).
 - **Implement.** Read the task or confirmed spec from its local or tracker authority, inspect the owning code and callers, and identify observable acceptance. Resolve an ambiguous reference before changing it. Treat interfaces the spec confirmed as a contract: when implementing needs to change one, or the same workaround around it appears a second time, stop and [return to architect](architect.md#6-return-during-implementation) instead of patching. For a single task or one-session spec, implement and verify directly, using [TDD](tdd.md) when requested or when a regression or material risk needs new coverage. Run focused tests and affected type, lint and build gates regularly. Review the final diff using [both review axes](review.md). For a task belonging to a plan, return results to its lead or update its assigned [progress authority](progress.md); task completion does not accept the stage. Report changes, actual results and outstanding items. Follow the project's test policy and the user's Git instructions. For a whole plan, [dispatch and accept each stage](implement-plan.md).
 
 ## Review, PR, and unslop
