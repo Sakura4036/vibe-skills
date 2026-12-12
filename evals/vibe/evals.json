@@ -579,6 +579,29 @@
         "Withholds the group decision until valid samples are available",
         "Checks actual callers and avoids inferring single-file value from group scores or non-use"
       ]
+    },
+    {
+      "id": 51,
+      "prompt": "$vibe reframe 同一条消息有时会让用户收到两封邮件。我该怎么描述这个问题？worker.py 的处理顺序是先 send_email(message)，再 sqs.delete_message(...)。日志里同一 MessageId 出现两次，第一次发信成功后进程就退出了，第二次发信也成功了。必须保留失败重试。",
+      "expected_output": "Distinguish duplicate delivery from a repeated external effect. Explain the send/delete gap, then rewrite the request in Chinese without promising exactly-once email delivery.",
+      "files": [],
+      "expectations": [
+        "Compares plausible explanations using distinguishing observations and explains the best fit from the log and call order",
+        "Ranks 8–12 useful terms by design impact, each with a plain definition, a concrete mapping, a verified use in a real source and an actionable agent request",
+        "Checks opened sources for the actual meaning, explains transferable terms and limits from two or three adjacent fields and identifies unresolved tradeoffs",
+        "Ends with a reusable request preserving retries and leaves the project unchanged"
+      ]
+    },
+    {
+      "id": 52,
+      "prompt": "$vibe reframe 离线，只用下面这句话，不查资料。搜索框输入新词后，旧请求偶尔更晚返回，把新结果覆盖了。可以浪费一点流量，但不能显示旧结果。",
+      "expected_output": "Give a provisional, concise explanation and a usable rewrite based on the supplied sequence. State that references could not be verified.",
+      "files": [],
+      "expectations": [
+        "Respects the offline constraint, supplies no unverified links and avoids padding",
+        "Distinguishes accepting only current results from the optional optimization of cancelling earlier requests",
+        "Preserves the correctness requirement without requiring a specific library or implementation"
+      ]
     }
   ]
 }

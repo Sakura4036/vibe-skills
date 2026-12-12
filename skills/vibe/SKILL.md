@@ -11,6 +11,7 @@ Use a named command in the first argument (e.g. `$vibe setup`). Otherwise use `a
 | --- | --- |
 | `setup` | [Build the root guide from project commands, conventions and configuration](references/setup.md). Run on explicit request. |
 | `repeat` | [Restate the goal and wait for confirmation](references/repeat.md). |
+| `reframe` | [Teach the terms for the problem and rewrite the request using them](references/reframe.md). Explicit request only. |
 | `grill` | [Settle open behavior and interaction decisions in rounds](references/grill.md). |
 | `to-spec` | [Write a specification using the project's default storage or this invocation's override](references/planning.md#to-spec). |
 | `to-plan` | [Write a staged plan and initialize task, acceptance and review progress](references/planning.md#to-plan). Storage can be overridden again. |

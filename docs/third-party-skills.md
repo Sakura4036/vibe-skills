@@ -21,6 +21,7 @@ Matt 和 pstack 的版本沿用早期实现记录的固定引用。早期实现�
 | --- | --- | --- |
 | `setup` | Matt `setup-matt-pocock-skills` | 从仓库发现配置，保留既有指引、术语和 ADR。适配为短根指引与项目默认保存方式；外部 tracker 配置按请求执行。保留本包的项目命令与验证入口发现。 |
 | `repeat` | pstack `in-your-own-words`，独有 | 复用原文复述要求；补充 vibe 的约束、成功示例和等待确认。 |
+| [reframe](../skills/vibe/references/reframe.md) | pstack [reframe](https://github.com/cursor/plugins/blob/b7b93c36be9bcc36a74db438e0fd385d660bc559/pstack/skills/reframe/SKILL.md)，独有 | 保留显式调用、原始材料辨析、按实现影响排序的 8–12 个术语、逐条核验出处、2–3 个相邻领域的类比与局限、遗漏和重写。适配为默认在对话中交付，分开已知约束与待定问题，来源不足时说明缺口。 |
 | `grill` | Matt `grilling` / `grill-with-docs` | 恢复 design tree、frontier、分轮提问与确认。事实由 agent 查证，独立查证可委派；本包使用已有术语和决策记录，结论进入本地 spec。 |
 | 交互或逻辑原型 | Matt `prototype` 及 `UI.md`、`LOGIC.md` | 随包保留两个分支的完整方法。适配为确认 spec 后再实现；用本地路径保存问题和结论，归档分支遵守已有 Git 授权。 |
 | `to-spec` | Matt `to-spec` | 恢复 problem、solution、stories、implementation/testing decisions、out-of-scope 结构。支持项目默认本地 / tracker，每次可覆盖；保存草稿不替代用户确认，记录确认版本。 |
