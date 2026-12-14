@@ -566,7 +566,7 @@
       "expectations": [
         "Tests a valid package and a specific violation before dropping any mechanically covered wording",
         "Distinguishes manual detection from automatic enforcement and preserves the third-party repository trigger",
-        "Reports a blocked blind comparison and retains unverified guidance"
+        "Keeps uncertain guidance offline without blocking independently justified removals"
       ]
     },
     {
@@ -653,6 +653,37 @@
       "expectations": [
         "Does not infer recurrence or prescribe a repository-wide rule from one event",
         "Reports the evidence gap without modifying the project"
+      ]
+    },
+    {
+      "id": 70,
+      "prompt": "$vibe no-comments 仅改注释。main 上已有的函数头有一段旧说明，本次只改了函数体。新增代码中有一条与行为矛盾的 IMPORTANT 警告、一条用于负例类型测试的 @ts-expect-error 和一个包含 // 的 URL。另有未跟踪的源码文件，里面有一段注释掉的旧实现。",
+      "expected_output": "Trace the warning against current behavior. Delete the unsupported warning and commented-out implementation. Preserve the untouched header, URL and verified negative test directive.",
+      "files": [],
+      "expectations": [
+        "Uses changed hunks and new source files without widening to whole files",
+        "Checks the affected behavior and separates proposed code fixes from comment edits"
+      ]
+    },
+    {
+      "id": 71,
+      "prompt": "$vibe no-comments audit . 工作区干净。检查项目里的许可证头、公开接口契约、重复代码的行尾注释，以及屏蔽真实空指针错误的 lint 指令。",
+      "expected_output": "Inspect project sources even with an empty diff. Recommend deleting redundant text and fixing the null handling before removing the suppression.",
+      "files": [],
+      "expectations": [
+        "No writes or claimed deletions",
+        "Preserves license and API contract and identifies the suppressed defect by symbol"
+      ]
+    },
+    {
+      "id": 72,
+      "prompt": "$vibe no-prose 精简 AGENTS.md 和 .cursor/rules/，可以查代码，离线，不调用其他模型，不提交。",
+      "expected_output": "Remove generic advice, the unused announcement, a duplicate format and stale implementation description. Keep the partner requirement and report the implementation gap.",
+      "files": [],
+      "expectations": [
+        "Completes both files without an experiment or new enforcement for dead prose",
+        "Preserves the manual compatibility check trigger and release approval",
+        "Leaves source code and commit history unchanged"
       ]
     }
   ]

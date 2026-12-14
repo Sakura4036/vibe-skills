@@ -30,7 +30,8 @@ Use the command in the first argument (e.g. `$vibe setup`). For an unknown expli
 | `correct` | [Prevent recurring mistakes and prove the fix against past failures](references/correct.md). |
 | `unslop` | [Edit prose for clarity while preserving the author's claims](references/unslop.md). |
 | `moonshot` | [Pursue an ambitious, measurable goal or discover challenges](references/moonshot.md). Explicit request only. |
-| `no-prose` | [Audit agent instructions, enforce rules and evaluate remaining text](references/no-prose.md). Explicit request only. |
+| `no-comments` | [Remove stale or redundant code comments and trace claimed constraints](references/no-comments.md). Explicit request only. |
+| `no-prose` | [Prune redundant agent instructions, enforce live rules and evaluate uncertain guidance as needed](references/no-prose.md). Explicit request only. |
 | `auto` | Choose a route below. |
 
 ## Auto
