@@ -1,13 +1,13 @@
 ---
 name: vibe
-description: "My coding workflow: set up a repo, write specs and staged plans, find refactoring opportunities, design deep modules, implement or resume a plan, verify, review, open a PR and hand off. Use when the user invokes vibe or asks to plan, refactor, design a module or interface, execute a plan, verify, review or ship a change. Keywords: spec, plan, sharpen, architect, refactor, architecture, interface design, handoff, review, 写 spec, 拆 plan, 重构, 架构, 设计接口, 模块设计, 按 plan 执行, 执行到 PR, 交接, 代码审查."
+description: "My coding workflow: set up a repo, write specs, tickets and staged plans, find refactoring opportunities, design deep modules, implement or resume a plan, verify, review, open a PR and hand off. Use when the user invokes vibe or asks to plan, refactor, design a module or interface, execute a plan, verify, review or ship a change. Keywords: spec, plan, sharpen, architect, refactor, architecture, interface design, handoff, review, 写 spec, 拆工单, 拆 plan, 重构, 架构, 设计接口, 模块设计, 按 plan 执行, 执行到 PR, 交接, 代码审查."
 ---
 
 # Vibe
 
 Choose [who does the work](#delegation) for every command, including `auto`. Treat `with subagent`, `with subagents`, `by subagent` and `by subagents` as equivalent requests for delegation anywhere in the instruction. Route the remaining request normally. Ignore quoted examples and negated uses.
 
-Use the command in the first argument (e.g. `$vibe setup`). For an unknown explicit command, list supported names and clarify before acting. With no command, use `auto`. Read the selected command’s bundled instructions. Respect the user's stopping point, including read-only requests.
+Read the named command’s bundled procedure. For an unknown explicit command, list supported names and clarify before acting. For a natural-language goal use `auto`. Respect the user's stopping point, including read-only requests.
 
 | Command | Action |
 | --- | --- |
@@ -17,6 +17,7 @@ Use the command in the first argument (e.g. `$vibe setup`). For an unknown expli
 | `reframe` | [Teach the terms for the problem and rewrite the request using them](references/reframe.md). Explicit request only. |
 | `grill` | [Settle open behavior and interaction decisions in rounds](references/grill.md). |
 | `to-spec` | [Write a specification using the project's default storage or this invocation's override](references/planning.md#to-spec). |
+| `to-tickets` | [Split a conversation, spec or plan into independently verifiable tickets and blockers](references/tickets.md). |
 | `to-plan` | [Write a staged plan and initialize task, acceptance and review progress](references/planning.md#to-plan). Storage can be overridden again. |
 | `create-verification` | [Create or complete a repository-local verification skill](references/verification.md#create-verification). |
 | `maintain-verification` | [Check and update affected verification instructions or helpers](references/verification.md#maintain-verification). |
@@ -24,7 +25,7 @@ Use the command in the first argument (e.g. `$vibe setup`). For an unknown expli
 | `sharpen` | [Find shallow modules and leaky seams, then propose deepening candidates with evidence](references/sharpen.md). The chosen candidate goes to `architect`. |
 | `architect` | [Trace callers, compare at least two interface designs and record the chosen shape in a spec before coding](references/architect.md). |
 | `diagnose` | [Build a runnable failing signal for a hard bug, flake or performance regression before fixing it](references/diagnosing-bugs.md). |
-| `implement` | [Implement one task or an agreed spec](references/development.md#tdd-and-implement). [Run or resume a whole plan by stage](references/implement-plan.md). Only on explicit request (e.g. “按 plan 执行到 PR”), [deliver the reviewed commit through PR creation](references/plan-to-pr.md). |
+| `implement` | [Check ticket readiness](references/tickets.md#implement-a-ticket). [Implement one task or an agreed spec](references/development.md#tdd-and-implement). [Run or resume a whole plan by stage](references/implement-plan.md). Only on explicit request (e.g. “按 plan 执行到 PR”), [deliver the reviewed commit through PR creation](references/plan-to-pr.md). |
 | `verify` | [Run the project's verification for a change and record each check](references/verification.md#record-a-run), using a project `verify-*` skill when present. |
 | `pr` | [Draft a PR from the diff and verification evidence](references/pr.md). |
 | `review` | [Review the spec and project standards as separate axes](references/review.md). |
@@ -55,20 +56,16 @@ When delegating, the conversation lead coordinates multiple subagents and assign
 
 ## Auto
 
-- For clear local changes, make the smallest verifiable patch. [Diagnose](references/diagnosing-bugs.md) hard bugs, flakes and performance regressions first. Use `tdd` on request or when a regression or material risk needs coverage.
-- To find architecture or module-design problems in existing code, use [sharpen](references/sharpen.md).
-- Before a spec, [grill](references/grill.md) open behavior or interaction decisions. Once behavior is settled, use [architect](references/architect.md) for an undecided new module or shared interface design.
-- Use `to-plan` for an accepted spec needing stage acceptance or multiple sessions. Otherwise implement it directly. [Execute or resume a whole plan](references/implement-plan.md) for either local or tracker storage.
-- For a [handoff](references/handoff.md), return its path. The receiving session resumes the work.
-- Route review, verification, PR drafting, and prose edits to their commands. For a standalone question, answer from evidence at the requested scope.
-- For session friction or missed verification, use `retro`. When asked to prevent a recurring mistake, use `correct`. A one-off bug stays on its normal fix path.
-- [Resolve planning storage](references/planning-storage.md) before writing. One-off choices leave project defaults unchanged. During execution read and update [one authority per progress field](references/progress.md).
-- Run setup, dependency installation and verification initialization on request. Follow the requested scope for planning publication, other tracker writes, commits, pushes, PR creation and release.
+Answer a simple question from evidence. For a small, settled local change, inspect the owner, make the smallest patch and exercise the affected entry point. Skip planning artifacts. Use TDD for requested or risky changes and regressions.
 
-## Before changing a project
+For compound goals, ambiguity, recovery or material risk, choose a [playbook](references/playbooks.md). For an existing plan [resume from current progress](references/implement-plan.md#resume-in-a-new-session). Use the table directly for a single clear workflow. Run setup, verification initialization, dependency installs, reframe, moonshot, no-comments and no-prose only on request.
 
-Read the nearest applicable repository instructions, current code, callers, and tests. Consult both sides of a shared contract. State assumptions that can change the result. Preserve staged, unstaged, and untracked work. Use the current checkout by default. If a worktree is requested, prefer `.wt/` inside the repository unless a different location is specified.
+## Working principles
 
-Change the behavior in its owning module. Prefer an existing function, type, or file and keep unrelated cleanup out of the diff. Preserve existing callers and data unless a contract change is in scope. For writes, keep related checks and updates under one transaction owner where applicable, with external I/O outside the transaction. Account for partial failure, concurrency, and retry when they affect the result.
+1. Understand the outcome first. Read applicable instructions, code, callers and tests. Resolve [domain ambiguity](references/domain-modeling.md) when it affects behavior. State consequential assumptions.
+2. Make misuse harder. Prefer one owner and the [strongest effective constraint](references/constraints.md), from architecture and types through automated checks, tests and finally judgment. Keep changes scoped. For writes account for transactions, retries, concurrency and partial failure.
+3. Make each slice independently checkable. Exercise the cheapest [entry point](references/verification.md#test-tiers) that can show the promised result. Review the diff.
+4. Claim only what [current observations](references/verification.md#record-a-run) establish. [Recover](references/recovery.md) within scope. Report remaining gaps.
+5. Reduce future effort when actual friction warrants [a follow-up](references/playbooks.md#improve-the-next-run).
 
-Use the [verification rules](references/verification.md#test-tiers) to pick the lowest-cost test that observes the guarantee. Exercise the affected entry point, inspect the output or resulting state and confirm the intended checks ran. Review the final diff and report what changed, which checks ran, and which layers remain unverified.
+Preserve staged, unstaged and untracked work, existing callers and data. Use the current checkout unless asked otherwise. For requested worktrees prefer `.wt/` unless another location is specified. Respect separate limits on [planning writes](references/planning-storage.md), commits, push, PRs and release.

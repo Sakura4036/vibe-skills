@@ -8,15 +8,7 @@ Read the accepted spec, plan and repository instructions. Identify the intended 
 
 Check the channels this plan will actually use. Can the relevant test runner or browser start against an isolated target with its dependencies? Is the critical user journey executable? Can a fresh reviewer run it? Inspect the configured Git remote, authenticated forge identity, visible base and available access for pushing the branch and opening a PR using read-only checks where supported. Record any permission that can only be confirmed at publication. Declare one delivery-record location in the plan's [authority map](progress.md), local or tracker: endpoint, authorization and holds, base, source branch, review base, acceptance commands and blockers. Handoffs point to that record. Resolve missing prerequisites before dependent work. If publication is on hold, proceed locally and pause at the hold. On confirmation or resumption, check the actual destination and base again. A different base can change the diff and invalidate an earlier review.
 
-Use the [ordinary stage dispatch and acceptance checks](implement-plan.md#dispatch-the-current-stage). The following recovery behavior applies only to this delivery route.
-
-## Recover a stage
-
-- **PASS.** Record evidence and checkboxes from the combined work at their progress authority, then mark the stage accepted and advance once every required task and item passes.
-- **FAIL.** Preserve the first mismatch and unchecked criterion. When the expected behavior is settled, assign the defect, request a focused regression check and repeat the failed acceptance on the combined result. Reopen invalidated task, stage or review results. Keep later stages waiting.
-- **BLOCKED.** Record the missing prerequisite and next action at the authority. Try a recovery within existing authorization, such as restarting the owned service or repairing a stale driver, then rerun from a known state. Record failure and recovery separately.
-
-Escalate when a spec decision, credentials, permission or an unavailable environment needs the user, or when the same failure recurs without a new diagnosis. Return the expected behavior, observations, attempts, evidence and the exact decision or resource needed. Resume at that item. Keep the agreed assertion intact.
+Use [stage dispatch and combined acceptance](implement-plan.md#dispatch-the-current-stage) with [bounded recovery](recovery.md). Confirm any publication hold again before remote writes.
 
 ## Review the candidate
 

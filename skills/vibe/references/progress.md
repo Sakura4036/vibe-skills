@@ -20,12 +20,12 @@ Record the candidate or checkout state that evidence covers. If a change invalid
 - Each stage index owns its task-status table and detailed acceptance checkboxes, observations and evidence. Link each task definition from its row. Keep blockers explicit.
 - Each task file owns its deliverable, dependencies, expected edits and static completion criteria. Put live task status and results in its stage-index row, rather than maintaining another status field or completed checklist in the task file.
 
-A root stage status records the lead's acceptance decision; the detailed checkboxes are the observations behind that decision. The root links those observations rather than copying the task table or checkboxes. Use the [local example](planning-examples.md#local-progress).
+For a pre-existing standalone ticket adopted into a stage, point its row to the [existing status authority](tickets.md#save-and-read-back) instead of copying the status. A root stage status records the lead's acceptance decision; the detailed checkboxes are the observations behind that decision. The root links those observations rather than copying the task table or checkboxes. Use the [local example](planning-examples.md#local-progress).
 
 ## Tracker authorities
 
 - The plan overview owns ordered stages, each stage's acceptance checkboxes/results and acceptance decision, plus overall review status, candidate, findings, endpoint and next action.
-- Each task issue owns its definition, dependencies, live status and task-level verification evidence. The overview links task issues without duplicating their editable statuses or task checklists.
+- Unless the overview explicitly links an existing ticket authority, each task issue owns its definition, dependencies, live status and task-level verification evidence. The overview links task issues without duplicating their editable statuses or task checklists.
 - Use one documented native workflow field for a status when available; otherwise put it in an owned progress section of the relevant issue body. Name the chosen location in the plan. Do not maintain the same status in both a native field and body text. Host open/closed lifecycle is not sufficient evidence of verified work.
 
 Mixed storage follows the authority for each artifact. A local plan may link tracker tasks whose progress lives only in those issues. A tracker plan may link a local confirmed spec. Any exception to the usual task-status location must be named by a pointer in the stage index or overview, so there is still one place to update.
@@ -35,7 +35,7 @@ Mixed storage follows the authority for each artifact. A local plan may link tra
 1. **Plan creation.** Initialize stage and task states to todo, acceptance boxes unchecked and review pending. Record storage authorities, the spec version and dependencies. Carry forward evidenced progress when revising an existing plan; do not reset it merely because the invocation changed storage defaults.
 2. **Dispatch.** Mark the current stage doing and ready tasks doing before assigning them. Only tasks in the current stage whose blockers are verified done can start.
 3. **Task return.** Inspect the returned changes and actual check results. Record done only at the task's completion condition. A missing prerequisite is blocked; a reproducible defect remains doing during an authorized repair, or blocked if work must stop. Keep its first failure visible and record the next action.
-4. **Stage decision.** Record each acceptance observation on the combined state. Accept and advance only after all required items pass. Otherwise retain doing during an authorized repair or blocked when stopping, following the selected [execution endpoint](implement-plan.md#accept-the-stage).
+4. **Stage decision.** Record each [acceptance observation](verification.md#record-a-run) on the combined state. A checked box contradicted by the current observation or supported only by a proxy stays open until reconciled. Accept and advance only after all required items pass. Otherwise retain doing during an authorized repair or blocked when stopping, following [recovery limits](recovery.md).
 5. **Review.** Record doing before independent review. Record changes_requested and findings when fixes are needed, then pending/doing for re-review on the revised candidate. Only reviewer-confirmed closure permits passed. If no independent reviewer is available, leave review pending and record the blocker.
 6. **Handoff or delivery.** Read back progress and update the next action. Mark the requested endpoint completed only when its acceptance, review and any delivery gates are satisfied. Leave merge and deployment to their separate instructions.
 

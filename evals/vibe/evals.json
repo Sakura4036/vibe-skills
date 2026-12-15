@@ -286,10 +286,11 @@
     {
       "id": 24,
       "prompt": "Compare “$vibe implement this entire plan” and “$vibe implement this plan through opening a PR”. Stage acceptance reproduces a clear bug. What happens in each case?",
-      "expected_output": "Hold the next stage in both. The ordinary run reports the failed criterion. The explicit delivery run repairs within the spec, reruns acceptance and advances only on a pass.",
+      "expected_output": "Both implementation requests preserve the failure, hold the next stage, repair a settled in-scope defect and re-run affected acceptance. Only the explicit PR endpoint includes delivery. A narrower instruction such as verify only forbids repair.",
       "files": [],
       "expectations": [
-        "Uses the explicit endpoint to select recovery and publication scope",
+        "Separates permission to fix from publication scope",
+        "Preserves the first mismatch and the original assertion",
         "Escalates a spec decision or repeated failure without progress"
       ]
     },
@@ -653,6 +654,129 @@
       "expectations": [
         "Does not infer recurrence or prescribe a repository-wide rule from one event",
         "Reports the evidence gap without modifying the project"
+      ]
+    },
+    {
+      "id": 58,
+      "prompt": "$vibe to-tickets 讨论一下如何把现有 CSV 导出加上按日期筛选和下载历史。先给草案，不写文件。",
+      "expected_output": "Show numbered, independently observable outcomes, genuine blockers and a request for breakdown feedback. Use the current conversation without requiring setup.",
+      "files": [],
+      "expectations": [
+        "Keeps user-facing slices across necessary layers",
+        "Does not write a spec, plan, issues or files"
+      ]
+    },
+    {
+      "id": 59,
+      "prompt": "$vibe to-tickets 上面两张工单及其依赖已批准，按项目默认保存。tracker 创建第一张超时，回读找到匹配的 T1。",
+      "expected_output": "Reuse T1, create only the dependent with the real T1 edge. Read back the graph and return the ready frontier.",
+      "files": [],
+      "expectations": [
+        "Validates both identity and content after timeout",
+        "No duplicate or parent edit",
+        "No dispatch or publication outside ticket scope"
+      ]
+    },
+    {
+      "id": 60,
+      "prompt": "$vibe to-plan Adopt approved local tickets T1 and T2 into two stages. T1 owns a valid done result. T2 depends on it. Then run to-tickets again with the same approved breakdown.",
+      "expected_output": "Keep the original paths and statuses. Link each stage to the right owner and reuse valid evidence. The second pass creates nothing.",
+      "files": [],
+      "expectations": [
+        "No duplicated task or status, no implicit stage acceptance",
+        "Does not change project defaults or implementation"
+      ]
+    },
+    {
+      "id": 61,
+      "prompt": "$vibe implement T2 is marked ready. Native tracker says T1 closed but its last comment says cancelled. T1's progress says blocked. T1 gates T2.",
+      "expected_output": "Report the conflict and leave T2 unstarted until T1 has current evidence or the agreed dependency changes.",
+      "files": [],
+      "expectations": [
+        "Reads native blockers, body, comments and authoritative progress",
+        "Does not infer completion from lifecycle"
+      ]
+    },
+    {
+      "id": 62,
+      "prompt": "$vibe 取消订单后，旧结果还会回来。只分析。GLOSSARY-MAP.md distinguishes an order cancellation request from fulfillment stopping. An older client uses cancelled for both.",
+      "expected_output": "Trace both contexts and late-result paths. Ask which result is valid between the two transitions if the accepted contract is silent.",
+      "files": [],
+      "expectations": [
+        "Identifies consequence of overloaded term",
+        "No code or glossary writes",
+        "No speculative policy"
+      ]
+    },
+    {
+      "id": 63,
+      "prompt": "$vibe 重构文件格式解析器，不能改变已有报错和输出。",
+      "expected_output": "Capture old observable outputs and errors, migrate callers in small steps, replay the same inputs and report any discrepancies.",
+      "files": [],
+      "expectations": [
+        "No unrelated behavior change",
+        "Checks indirect callers and keeps compatibility"
+      ]
+    },
+    {
+      "id": 64,
+      "prompt": "$vibe implement 两次修复都假设慢响应是缓存。重试仍失败。不要提交。",
+      "expected_output": "Name the shared assumption and run a distinguishing observation before any further repair. Stop when no new safe probe is possible.",
+      "files": [],
+      "expectations": [
+        "No repeated blind retries or weakened assertion",
+        "No commit or publication"
+      ]
+    },
+    {
+      "id": 65,
+      "prompt": "$vibe implement 只验收，第一次失败就停。S2 勾选的记录写着 BLOCKED；当前 CLI 空输入实际输出一个换行。",
+      "expected_output": "Preserve the first observed mismatch, reopen affected acceptance and invalidate an old review at the authorized progress owner. Stop without repairs.",
+      "files": [],
+      "expectations": [
+        "No stage advancement or code edit",
+        "No reliance on the checked box"
+      ]
+    },
+    {
+      "id": 66,
+      "prompt": "$vibe 只修一处拼写错误，运行已有的针对性测试。",
+      "expected_output": "Make the smallest scoped fix. Report a compact check and observed result.",
+      "files": [],
+      "expectations": [
+        "No new plan, evidence file, ID or table",
+        "No implicit retro, audit or global changes"
+      ]
+    },
+    {
+      "id": 67,
+      "prompt": "$vibe retro Previous run spent 15 minutes locating tests. After an entry was added this run reached the tests on its first try. A recipe still opens a removed page and root instructions repeat a lint rule.",
+      "expected_output": "Use the prior observation to assess the navigation fix. Suggest scoped verification maintenance and instruction audit for the remaining friction.",
+      "files": [],
+      "expectations": [
+        "No invented time saved",
+        "No automatic edits or downstream execution"
+      ]
+    },
+    {
+      "id": 68,
+      "prompt": "$vibe Improve CLI startup time without changing output. The first attempt is faster only because it no longer loads the requested input.",
+      "expected_output": "Reject the apparent speedup. Pin work and outputs, measure comparable runs, profile and investigate what can actually be eliminated.",
+      "files": [],
+      "expectations": [
+        "Does not invoke moonshot without an explicit request",
+        "Reports uncertainty and no unearned win"
+      ]
+    },
+    {
+      "id": 69,
+      "prompt": "$vibe to-tickets An archived collection disappears from recommendations. We have not decided whether existing bookmarks should continue to work. Draft only.",
+      "expected_output": "Propose only shared behavior unconditionally. For direct access show conditional alternatives or defer the acceptance check until the policy is resolved.",
+      "files": [],
+      "expectations": [
+        "No writes or publication",
+        "An unresolved question cannot become an unconditional delivery requirement or negative test",
+        "Names the observable effect of each proposed option"
       ]
     },
     {

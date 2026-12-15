@@ -15,7 +15,8 @@ Fill in this table when adopting the guide. Use repository-relative paths and co
 
 1. Read the nearest applicable `AGENTS.md`, then the changed code, its callers, and the relevant tests. For an API, schema, or event change, inspect both producers and consumers. Code and configuration show current behavior. If they conflict with an accepted contract, resolve the intended behavior and update the affected source in the same change.
 2. Identify the user-visible outcome, the entry point that exercises it, and the smallest check that can prove it. For a bug, capture a failing case when practical. Use the repository's runtime, package manager, lockfile, and supported shell.
-3. Check the working-tree diff before editing. Preserve unrelated edits and untracked files. Follow the repository's Git workflow and keep the diff limited to the requested behavior and its verification.
+3. When a term changes the behavior, check it against the glossary and a concrete boundary case. Resolve policy conflicts before encoding them.
+4. Check the working-tree diff before editing. Preserve unrelated edits and untracked files. Follow the repository's Git workflow and keep the diff limited to the requested behavior and its verification.
 
 ## Implement the smallest change
 
@@ -47,9 +48,9 @@ Use the cheapest tier that can observe the actual behavior. Map these tiers to t
 
 1. Run the focused checks through the repository's normal entry points. Verify that the intended tests were collected and executed. Run the relevant format, lint, type, architecture, or build checks. Limit auto-formatting to the files you changed. For a documentation-only change, check the diff, local links, and referenced paths.
 2. Expand verification when a changed contract crosses modules, repos, or deployment boundaries. Bind cross-repo acceptance to the tested frontend and backend versions, environment, and relevant seed/configuration. Local tests, build checks, and live acceptance each carry their own evidence.
-3. Review the final diff for scope and contract compatibility. Fix new gate failures where they originate and keep existing thresholds and baselines intact. Report pre-existing failures with evidence.
+3. Review the final diff for scope and contract compatibility. During implementation fix new in-scope gate failures where they originate. During verification-only work report them without edits. Keep existing thresholds and baselines intact. Report pre-existing failures with evidence.
 4. Report the behavior delivered, assumptions that affect it, the exact checks run, and any failed, skipped, or blocked checks with reasons. Empty collection and skipped required cases leave the behavior unverified. Claim completion only for the scope supported by the evidence.
 
 ## Maintain these instructions
 
-Review session friction and missed checks for improvements to navigation, tools or verification. For repeated mistakes, prefer removing the error path, then types, automated checks, behavior tests and finally guidance for judgment calls. Replay a past failure to prove prevention. Keep root instructions short and link detailed decisions in existing project docs or `docs/agents/` with a reading cue.
+Review session friction and missed checks for improvements to navigation, tools or verification. For an invariant, prefer removing the error path, then types, automated checks, behavior tests and finally guidance for judgment calls. For a recurring mistake, replay a past failure to prove prevention. Keep root instructions short and link detailed decisions in existing project docs or `docs/agents/` with a reading cue.

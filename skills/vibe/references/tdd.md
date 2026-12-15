@@ -30,4 +30,4 @@ When the shape of the interface is itself in question (how deep the module is, w
 - **One slice at a time.** One seam, one test, one minimal implementation per cycle.
 - **Refactoring is not part of the loop.** It belongs to the [review stage](review.md), not the red → green implementation cycle.
 
-For a persistence guarantee, complement the public-interface assertion with independent readback through a fresh session or the backing store. That verifies the side effect the user was promised. Run focused checks and affected project gates; use a full suite only within the project’s test policy and the user’s authorization.
+When a public boundary enforces a [domain invariant](constraints.md), pair a misuse with a legitimate variation. For a persistence guarantee, complement the public-interface assertion with independent readback through a fresh session or the backing store. That verifies the side effect the user was promised. Run focused checks and affected project gates; use a full suite only within the project’s test policy and the user’s authorization.

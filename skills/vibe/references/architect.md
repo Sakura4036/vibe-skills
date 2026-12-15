@@ -2,7 +2,7 @@
 
 Design the shape of a module before its code exists: the **interface**, where the **seam** goes, which **adapters** sit there and who owns each piece of state. The aim is a **deep** module: a lot of behavior behind a small interface, tested through that interface. Jumping straight to code locks in whatever shape the first edit suggests.
 
-Use the [codebase design vocabulary](codebase-design.md) throughout: **module**, **interface**, **implementation**, **depth**, **seam**, **adapter**, **leverage**, **locality**. Use `GLOSSARY.md` for domain names and respect the ADRs in the area.
+Use the [codebase design vocabulary](codebase-design.md) throughout: **module**, **interface**, **implementation**, **depth**, **seam**, **adapter**, **leverage**, **locality**. Resolve [domain boundaries](domain-modeling.md) and respect the ADRs in the area.
 
 **Input.** One of:
 
@@ -57,7 +57,7 @@ Work the remaining decisions as a [design tree](grill.md): constraints, what sit
 - **A choice an experiment can settle** (does the interface cover every caller, does the local stand-in exist, do existing behavior tests pass through the new seam): settle it yourself with a throwaway spike or the [prototype procedure](prototype.md), and recommend from what you observed.
 - **A preference no experiment can settle** (for example, throwing versus returning a result type): put it to the user with your recommendation.
 
-When the design names a concept missing from `GLOSSARY.md`, add the term to the existing glossary, or offer to create one if the project has none. Update a fuzzy term there and then.
+Capture resolved terms in the relevant glossary when authorized. Keep unresolved alternatives out of it.
 
 ## 5. Write the spec
 

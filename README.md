@@ -47,7 +47,7 @@ npx skills add Sakura4036/vibe-skills --global --agent codex --skill vibe
 
 ### 开始使用
 
-在目标项目中打开 agent 会话，先配置项目，再交任务：
+在目标项目中打开 Agent 会话，直接说明目标。首次整理项目指引时可以先运行 `$vibe setup`。
 
 ```text
 $vibe setup
@@ -55,6 +55,14 @@ $vibe 修复重试后旧响应覆盖已完成状态的问题，先别提交。
 ```
 
 下文用 Codex 的 `$vibe` 举例。Claude Code 插件使用 `/vibe-skills:vibe`；通过 `npx skills` 安装到 Claude Code 时使用 `/vibe`。
+
+### 按目标工作
+
+先理解问题，让设计减少误用。每一步都能单独验证，只用当前有效的证据判断完成。开发中出现实际阻力时，留下一个能让下一次更顺利的改进建议。
+
+直接说目标和限制即可。[`auto` 的执行流程](skills/vibe/references/playbooks.md)按任务风险与未决问题选择下一步。改一个翻译可以直接改完验证。修复重试乱序会先复现，再检查状态由谁控制，最后重放原场景。若“取消”既可能指收到请求，也可能指执行已停止，先用迟到结果这样的[边界案例](skills/vibe/references/domain-modeling.md)厘清两者，再决定接口和测试。
+
+日常设计优先从架构、类型、自动化检查、行为测试到文字指引选择最有效的[约束](skills/vibe/references/constraints.md)。按需组合，无须填写五项表格。小改动用一句实际观察交代结果即可，例如“补丁后的 CLI 不带参数运行，标准输出为 0 字节，符合预期”。分阶段工作复用原验收行或现有证据链接。
 
 ### 让主 agent 负责派工和验收
 
@@ -86,6 +94,7 @@ $vibe no-prose audit 只列出可以删除的内容和依据。by subagents
 | `$vibe reframe` | 从原始描述和代码中辨别问题，用有出处的专业术语和相邻领域的经验重写需求。仅显式调用。 |
 | `$vibe grill` | 结合代码逐项讨论需求中的未决问题。 |
 | `$vibe to-spec` | 将谈定的需求保存为本地文件或 tracker 规格，支持本次覆盖。 |
+| `$vibe to-tickets` | 将讨论、规格或已有计划拆成可独立验收的工单，标明依赖，确认后按要求保存。 |
 | `$vibe to-plan` | 从已确认的 spec 拆出分阶段任务，支持独立选择保存位置并初始化进度。 |
 | `$vibe implement` | 实现单个 task、一份 spec，或执行、续接整份 plan。 |
 | `$vibe tdd` | 按测试先失败、再通过的顺序实现行为。 |
@@ -131,15 +140,30 @@ $vibe no-prose eval 比较三组指令对实际任务的影响
 - `no-comments` 默认清理当前分支和工作区的改动。指定路径可清理整个文件或目录，`.` 代表整个项目。加 `audit` 只看建议。保留许可证、公开 API 契约、工具指令和有依据的外部限制。发现注释掩盖的代码问题时，按授权范围处理。
 - `no-prose` 默认会修改项目。核实后直接删除重复实现的描述、过期说明、空泛常识和无实际用途的流程。仍有效的规则先验证自动约束再删，必要的业务决策、外部限制和审批要求精简保留。`audit` 只读，`eval` 在隔离副本中评估或复核已有记录。完整盲评每个任务需要三组各三次独立运行、可核对的上下文记录和另一家模型提供商的独立评分。盲评条件不足时保留存疑指令，其他清理照常完成。
 
+复盘时可以带上前一次的观察，例如上次花了多久才找到正确的检查命令。Agent 会用同一问题核对改进效果，再建议是否修订项目指引、维护验证步骤或治理重复错误。后续操作遵循你的授权范围。
+
 ### 挑战目标
 
 ```text
 $vibe moonshot 把安装包检查耗时降到十分之一，保持 CLI 输出和错误检测能力
 ```
 
+### 什么时候用 tickets，什么时候用 plan
+
+- 需要独立分派的工作时选 [to-tickets](skills/vibe/references/tickets.md)。可以从已讨论的目标直接拆分，先看每张工单交付的行为和依赖，确认后按要求写入本地文件或 tracker。
+- 需要控制阶段顺序、组合验收、跨会话恢复或整体审查时选 [to-plan](skills/vibe/references/planning.md#to-plan)。它能直接拆任务，也能采用已有工单。已有工单保留 ID 和进度归属，阶段索引通过链接引用。反过来给已有计划补工单时也只补缺项。
+- 小而明确的改动直接实现，两者都可以省略。
+
+```text
+$vibe to-tickets 按上面确认的导出需求拆工单，只给我草案
+$vibe to-tickets 同意这份拆分，保存到本地
+$vibe to-plan 沿用这批工单，按单个导出、批量导出分两阶段验收
+$vibe implement 只做第一张工单，不提交
+```
+
 ### 执行或续接 plan
 
-`setup` 沿用项目已记录的保存约定；未配置时询问本地文件或 tracker，并将选择写入项目指引。每次 `to-spec`、`to-plan` 都能覆盖：本次指定位置优先，其次沿用已有文档或当前功能的选择，再用项目默认。单次覆盖不改项目默认，也不迁移已有文档。
+`setup` 沿用项目已记录的保存约定；未配置时询问本地文件或 tracker，并将选择写入项目指引。每次 `to-spec`、`to-tickets`、`to-plan` 都能覆盖：本次指定位置优先，其次沿用已有文档或当前功能的选择，再用项目默认。单次覆盖不改项目默认，也不迁移已有文档。
 
 ```text
 $vibe to-spec 将这次规格保存到项目 issue tracker
@@ -154,9 +178,11 @@ $vibe to-plan 规格引用上面的 issue，这次计划保存在本地
 $vibe implement 按整个 plan 执行 docs/vibe/features/2026-11-28-filter/00-index.md
 ```
 
-主 agent 按阶段派工、验收，全部阶段通过后安排独立 review。默认使用当前工作区；无依赖且改动文件不重叠的 task 可并行。阶段验收失败、受阻或需要改 spec 时，会报告给你。
+主 Agent 按阶段派工、验收，默认在全部阶段通过后安排独立 review，指定终点时按要求停止。默认使用当前工作区；无依赖且改动文件不重叠的 task 可并行。无可用实现子 agent 时可在授权范围内串行实现，独立审查仍需新的审查者。
 
-主 agent 持续更新任务、阶段验收和 review 进度。任务 done 不代表阶段 accepted；阶段通过后仍需独立 review。本地总索引记录阶段和 review，阶段索引记录任务及验收项；tracker 总览记录阶段和 review，各 task issue 记录自己的进度。实现子 agent 返回结果，由主 agent 更新公共记录。[进度规则](skills/vibe/references/progress.md)
+本地执行和交付到 PR 采用相同的[修复规则](skills/vibe/references/recovery.md)。实现范围内的明确缺陷会修复并重验。需要额外时间和运行成本时可指定尝试次数、预算或“失败即停”。连续两次修复依赖同一个失败假设时，先验证该假设。没有新证据、权限不足或需要改变已确认行为时暂停受影响的工作。只核验、只审查和只交接均不授权修复。
+
+主 agent 持续更新任务、阶段验收和 review 进度。任务 done 不代表阶段 accepted；阶段通过后仍需独立 review。本地总索引记录阶段和 review，阶段索引记录任务及验收项（采用已有工单时指向原进度位置）；tracker 总览记录阶段和 review，各 task issue 记录自己的进度。实现子 agent 返回结果，由主 agent 更新公共记录。[进度规则](skills/vibe/references/progress.md)
 
 换会话后继续用 `implement`，提供索引路径或 tracker URL。先读当前进度，再核对工作区和证据；handoff 保留未提交改动、授权和待观察项。只有旧计划缺少当前进度时，才通过详细提交和 handoff 重建有证据支持的状态。
 
@@ -167,6 +193,8 @@ $vibe implement 按 plan 执行到 PR：docs/vibe/features/2026-11-28-filter/00-
 ```
 
 这条指令授权本次计划的提交、推送和创建或更新 PR。agent 在授权内修复明确缺陷并重验，完成独立复验后，核对远端 PR、当前 head 和适用 CI，再交给你审查。需求变更、合并和部署由你决定。
+
+[查看工作流对照结果与局限](docs/vibe/workflow-trial.md)
 
 ## html-deck
 

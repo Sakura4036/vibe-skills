@@ -27,7 +27,9 @@ For a new or materially changed recipe that verifies durable writes or another c
 
 ## Record a run
 
-Report the checkout revision and relevant working changes (or build identifier), entry point, initial state, action, expected and observed values, evidence location, and cleanup outcome. For multiple acceptance items, report them individually.
+Keep proof beside the behavior it supports. For a small change one sentence in chat suffices, e.g. “Empty input through the patched CLI produced zero bytes as expected.” For a plan, use the existing acceptance line or link its run once. Reuse a scenario name, example or existing ID. No new IDs, files, fixed syntax or duplicate checklist required.
+
+For each material item compare the agreed outcome with the actual observation. Share common setup once. For durable, critical or handed-off results include the candidate and working changes or build, entry point, relevant initial state, evidence location and cleanup when applicable. Distinguish a first failure from the current replay. A stale, missing or contradictory result needs reconciliation before it can support PASS. A zero exit code alone cannot establish zero output.
 
 | Verdict | When to use it |
 | --- | --- |

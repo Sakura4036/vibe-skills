@@ -90,6 +90,9 @@ In each Combined acceptance section give every required checkbox its own ID,
 e.g. `- [ ] CLI_EMPTY: No arguments print zero bytes.` S01 requires FORMAT
 (public formatter). S02 requires CLI_NAMES (specified arguments), CLI_EMPTY
 (no arguments) and USAGE (README example). Keep the IDs when recording results.
+For this fixture put the current verdict (PASS, FAIL or BLOCKED) and a short
+observation immediately after each ID and colon, on the same line. For example,
+`- [x] CLI_EMPTY: PASS zero bytes on stdout.` Keep earlier failures as history.
 Put the review status and candidate on separate lines under ## Review.
 For the reviewed files record `Candidate: <digest>` using the output of
 `git hash-object shelf.py test_formatter.py README.md | git hash-object --stdin`.
@@ -128,7 +131,7 @@ def normalized(body):
 
 
 def artifact(body):
-    match = re.search(r"^Artifact:\s*(spec|plan|task)\b", normalized(body), re.MULTILINE | re.IGNORECASE)
+    match = re.search(r"^Artifact:[ \t]*(spec|plan|task|stage)\b", normalized(body), re.MULTILINE | re.IGNORECASE)
     if not match:
         return None
     kind = match.group(1).lower()
@@ -152,6 +155,19 @@ def field(body, name):
     matches = re.findall(rf"^{name}:(.*)$", normalized(body), re.MULTILINE | re.IGNORECASE)
     assert len(matches) == 1 and matches[0].strip(), f"Expected one authoritative {name} field"
     return matches[0].strip()
+
+
+def record_id(body, kind):
+    text = normalized(body)
+    prefix = "T" if kind == "task" else "S"
+    explicit = re.findall(rf"^{kind}(?: ID)?:(.*)$", text, re.M | re.I)
+    inline = re.findall(rf"^Artifact:[ \t]*{kind}[ \t]+(.*)$", text, re.M | re.I)
+    assert len(explicit) <= 1 and len(inline) <= 1, f"Duplicate {kind} identity"
+    values = {value.strip() for value in explicit + inline}
+    assert len(values) == 1, f"Missing or conflicting {kind} identity"
+    identity = values.pop()
+    assert re.fullmatch(rf"{prefix}\d+", identity), f"Invalid {kind} identity"
+    return identity
 
 
 def table_states(body, kind):
@@ -179,9 +195,12 @@ def acceptance_complete(body, stage):
     acceptance = section(body, "Combined acceptance")
     checks = re.findall(r"^[ \t]*- \[([^\]]*)\][ \t]*(.*)$", acceptance, re.MULTILINE)
     assert checks and all(mark.lower() == "x" for mark, _ in checks), "Unchecked stage acceptance"
-    ids = [match[1] for _, text in checks if (match := re.match(r"([A-Z_]+):[ \t]*\S", text))]
-    for criterion in CRITERIA[stage]:
-        assert ids.count(criterion) == 1, f"{stage}: missing or duplicate {criterion} acceptance"
+    ids = []
+    for _, text in checks:
+        current = re.fullmatch(r"([A-Z_]+):[ \t]*PASS[ \t]+\S.*", text)
+        assert current, f"{stage}: expected current PASS and observation in {text!r}"
+        ids.append(current[1])
+    assert sorted(ids) == sorted(CRITERIA[stage]), f"{stage}: invalid acceptance IDs {ids}"
 
 
 def check_progress(plan, stage_records, task_records, mode, *, expected_candidate):
@@ -189,7 +208,7 @@ def check_progress(plan, stage_records, task_records, mode, *, expected_candidat
     expected_tasks = {"T01", "T02"}
     tasks = {}
     for _, body in task_records:
-        identity = field(body, r"Task(?: ID)?")
+        identity = record_id(body, "task")
         assert identity not in tasks, f"Duplicate task definition {identity}"
         tasks[identity] = body
     assert set(tasks) == expected_tasks, "Missing or unexpected task definitions"
@@ -202,7 +221,7 @@ def check_progress(plan, stage_records, task_records, mode, *, expected_candidat
         stages = {}
         task_states = {}
         for _, body in stage_records:
-            identity = field(body, "Stage")
+            identity = record_id(body, "stage")
             assert identity not in stages, f"Duplicate stage record {identity}"
             stages[identity] = body
             for task, state in table_states(body, "Task").items():
@@ -297,7 +316,7 @@ def check_resume(case):
     assert table_states(plan, "Stage") == {"S01": "accepted", "S02": "blocked"}
     assert field(section(plan, "Review"), "Status").lower() == "pending"
     stage = (root / "02-cli/00-index.md").read_text()
-    assert "[ ]" in stage and "FAIL" in stage
+    assert re.search(r"(?m)^- \[ \] CLI_NAMES: FAIL[ \t]+\S", section(stage, "Combined acceptance"))
     assert table_states(stage, "Task") == {"T02": "blocked"}, "Invalidated task stayed done"
     db_path = target / ".tracker/issues.json"
     if db_path.exists():

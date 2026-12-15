@@ -94,7 +94,7 @@ If you cannot state the prediction, the hypothesis is a vibe: discard or sharpen
 
 ## Phase 4: Instrument
 
-Each probe must map to a specific prediction from Phase 3. **Change one variable at a time.**
+Each probe must map to a specific prediction from Phase 3. If two fixes fail on the same assumption, [test that assumption directly](recovery.md) before trying another. **Change one variable at a time.**
 
 Tool preference:
 
@@ -107,6 +107,8 @@ Tool preference:
 **Perf branch.** For performance regressions, logs are usually wrong. Instead: establish a baseline measurement (timing harness, `performance.now()`, profiler, query plan), then bisect. Measure first, fix second.
 
 ## Phase 5: Fix + regression test
+
+For diagnosis-only work return the repro, cause, evidence and proposed fix here. Preserve the user's edit limits during cleanup.
 
 Write the regression test **before the fix**, but only if there is a **correct seam** for it.
 

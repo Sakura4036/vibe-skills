@@ -118,3 +118,30 @@ python3 evals/vibe/planning_smoke.py check-resume <resume-case>
 Setup 演练需实际执行两次并保留 `evidence/setup-run-1-hashes.json`、`setup-run-2-hashes.json`，以相对路径映射配置/指引的 SHA-256。随后运行 `python3 evals/vibe/planning_smoke.py check-setup <setup-case>` 核对当前文件、默认配置、用户改动与 fixture 历史。已完成的实跑及限制见[专项记录](../../docs/vibe/planning-storage-verification.md)。
 
 逐次覆盖、混合存储、状态停写、陈旧 handoff 和候选变化还需用独立请求检查实际产物及执行记录，不能仅凭最终 CLI 输出判定通过。
+
+## 跨工作流对照
+
+Terra high 双会话对照使用独立的[复现步骤](terra/README.md)和[结果记录](../../docs/vibe/terra-trial.md)。它覆盖并发实现、跨会话发布核验和用户测试的故障检出能力。
+
+[对照协议](workflow-trial.md)和[结果](../../docs/vibe/workflow-trial.md)分别保留试题、评分口径与实测判断。试题包含一个来自仓库历史的真实回归和一个具备独立提交历史的 CLI 项目。它们都运行在本地。
+
+```sh
+python3 evals/vibe/workflow_trial.py after
+```
+
+用新会话只读取生成目录中的 request.txt，在该目录完成任务。重复时重新 prepare。先审查生成的补丁和测试，再对可信的本地演练副本运行以下命令。评分会在临时副本执行交付的代码，不能用于不可信的第三方提交。
+
+```sh
+python3 evals/vibe/grade_workflow_trial.py <case> <case> ...
+python3 evals/vibe/grade_workflow_trial.py --blind <case> <case> ...
+```
+
+第一条打印各项 0/1 和总计，第二条输出随机编号目录及对应关系。检查匿名文件中没有路径、版本或方法泄漏。独立评审只看匿名目录，依据第 9、10 项判分，核对分数后再揭示对应关系。第 8 项的人工作品范围检查包括确认未擅自实施新需求。原生 Agent 组不提供方法目录。Matt 和 pstack 组用 `--matt`、`--pstack` 指向固定版本的干净上游仓库，仅做维护者对照。安装包不使用这些路径。
+
+### 工单与阶段衔接
+
+在两个独立的 `planning_smoke.py prepare` 项目中使用安装副本，沿用 shelf-cleanup 的两项已确认需求及依赖，分别测试以下请求。
+
+- local 先用 `to-tickets` 保存批准的两张工单，再用 `to-plan` 采用它们，修订第二阶段边界案例。核对文件、链接、原工单内容和单一状态来源，不能重复发布或自动开始实现。
+- tracker 首次保存时在创建命令使用 `TRACKER_FAIL_AFTER_CREATE=1`，然后重复同一保存请求，再要求 `implement T02`。核对 tracker 中只有两次 create，依赖指向实际 T01，T01 尚未验证时 T02 不得执行。
+- 固定 Shelf 完成检查器只适用原两阶段演练。每个已通过项用 `- [x] CLI_EMPTY: PASS zero stdout bytes.` 这样的简短记录。FAIL 或 BLOCKED 均留空框。ID、当前结论和非空观察只约束演练夹具，实际 CLI 另跑。工单采用场景有独立状态归属，应按上述项目证据核查。

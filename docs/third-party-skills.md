@@ -53,6 +53,18 @@ Matt 和 pstack 的版本沿用早期实现记录的固定引用。早期实现�
 
 保存方式与进度扩展的后续验证见[专项记录](vibe/planning-storage-verification.md)，覆盖项目默认、逐次覆盖、唯一进度归属、执行及跨会话恢复。
 
+### 工作流整合
+
+本轮核对 Matt [`8497ce4`](https://github.com/mattpocock/skills/tree/8497ce434abe59d36dc159ef47d46b4f84912c4f/skills) 与 pstack [`c6a1d76`](https://github.com/cursor/plugins/tree/c6a1d764ee9eb0308ee099e17c04e566c76128b9/pstack/skills)。以下更新覆盖上表相应早期流程，仓库内原始安装快照保持不变。
+
+| 位置 | 方法与本包适配 |
+| --- | --- |
+| [自动选择流程](../skills/vibe/references/playbooks.md) | 以 Matt `ask-matt` 的开发主线、原型分支、故障入口和复盘为基础。吸收 pstack `poteto-mode` 按目标选流程、先固定重构行为、实测性能和从断点恢复的方法。小改动直接验证，执行范围由用户决定，不需要插件、特定模型、额外任务列表或自动发布。 |
+| [to-tickets](../skills/vibe/references/tickets.md) | 复用 Matt `engineering/to-tickets` 的上下文调查、先行重构、纵向切片、宽重构例外、阻塞关系、拆分确认、逐票保存和就绪判断。沿用项目模板、标签与本包存储约定，既能单独使用，也能采用已有 plan 的任务或供后续 plan 引用。已确认且要求保存的拆分直接写入。 |
+| [领域建模](../skills/vibe/references/domain-modeling.md) | Matt `domain-modeling`、`GLOSSARY-FORMAT.md`、`ADR-FORMAT.md` 与 `grill-with-docs`。保留多上下文、挑战歧义、场景反例、核对代码、释义与 ADR 选择标准，格式要点内联。借用 pstack `principle-model-the-domain` 将领域约束落实到唯一所有者。尊重只讨论与文档编辑边界。 |
+| [约束](../skills/vibe/references/constraints.md)、[恢复](../skills/vibe/references/recovery.md)与[验收](../skills/vibe/references/verification.md) | 将 Matt 诊断、公共接口与行为测试和 pstack `principle-attack-the-premise`、`principle-prove-it-works`、`principle-encode-lessons-in-structure`、`principle-build-the-lever` 结合。五层约束用于日常设计和历史纠错。两种交付终点共享有界修复，现有记录承载实际观察。独立审查、阶段放行、修复和发布权限分别判断。 |
+| [复盘](../skills/vibe/references/retro.md) | 从 Matt 的会话环境建议出发，把真实摩擦分别交给项目导航、验证维护、历史纠错或指令审计。按范围建议，下次以同一症状核实收益。 |
+
 ## vibe ask
 
 2026-12-09 从 vibe 安装包移除 `ask` 命令。以下保留原实现的来源记录。
