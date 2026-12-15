@@ -1,17 +1,6 @@
 # Vibe Skills
 
-我的个人 skill 集合。核心是 `$vibe` 编码工作流：用一个入口完成项目配置、需求讨论、实现、验证和代码审查。小改动直接做；复杂需求先确认 spec，需要分阶段验收或跨会话时再拆 plan。
-
-集合里另有独立安装的 `html-deck`。
-
-## 技能一览
-
-| 技能 | 用途 | 调用 |
-| --- | --- | --- |
-| `vibe` | 项目配置、需求澄清、spec / plan、实现、验证、review、PR 和文字整理。 | `$vibe` |
-| `html-deck` | 制作讲解型 HTML 幻灯片，带讲者备注、讲者视图和可试讲示例。 | `$html-deck` |
-
-下文以 `$vibe` 为主线；其余技能各有独立章节。
+这个仓库只维护一个编码技能 `$vibe`。从项目配置、需求讨论到实现、验证和代码审查，都从同一个入口开始。小改动直接做，复杂需求先确认 spec，需要分阶段验收或跨会话时再拆 plan。
 
 ## 安装
 
@@ -33,15 +22,13 @@ Claude Code，在会话中运行：
 /plugin install vibe-skills@vibe-skills
 ```
 
-插件方式安装仓库内的全部技能。
-
 ### npx skills
 
 ```sh
 npx skills add Sakura4036/vibe-skills --global --agent codex --skill vibe
 ```
 
-`--skill` 换成 `html-deck` 可单独安装。安装到 `~/.agents/skills/`；其他客户端替换 `--agent`，Windows PowerShell 无法运行 `npx` 时使用 `npx.cmd`。从本地克隆安装时，可直接指向技能目录，例如 `npx skills add ./skills/html-deck --agent codex`。
+全局安装到 `~/.agents/skills/`。其他客户端替换 `--agent`，Windows PowerShell 无法运行 `npx` 时使用 `npx.cmd`。从本地克隆安装到当前项目时运行 `npx skills add ./skills/vibe --agent codex`。
 
 ## vibe
 
@@ -196,20 +183,10 @@ $vibe implement 按 plan 执行到 PR：docs/vibe/features/2026-11-28-filter/00-
 
 [查看工作流对照结果与局限](docs/vibe/workflow-trial.md)
 
-## html-deck
-
-要为第一次接触主题的听众做分享或科普，可以单独使用 `$html-deck`。它生成可用方向键放映的 HTML 幻灯片，带讲者备注、讲者视图和一套可以试讲的 12 页示例。
-
-```sh
-npx skills add Sakura4036/vibe-skills --agent codex --skill html-deck
-```
-
-从本地克隆安装时运行 `npx skills add ./skills/html-deck --agent codex`。[制作流程与示例入口](skills/html-deck/SKILL.md)
-
 ## Reference
 
-设计参考 Matt Pocock 的工程 skills、Lauren Tan 的 pstack 和 Karpathy Guidelines。[第三方 Skills 来源与版本](docs/third-party-skills.md)按各 skill 记录来源仓库、完整 commit 和参考内容。
+设计参考 Matt Pocock 的工程 skills、Lauren Tan 的 pstack 和 Karpathy Guidelines。[第三方 Skills 来源与版本](docs/third-party-skills.md)记录来源仓库、完整 commit 和参考内容。
 
 独有能力直接复用来源技能；相同或相近能力以 Matt 为基础，按需补充 pstack 的方法。涉及本地 plan、共享工作区、阶段验收和交付授权时，以本项目已确认的 vibe 工作流为准。[来源与采用记录](docs/third-party-skills.md#vibe)说明来源选择和必要适配，仓库以 [MIT](LICENSE) 授权。
 
-`skills/` 下每个技能目录都是完整安装单元，运行时无需安装这些参考仓库。目标项目提供自己的代码、测试工具、凭据和环境。
+`skills/vibe/` 是完整安装单元，运行时无需安装这些参考仓库。目标项目提供自己的代码、测试工具、凭据和环境。

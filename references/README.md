@@ -1,6 +1,6 @@
 # 第三方 skills 参考资料
 
-本目录保存 14 个第三方项目经 `npx skills add` 安装后的技能内容，供学习和对照阅读。版本固定到下表所列的完整 commit；更新日期为 2026-11-30，原有 10 个项目的固定版本保持不变。
+本目录保存 13 个第三方项目经 `npx skills add` 安装后的技能内容，供学习和对照阅读。版本固定到下表所列的完整 commit；更新日期为 2026-11-30，原有 10 个项目的固定版本保持不变。
 
 使用 [skills CLI](https://github.com/vercel-labs/skills) `1.9.1`，在独立的临时项目中以 `--skill '*' --agent codex --copy --yes` 安装，将生成的 `.agents/skills/` 内容按来源保存到下面各目录。技能自带的 references、示例、脚本和资源随安装结果保留。项目安装记录 `skills-lock.json` 和 Git 历史留在临时项目中。
 
@@ -17,7 +17,6 @@
 | [impeccable/](impeccable/) | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | [`2fc5e1459efbbf06d92c7306517c286bf12490cf`](https://github.com/pbakaus/impeccable/tree/2fc5e1459efbbf06d92c7306517c286bf12490cf) | 1 | 69 |
 | [refactoring-ui-skill/](refactoring-ui-skill/) | [edisonmbli/refactoring-ui-skill](https://github.com/edisonmbli/refactoring-ui-skill) | [`6a699669ce391c7901ca74a9935bc3641eceb496`](https://github.com/edisonmbli/refactoring-ui-skill/tree/6a699669ce391c7901ca74a9935bc3641eceb496) | 1 | 26 |
 | [archify/](archify/) | [tt-a1i/archify](https://github.com/tt-a1i/archify) | [`b42e7d7fd769f47159b5894609b25201b4ce6064`](https://github.com/tt-a1i/archify/tree/b42e7d7fd769f47159b5894609b25201b4ce6064) | 2 | 605 |
-| [html-ppt-skill/](html-ppt-skill/) | [lewislulu/html-ppt-skill](https://github.com/lewislulu/html-ppt-skill) | [`fd1629067909ff55b36b905476de4e5f26062a1f`](https://github.com/lewislulu/html-ppt-skill/tree/fd1629067909ff55b36b905476de4e5f26062a1f) | 1 | 239 |
 | [devdroid/](devdroid/) | [inbarajaldrin/devdroid](https://github.com/inbarajaldrin/devdroid) | [`26a97560d68e98df5650bd28ac343c9c9ea4bb63`](https://github.com/inbarajaldrin/devdroid/tree/26a97560d68e98df5650bd28ac343c9c9ea4bb63) | 1 | 18 |
 | [oh-my-codex/](oh-my-codex/) | [Yeachan-Heo/oh-my-codex](https://github.com/Yeachan-Heo/oh-my-codex) | [`e3d08fe5572c26eb059ca45a42514052ebec2de5`](https://github.com/Yeachan-Heo/oh-my-codex/tree/e3d08fe5572c26eb059ca45a42514052ebec2de5) | 1 | 1 |
 | [skill-issue/](skill-issue/) | [hunvreus/skill-issue](https://github.com/hunvreus/skill-issue) | [`5d02207741cc3bb801298815ad6747f990b032fa`](https://github.com/hunvreus/skill-issue/tree/5d02207741cc3bb801298815ad6747f990b032fa) | 1 | 2 |
@@ -155,10 +154,6 @@ pstack 限定为 `pstack/`；Humanlayer 限定为 `plugins/show-me/`。devdroid 
 
 - [archify](archify/archify/SKILL.md)
 - [archify-pr](archify/archify-pr/SKILL.md)
-
-### html-ppt-skill
-
-- [html-ppt](html-ppt-skill/html-ppt/SKILL.md)
 
 ### humanlayer-show-me
 

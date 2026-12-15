@@ -1,6 +1,6 @@
 # Maintaining vibe-skills
 
-This repository is a personal skill collection. `skills/vibe/` is the core coding workflow. Every other directory under `skills/` installs independently. Vibe must not depend on them at runtime.
+This repository maintains a single coding skill, `skills/vibe/`. Keep unrelated skills in separate repositories. Vibe must run independently.
 
 Implement or adapt every `$vibe` workflow in `skills/vibe/` with any required attribution. Installing that directory alone must give a fresh agent all required instructions, examples and helpers. Keep external skill repositories, global companion installs and plugin discovery out of command execution and project setup.
 

@@ -1,7 +1,7 @@
 {
   "name": "vibe-skills",
-  "version": "0.3.0",
-  "description": "Sakura4036's personal skill collection includes the vibe coding workflow (setup, planning, implementation, verification, review, and PR) and html-deck for teaching slides.",
+  "version": "0.4.0",
+  "description": "Vibe coding workflow for project setup, planning, implementation, verification, review and pull requests.",
   "license": "MIT",
   "author": {
     "name": "Sakura4036"

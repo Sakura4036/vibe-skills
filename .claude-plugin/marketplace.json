@@ -1,6 +1,6 @@
 {
   "name": "vibe-skills",
-  "metadata": { "description": "Install Sakura4036's personal skill collection: vibe and html-deck." },
+  "metadata": { "description": "Vibe coding workflow for project setup, planning, implementation, verification, review and pull requests." },
   "owner": {
     "name": "Sakura4036"
   },
@@ -8,7 +8,7 @@
     {
       "name": "vibe-skills",
       "source": "./",
-      "description": "Sakura4036's personal skill collection includes the vibe coding workflow (setup, planning, implementation, verification, review, and PR) and html-deck for teaching slides."
+      "description": "Vibe coding workflow for project setup, planning, implementation, verification, review and pull requests."
     }
   ]
 }

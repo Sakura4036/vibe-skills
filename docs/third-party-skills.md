@@ -1,6 +1,6 @@
 # 第三方 Skills 来源与版本
 
-本页按 `skills/` 中的安装单元记录第三方来源。链接固定到完整 commit，便于回查原文；登记日期为 2026 年 11 月 28 日。安装和执行时无需这些仓库，也不会自动同步上游。本地归档副本见[参考资料索引](../references/README.md)。
+本页记录 `skills/vibe/` 的第三方来源。链接固定到完整 commit，便于回查原文；登记日期为 2026 年 11 月 28 日。安装和执行时无需这些仓库，也不会自动同步上游。本地归档副本见[参考资料索引](../references/README.md)。
 
 ## vibe
 
@@ -79,12 +79,6 @@ Matt 和 pstack 的版本沿用早期实现记录的固定引用。早期实现�
 | [trailofbits/skills](https://github.com/trailofbits/skills/tree/149d7b21f4067765b82e67029730b42d228ef4b4) · `149d7b21f4067765b82e67029730b42d228ef4b4` | `plugins/second-opinion/skills/second-opinion`，归档 `references/trailofbits-skills/second-opinion/` | 仅调查比较，未采用文本、schema 或实现；调用方向与会话要求不同。上游技能采用 CC-BY-SA-4.0。 |
 
 本地 Matt、pstack 的已有技能不覆盖跨 CLI 委派，因此不作为底座。Codex 后端按 OpenAI 官方接口适配为 exec / JSONL / 显式 resume 并逐轮核对 sandbox；Claude Code 后端使用 `--safe-mode --restricted` 和按回合限定的工具。[设计约定](vibe/ask/design.md) · [Claude Code 接口调查](vibe/ask/claude-research.md) · [Codex 接口调查](vibe/ask/codex-research.md)
-
-## html-deck
-
-`skills/html-deck/` 的模板和页面规则来自本地 `ai-sharing` 项目的 V7，核对版本为 `747ec3fcb6d80901348e960cb49cc57ff23d6abd`。`AGENTS.md` 与 `decks/v7/redesign/` 记录逐页修改后的版式、节奏、编辑器和讲者备注；安装包把原始示例材料换成了独立的浏览器示例。[规则](../skills/html-deck/references/rules.md) · [示例页面](../skills/html-deck/assets/template/_parts/10-demo.html)
-
-静态 HTML、键盘放映与讲者视图的设计参考 [lewislulu/html-ppt-skill](https://github.com/lewislulu/html-ppt-skill/blob/fd1629067909ff55b36b905476de4e5f26062a1f/SKILL.md) 的快照 `fd1629067909ff55b36b905476de4e5f26062a1f`。生成、运行和审查所需文件均随包提供。
 
 ## 许可与维护
 
