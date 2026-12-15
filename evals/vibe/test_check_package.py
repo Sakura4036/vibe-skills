@@ -43,6 +43,7 @@ class PackageTests(unittest.TestCase):
 
     def test_documented_commands_match_installed_routes(self):
         shutil.copytree(ROOT / "skills/vibe", self.package, dirs_exist_ok=True)
+        self.run_check()
         documented = re.findall(r"^\|\s*`\$vibe ([a-z-]+)`\s*\|", (ROOT / "README.md").read_text(), re.M)
         routes = re.findall(r"^\|\s*`([a-z-]+)`\s*\|(.+)$", self.entry.read_text(), re.M)
         self.assertTrue(documented)
@@ -50,7 +51,7 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(len(routes), len(dict(routes)))
         for name, action in routes:
             if name != "auto":
-                self.assertIn("](references/", action, name)
+                self.assertRegex(action, r"\]\((?:references/|#)[^)]+\)", name)
 
     def test_alternate_path_and_disconnected_cycle(self):
         self.entry.write_text("[one](one.md) [two](two.md)")
