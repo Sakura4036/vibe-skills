@@ -4,6 +4,8 @@
 - `$vibe no-prose eval` runs the [blinded comparison](no-prose-eval.md) in isolation or reviews supplied evidence, leaving the target untouched.
 - `$vibe no-prose` edits in scope. Use code as the source of truth for current behavior. Keep prose only where it changes a decision the project cannot express directly.
 
+With [delegation](../SKILL.md#delegation), assign inventory and source checks by directory or consumer, including root instructions. Reconcile shared rules and nested overrides before assigning each file to a worker for edits. Have workers recheck cross-file references and report byte counts for the lead to aggregate. Keep audit read-only and evaluation contexts isolated.
+
 ## Inventory
 
 Default to the repository root. Inventory agent-facing text in scope. Follow root and nested instructions, imports, overrides, skills, editor rules, architecture and spec docs. Limit the inventory to the named subset when given. Trace its callers and authorities where reading is allowed, flag gaps otherwise. Distinguish the installed tool running the audit from the target's own skills. List paths, bytes, consumers and loading conditions. Separate automatic injection, on-demand access and unknown exposure. Mark human records, third-party snapshots and generated files separately.

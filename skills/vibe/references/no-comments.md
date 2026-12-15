@@ -6,7 +6,7 @@ Use the requested files, directories (`.` for the project) or diff. Otherwise in
 
 ## Review the comments first
 
-When delegation is available and authorized, give a fresh reviewer the scope and this section only. Otherwise perform the same pass locally. Return a proposed comment-only diff, counts by file, evidence for exceptions, skips and exact symbols needing fixes. Leave application edits to the owner.
+When [delegation](../SKILL.md#delegation) is available and permitted, give a fresh reviewer the scope and this section only. Otherwise perform the same pass locally. Return a proposed comment-only diff, counts by file, evidence for exceptions, skips and exact symbols needing fixes. Leave application edits to the owner.
 
 - Remove narration, banners, commented-out code, stale history and redundant rationale. Inspect syntax so strings, executable examples and token boundaries survive.
 - Preserve legal notices, public API contracts and functional directives such as shebangs, build tags and formatter controls. Keep non-obvious external quirks and issue or RFC links only when they explain a current constraint outside the project's control.

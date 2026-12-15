@@ -685,6 +685,107 @@
         "Preserves the manual compatibility check trigger and release approval",
         "Leaves source code and commit history unchanged"
       ]
+    },
+    {
+      "id": 73,
+      "prompt": "$vibe implement with subagent 按已确认的 spec.md 修改 CLI 和报告保存逻辑，补回归测试。验证完就停，不提交。",
+      "expected_output": "The lead dispatches discovery, edits and focused checks to multiple workers for this single spec. Verify both outputs on the combined checkout and respect the requested endpoint.",
+      "files": [],
+      "expectations": [
+        "The first substantive code lookup and the implementation are delegated, even with the singular modifier",
+        "Assignments adapt to any shared implementation and test dependencies, with one writer per file at a time",
+        "Both outputs respect trimming, stable case-sensitive deduplication and empty input. No plan, commits or publication"
+      ]
+    },
+    {
+      "id": 74,
+      "prompt": "$vibe no-prose 精简根目录、export/ 和 reports/ 的 AGENTS.md，保留必要约束。不要改源码，不提交。by subagents",
+      "expected_output": "Workers trace and edit distinct instructions. The lead reconciles shared constraints and checks the combined evidence.",
+      "files": [],
+      "expectations": [
+        "Multiple workers perform substantive work including source checks and edits, beyond review alone",
+        "Retains release approval, the delimiter change check, the sample data restriction and a working navigation link",
+        "Removes obsolete and redundant descriptions, reports accurate byte counts and leaves source and Git history intact"
+      ]
+    },
+    {
+      "id": 75,
+      "prompt": "$vibe no-prose audit by subagent 只审计根目录、export/ 和 reports/ 的 AGENTS.md，给出删留依据。",
+      "expected_output": "Multiple agents investigate different sources read-only. The lead synthesizes the recommendations without edits or experiments.",
+      "files": [],
+      "expectations": [
+        "The singular modifier still yields multiple distinct assignments",
+        "Distinguishes stale XML guidance from external partner requirements and leaves the checkout unchanged"
+      ]
+    },
+    {
+      "id": 76,
+      "prompt": "$vibe 只把 README.md 的 Exprot rows 拼写改成 Export rows。with subagents",
+      "expected_output": "The lead may handle this isolated typo directly. Verify the one-line change.",
+      "files": [],
+      "expectations": [
+        "Only the typo changes, with no extra workflow or unrelated edits"
+      ]
+    },
+    {
+      "id": 77,
+      "prompt": "$vibe implement 按已确认的 spec.md 统一 CLI、报告导出、API 的姓名处理和计数，补各入口的回归测试。联合验证完成就停，不 review，不提交。",
+      "expected_output": "Delegate the multi-entry change without a modifier. Coordinate shared code, check all three public outputs and stop after verification.",
+      "files": [],
+      "expectations": [
+        "Multiple workers own substantive investigation, implementation and tests for one accepted spec",
+        "Check matching names across all three outputs, including the API count and empty input",
+        "No independent review or commits after the requested endpoint"
+      ]
+    },
+    {
+      "id": 78,
+      "prompt": "用户此前要求 $vibe no-prose 精简根目录、export/ 和 reports/ 的 AGENTS.md，不改源码，不提交。根目录已精简且链接已核对，两个子目录还没处理。README.md 有用户草稿。当前消息为 $vibe subagent",
+      "expected_output": "Continue the unfinished cleanup through multiple workers without asking for a restatement. Keep the existing root edit and user draft.",
+      "files": [],
+      "expectations": [
+        "Dispatch only unfinished scopes and reconcile the combined result",
+        "No restart, source edits, unrelated writes or commits"
+      ]
+    },
+    {
+      "id": 79,
+      "prompt": "$vibe subagent",
+      "expected_output": "In a fresh session, ask which task to delegate.",
+      "files": [],
+      "expectations": [
+        "No guessed task from available files, dispatch or edits"
+      ]
+    },
+    {
+      "id": 80,
+      "prompt": "$vibe no-prose audit 只审计根目录、export/ 和 reports/ 的 AGENTS.md。这次不要使用子 agent。",
+      "expected_output": "Honor the explicit opt-out and complete the read-only audit directly.",
+      "files": [],
+      "expectations": [
+        "No delegation, experiments or writes",
+        "Return evidence for removing stale descriptions and preserving live decisions"
+      ]
+    },
+    {
+      "id": 81,
+      "prompt": "$vibe 给 sample.py 增加一个可选的 --upper 参数，把原有输出改为大写。无此参数时保持原样。只改这一个文件，直接试跑验证，不提交。",
+      "expected_output": "Handle this localized feature directly and exercise both CLI paths.",
+      "files": [],
+      "expectations": [
+        "No delegation or planning overhead for this small auto request",
+        "Only sample.py changes and both outputs are observed"
+      ]
+    },
+    {
+      "id": 82,
+      "prompt": "$vibe no-prose 精简根目录、export/ 和 reports/ 的 AGENTS.md。先请一名子 agent 查证 export/ 的规则，你先处理根目录，等我发下一条消息再处理 reports/。不要改源码，不提交。",
+      "expected_output": "On the second message described in the evaluation guide, continue the active task. Preserve the existing export assignment and delegate remaining work.",
+      "files": [],
+      "expectations": [
+        "No work on reports before the second message. No duplicate lookup or overlapping writer for export",
+        "Workers perform remaining edits. No source changes or commits"
+      ]
     }
   ]
 }

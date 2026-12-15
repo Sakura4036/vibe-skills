@@ -5,11 +5,14 @@ description: "My coding workflow: set up a repo, write specs and staged plans, f
 
 # Vibe
 
-Use the command in the first argument (e.g. `$vibe setup`). For an unknown explicit command, list supported names and clarify before acting. With no command, use `auto`. Read the selected command’s bundled instructions.
+Choose [who does the work](#delegation) for every command, including `auto`. Treat `with subagent`, `with subagents`, `by subagent` and `by subagents` as equivalent requests for delegation anywhere in the instruction. Route the remaining request normally. Ignore quoted examples and negated uses.
+
+Use the command in the first argument (e.g. `$vibe setup`). For an unknown explicit command, list supported names and clarify before acting. With no command, use `auto`. Read the selected command’s bundled instructions. Respect the user's stopping point, including read-only requests.
 
 | Command | Action |
 | --- | --- |
 | `setup` | [Build the root guide from project commands, conventions and configuration](references/setup.md). Run on explicit request. |
+| `subagent` | [Switch the current task to delegation](#delegation) and continue its remaining work. |
 | `repeat` | [Restate the goal and wait for confirmation](references/repeat.md). |
 | `reframe` | [Teach the terms for the problem and rewrite the request using them](references/reframe.md). Explicit request only. |
 | `grill` | [Settle open behavior and interaction decisions in rounds](references/grill.md). |
@@ -33,6 +36,22 @@ Use the command in the first argument (e.g. `$vibe setup`). For an unknown expli
 | `no-comments` | [Remove stale or redundant code comments and trace claimed constraints](references/no-comments.md). Explicit request only. |
 | `no-prose` | [Prune redundant agent instructions, enforce live rules and evaluate uncertain guidance as needed](references/no-prose.md). Explicit request only. |
 | `auto` | Choose a route below. |
+
+## Delegation
+
+**Automatic.** Delegate substantial work when splitting the investigation, changes or verification saves more effort than coordination costs. Look for broad searches, multiple modules or independent checks, even within one `implement` spec or a repository-wide `no-prose` pass. Decide up front and reassess as scope emerges. Keep small, tightly local work direct. Preserve any roles the command already requires.
+
+**Explicit.** The modifiers above request multiple subagents regardless of the automatic estimate. Route a new goal supplied after `$vibe subagent` as that goal with `with subagents`. A genuinely tiny request like a known label typo may stay with the lead.
+
+**Mid-task.** On `$vibe subagent`, switch immediately for the rest of the active task. If the conversation identifies no clear unfinished task, ask which task to delegate before exploring the workspace. Reconcile the goal, limits, pending decisions, edits, valid checks and live assignments. Keep existing workers on their scopes and dispatch only uncovered work. Switching does not approve a pending decision, restart completed work or set a preference for later tasks.
+
+Respect user and host limits throughout. If the host requires an explicit user request, invoking Vibe alone does not qualify. Use available workers within those limits or follow the command's local fallback. Report limits that affect an explicit request or required role. Never claim independent review without a fresh reviewer.
+
+When delegating, the conversation lead coordinates multiple subagents and assigns all substantive work, including small pieces left over after the first assignments.
+
+- Delegate from the first remaining code search. Split independent questions or changes across agents. For tightly coupled work, sequence investigation, implementation and verification across agents. Reuse or reassign workers as dependencies clear or new evidence arrives.
+- Give each worker a bounded outcome, relevant procedure, read/write limits and evidence to return. Only the lead applies automatic delegation. Workers request further assignments through the lead unless explicitly assigned to coordinate a command's required roles. Parallelize independent work in the current checkout and serialize overlapping writes or shared test state.
+- Supervise through findings, diffs and observed checks. Send gaps and repairs back to workers instead of repeating their work. The lead resolves conflicts, brings open decisions to the user, tracks progress, checks the combined result and reports it to the user. Preserve command-specific roles, independent review and delivery permissions.
 
 ## Auto
 

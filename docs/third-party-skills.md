@@ -19,6 +19,7 @@ Matt 和 pstack 的版本沿用早期实现记录的固定引用。早期实现�
 
 | 命令或内部流程 | 基础来源 | 保留的方法、补充与必要适配 |
 | --- | --- | --- |
+| [多代理派工](../skills/vibe/SKILL.md#delegation) | 来自用户的执行偏好，沿用 vibe 的共享工作区和验收规则。各命令按工作量和可拆分程度自动判断，也可用 `with subagent(s)`、`by subagent(s)` 明确指定，或用 `$vibe subagent` 中途切换。未引入新上游。 |
 | `setup` | Matt `setup-matt-pocock-skills` | 从仓库发现配置，保留既有指引、术语和 ADR。适配为短根指引与项目默认保存方式；外部 tracker 配置按请求执行。保留本包的项目命令与验证入口发现。 |
 | `repeat` | pstack `in-your-own-words`，独有 | 复用原文复述要求；补充 vibe 的约束、成功示例和等待确认。 |
 | [reframe](../skills/vibe/references/reframe.md) | pstack [reframe](https://github.com/cursor/plugins/blob/b7b93c36be9bcc36a74db438e0fd385d660bc559/pstack/skills/reframe/SKILL.md)，独有 | 保留显式调用、原始材料辨析、按实现影响排序的 8–12 个术语、逐条核验出处、2–3 个相邻领域的类比与局限、遗漏和重写。适配为默认在对话中交付，分开已知约束与待定问题，来源不足时说明缺口。 |

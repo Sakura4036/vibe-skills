@@ -56,11 +56,32 @@ $vibe 修复重试后旧响应覆盖已完成状态的问题，先别提交。
 
 下文用 Codex 的 `$vibe` 举例。Claude Code 插件使用 `/vibe-skills:vibe`；通过 `npx skills` 安装到 Claude Code 时使用 `/vibe`。
 
-之后直接描述任务，或指定下表中的命令。
+### 让主 agent 负责派工和验收
+
+所有命令都会判断是否适合派工。比如 `implement` 的一份 spec 涉及多个模块，或 `no-prose` 需要分头核查多个目录，主 agent 会在分工收益大于协调成本时自动安排多个子 agent。开始后发现范围变大，也会重新判断。局部小改动通常直接完成。
+
+想明确指定时，在请求里加上 `with subagent`、`with subagents`、`by subagent` 或 `by subagents`。四种写法效果相同，单数也表示安排多个子 agent。
+
+```text
+$vibe implement 按 spec.md 实现导出功能，补回归测试，不提交。with subagents
+$vibe no-prose by subagent 精简根目录和各模块的 AGENTS.md，保留审批要求。
+$vibe no-prose audit 只列出可以删除的内容和依据。by subagents
+```
+
+已经在做的任务，直接发 `$vibe subagent` 即可切换。主 agent 沿用已有改动、有效的验证结果和正在进行的分工，把剩余工作派出去。当前任务不明确时才询问。切换只对本次任务生效。也可以直接写 `$vibe subagent 按 spec.md 实现导出` 来指定新目标。
+
+自动派工受客户端权限限制。若客户端要求用户明确授权，请使用上述修饰词或 `$vibe subagent`。客户端不支持子 agent 时，沿用各命令的本地处理方式，缺少独立审查者时会注明。
+
+主 agent 负责调整分工、检查证据、安排返修和验收。子 agent 可并行查不同调用链、改不同文件，涉及同一文件的修改依次进行。只读、提交和发布限制照旧。
+
+### 命令
+
+需要控制某一步时可以直接指定命令。
 
 | 命令 | 用途 |
 | --- | --- |
 | `$vibe setup` | 从项目代码、配置和 CI 提取命令与约定，补齐项目指引及默认保存方式。 |
+| `$vibe subagent` | 将当前任务剩余工作交给多个子 agent，主 agent 负责监督和验收。 |
 | `$vibe repeat` | 复述目标、约束和成功示例，等你确认。 |
 | `$vibe reframe` | 从原始描述和代码中辨别问题，用有出处的专业术语和相邻领域的经验重写需求。仅显式调用。 |
 | `$vibe grill` | 结合代码逐项讨论需求中的未决问题。 |
