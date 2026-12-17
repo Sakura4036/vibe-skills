@@ -29,9 +29,9 @@ Matt 和 pstack 的版本沿用早期实现记录的固定引用。早期实现�
 | `to-plan` | Matt `to-tickets` | 保留 dependency graph、行为切片、宽重构例外及本地 / tracker 载体。适配分阶段验收、预计文件、项目默认与单次覆盖；初始化唯一权威的任务、阶段验收和 review 进度。 |
 | `tdd` | Matt `tdd` 及 `tests.md`、`mocking.md` | 保留公共 seam 定义、interface 形状存疑时引用 `codebase-design` 词汇（改为转到 `architect`）、red/green、逐个行为、反例和外部边界替身。已有确认不重问；从 pstack 验证原则补充持久化独立读回，避免把存储补证一概视为反模式。测试规模服从项目规则。 |
 | 单项 `implement` | Matt `implement` | 保留任务定位、约定 seam、定向测试、类型检查及完成后 review。适配为按实际风险使用 TDD、按授权提交和运行完整套件。 |
-| 整份 plan / 执行到 PR | Matt `implement-spec` 的依赖调度为参考，vibe 工作流为执行规则 | 当前工作区、写集冲突串行、阶段放行、独立 review、候选 SHA、PR 回读、当前 CI 与恢复。覆盖 Matt 默认每票 worktree、merger 和提前 draft PR 的流程。 |
+| 整份 plan / 执行到 PR | Matt `implement-spec` 的依赖调度为参考，vibe 工作流为执行规则 | 当前工作区、写集冲突串行、阶段放行、独立 review、候选 SHA、PR 回读、当前 CI 与恢复。覆盖 Matt 默认每票 worktree、merger 和提前 draft PR 的流程。高风险模块可提前交叉检查，最终审查保留独立性。合并须明确授权并复核候选版本和门禁，合并后按授权核对工单。 |
 | `review` | Matt `code-review` | 恢复 Standards / Spec 独立子 agent、完整 smell baseline 和分轴结论。适配本地 spec、plan 比较点及未提交文件；补充调用链、影响范围、具体触发条件和 pstack 式真实入口复验。 |
-| `pr` | Matt `pr` | 保留 Summary / Evidence / Merge Danger 和可视化选择，保留 Dex Horthy / Humanlayer 原署名。优先遵循项目模板，并接入 vibe 的交付授权、候选 SHA 与当前 CI。 |
+| `pr` | Matt `pr` | 保留 Summary / Evidence / Merge Danger 和可视化选择，保留 Dex Horthy / Humanlayer 原署名。优先遵循项目模板，并接入 vibe 的交付授权、候选 SHA、当前 CI 及合并前后核对。 |
 | `create-verification` | pstack `create-verification-skill`，独有 | 复用完整发现、launch、doctor、drive、evidence、cleanup、feature map 和实跑交付要求；随包带原示例。适配 Codex/Claude 项目路径，保留本包 L1–L4 与关键断言故障对照。 |
 | `maintain-verification` | pstack `maintain-verification-skill`，独有 | 保留源码检查、协调者串行 live pass、三项清理/证据约束、产品回归与脚本漂移区分。适配按请求限定范围、无子 agent 时直接读源码、仅按授权发 PR；受阻仍为 BLOCKED。 |
 | `unslop` | pstack `unslop`，独有 | 保留原文规则及稳定编号；补充事实、术语、引用和代码原文保护。 |

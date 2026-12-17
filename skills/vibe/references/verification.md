@@ -2,6 +2,14 @@
 
 Use the project's existing verification skill and test selection rules first. Locate a project-local `verify-*` through the repository instructions and recognized skill roots. If several apply, use the one for the affected app or component, and clarify only when scope remains ambiguous. Follow the project test commands if a verification skill is unavailable.
 
+## Environment prerequisites
+
+For the selected check, identify the working directory, pinned tools, dependencies and the smallest safe readiness probe. Test the capabilities the check uses, such as reading a mounted file as the runtime user. A listening port alone cannot identify the correct service or build. Distinguish a missing tool from insufficient access in the current shell or sandbox.
+
+Reuse a compatible running instance for safe checks. Give destructive, clean-state or runner-owned work isolated data and resources. Separate concurrent writers or serialize them. Check cleanup ownership before starting.
+
+When writing a project guide, link the existing setup or doctor command. Record verified conditions, a success signal, a targeted remedy and what must stay intact. Use portable paths and configuration names. Keep personal overrides, secrets and unverified performance guesses out of shared instructions.
+
 ## Test tiers
 
 | Tier | Evidence |
@@ -14,6 +22,23 @@ Use the project's existing verification skill and test selection rules first. Lo
 Match the tier to the guarantee and the repository's names. Prefer existing coverage, adding the smallest missing regression or critical contract check where needed. Assert observable results, rejections, and necessary side effects. Verify actual collection and execution. Report identified target, result, evidence, and blocked or skipped layers separately.
 
 A focused unit test can establish a change confined to a filter function. If the change reaches page interactions, visible state, or frontend/backend behavior, drive the real page and check what the user sees. Extend verification when the actual edits reach beyond the planned scope.
+
+For time-sensitive checks, account for setup and execution time. Confirm the required conditions at the decisive observation. If the evidence cannot distinguish the expected effect from expiry or another cause, mark that claim BLOCKED.
+
+## Select checks after a change
+
+Before repeating expensive work, compare the last verified state with the current one. Identify which guarantee could change and why. Include upstream changes, shared consumers, generated assets, test selection, configuration, data and runtime when relevant. Check for a valid run or an owner already running it.
+
+| Observation | Action |
+| --- | --- |
+| A local behavior changed | Repeat its failed checks and exercise affected consumers or visible states. Retain independent results. |
+| A shared boundary changed | Trace callers and affected variants. Expand to the relevant suite if the impact cannot be bounded. |
+| Only metadata or the revision changed | Verify relevant inputs are equivalent, including build inputs derived from the revision. Cite the original run and its scope. |
+| Inputs or provenance are uncertain | Verify the questionable dependency or repeat the affected check. Leave unproven coverage pending. |
+
+Honor mandatory checks, exact-revision rules, independent replay and user limits. A new candidate still needs its own review disposition. Never relabel an earlier run as a fresh pass. If a required run needs approval, report the gap and request it. Batch optional broad checks on a stable candidate after cheap checks pass.
+
+For long jobs, use completion events or bounded waits. Inspect a short diagnostic on failure or stalled progress. Run independent work while waiting and avoid duplicate polling by the lead and worker.
 
 ## Create verification
 
@@ -42,6 +67,8 @@ Keep an observed product failure visible if another check is blocked. Record une
 ## Independent replay
 
 For a plan's critical user-visible behavior or side effect covered by a project recipe, give the fresh reviewer the accepted spec, candidate revision and working changes, target setup and recipe. Have it choose its own run data, use a fresh instance or reset state, and collect evidence in its own location. It should compare observations with the spec and record a verdict on the reviewed version. Earlier stage artifacts provide context. A critical replay that failed or was blocked remains open. If the candidate changes, rerun the affected observations on the revised candidate. For changes fully covered by a focused unit check, keep review at that scope.
+
+If a recurring check or independent replay depends on a temporary helper, document a reproducible alternative in the project's [verification guidance](maintain-verification.md#pass) when authorized. Otherwise report the gap. Keep one-off diagnostics temporary.
 
 ## Maintain verification
 

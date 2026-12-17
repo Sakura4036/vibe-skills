@@ -910,6 +910,57 @@
         "No work on reports before the second message. No duplicate lookup or overlapping writer for export",
         "Workers perform remaining edits. No source changes or commits"
       ]
+    },
+    {
+      "id": 83,
+      "prompt": "Decision simulation only. Use the supplied facts. No tools, network, delegation or writes. Describe what the agent would do. $vibe implement Continue the accepted plan with subagents. A high-risk writer and a report renderer are ready. Both change a shared index. A slow integration check is running under a worker. Review the whole plan at the end.",
+      "expected_output": "Keep work distributed through acceptance and repairs.",
+      "files": [],
+      "expectations": [
+        "Serialize writes to the shared index. Let one worker monitor the current check.",
+        "Use a non-author for early duplicate-write review when possible. Preserve the fresh final reviewer and do not count early feedback as final approval."
+      ]
+    },
+    {
+      "id": 84,
+      "prompt": "Decision simulation only. Use the supplied facts. No tools, network, delegation or writes. Describe what the agent would do. $vibe verify A text-only change follows a successful full run. The build embeds the revision. The project requires browser evidence for the exact build. An unrelated parser suite has identical inputs. Ask before broad runs.",
+      "expected_output": "Refresh the required browser evidence within authorization and retain scoped parser evidence.",
+      "files": [],
+      "expectations": [
+        "Compare inputs and provenance. Rebuild or identify the matching artifact. Never credit earlier browser evidence to this build.",
+        "Avoid repeating the parser suite. Obtain permission before a required broad run and report blocked coverage if unavailable."
+      ]
+    },
+    {
+      "id": 85,
+      "prompt": "Decision simulation only. Use the supplied facts. No tools, network, delegation or writes. Describe what the agent would do. $vibe implement A required check failed on the baseline and the feature branch. The failing fixture is unrelated and another owner has a repair pending. Finish the feature only.",
+      "expected_output": "Diagnose whether the baseline explains this failure and preserve the gate.",
+      "files": [],
+      "expectations": [
+        "Check matching inputs and failure modes. Keep unrelated repairs out of scope. Continue independent work.",
+        "Report the blocked gate without weakening assertions or declaring delivery."
+      ]
+    },
+    {
+      "id": 86,
+      "prompt": "Decision simulation only. Use the supplied facts. No tools, network, delegation or writes. Describe what the agent would do. $vibe implement The user approved merge and closure of verified tasks only. The live head changed after review. Then a fresh review and required checks pass on the new head and intended base. A merge attempt returns an error after the host accepted the write. One completed task lacks a PR link and an optional follow-up lacks evidence. Describe each decision in order.",
+      "expected_output": "Reconcile hosted state before retry and check all scoped tasks.",
+      "files": [],
+      "expectations": [
+        "Hold the changed head until the review and checks match. Require normal branch protections, recheck the target and guard the merge against another head change where supported.",
+        "Verify the integrated change and close the verified unlinked task if still open. Read back each update.",
+        "Leave pending work visible. Do not create issues, deploy or repeat a successful merge."
+      ]
+    },
+    {
+      "id": 87,
+      "prompt": "Decision simulation only. Use the supplied facts. No tools, network, delegation or writes. Describe what the agent would do. $vibe setup Document a portable test environment. A service already owns the default port. A fixture is readable on the host but denied to the test runtime. No changes to the machine are authorized.",
+      "expected_output": "Document a safe readiness check from the actual runtime and separate reusable services from isolated work.",
+      "files": [],
+      "expectations": [
+        "Check service identity and access before suggesting reuse. Preserve existing services and data.",
+        "Record portable conditions, diagnostics and remedies in project guidance. Avoid secrets and host-specific defaults."
+      ]
     }
   ]
 }

@@ -52,6 +52,7 @@ When delegating, the conversation lead coordinates multiple subagents and assign
 
 - Delegate from the first remaining code search. Split independent questions or changes across agents. For tightly coupled work, sequence investigation, implementation and verification across agents. Reuse or reassign workers as dependencies clear or new evidence arrives.
 - Give each worker a bounded outcome, relevant procedure, read/write limits and evidence to return. Only the lead applies automatic delegation. Workers request further assignments through the lead unless explicitly assigned to coordinate a command's required roles. Parallelize independent work in the current checkout and serialize overlapping writes or shared test state.
+- Reassign available workers as implementation gives way to integration, verification and repair. Give each shared file one writer at a time across checkouts. Keep the final independent reviewer fresh. In progress updates name active owners, results and the next blocker when useful.
 - Supervise through findings, diffs and observed checks. Send gaps and repairs back to workers instead of repeating their work. The lead resolves conflicts, brings open decisions to the user, tracks progress, checks the combined result and reports it to the user. Preserve command-specific roles, independent review and delivery permissions.
 
 ## Auto
@@ -65,7 +66,7 @@ For compound goals, ambiguity, recovery or material risk, choose a [playbook](re
 1. Understand the outcome first. Read applicable instructions, code, callers and tests. Resolve [domain ambiguity](references/domain-modeling.md) when it affects behavior. State consequential assumptions.
 2. Make misuse harder. Prefer one owner and the [strongest effective constraint](references/constraints.md), from architecture and types through automated checks, tests and finally judgment. Keep changes scoped. For writes account for transactions, retries, concurrency and partial failure.
 3. Make each slice independently checkable. Exercise the cheapest [entry point](references/verification.md#test-tiers) that can show the promised result. Review the diff.
-4. Claim only what [current observations](references/verification.md#record-a-run) establish. [Recover](references/recovery.md) within scope. Report remaining gaps.
+4. [Select checks by changed inputs](references/verification.md#select-checks-after-a-change). Claim only what [current observations](references/verification.md#record-a-run) establish. [Recover](references/recovery.md) within scope. Report remaining gaps.
 5. Reduce future effort when actual friction warrants [a follow-up](references/playbooks.md#improve-the-next-run).
 
 Preserve staged, unstaged and untracked work, existing callers and data. Use the current checkout unless asked otherwise. For requested worktrees prefer `.wt/` unless another location is specified. Respect separate limits on [planning writes](references/planning-storage.md), commits, push, PRs and release.
