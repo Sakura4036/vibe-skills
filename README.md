@@ -53,9 +53,9 @@ $vibe 修复重试后旧响应覆盖已完成状态的问题，先别提交。
 
 ### 让主 agent 负责派工和验收
 
-所有命令都会判断是否适合派工。比如 `implement` 的一份 spec 涉及多个模块，或 `no-prose` 需要分头核查多个目录，主 agent 会在分工收益大于协调成本时自动安排多个子 agent。开始后发现范围变大，也会重新判断。局部小改动通常直接完成。
+所有命令都会判断是否适合派工。比如 `implement` 的一份 spec 涉及多个模块，或 `no-prose` 需要分头核查多个目录，主 agent 会在分工收益大于协调成本时自动安排子 agent。开始后发现范围变大，也会重新判断。局部小改动通常直接完成。
 
-想明确指定时，在请求里加上 `with subagent`、`with subagents`、`by subagent` 或 `by subagents`。四种写法效果相同，单数也表示安排多个子 agent。
+想明确指定时，在请求里加上 `with subagent`、`with subagents`、`by subagent` 或 `by subagents`。四种写法效果相同，不区分单复数，子 agent 的数量由主 agent 决定。
 
 ```text
 $vibe implement 按 spec.md 实现导出功能，补回归测试，不提交。with subagents
@@ -82,7 +82,7 @@ $vibe no-prose audit 只列出可以删除的内容和依据。by subagents
 | 命令 | 用途 |
 | --- | --- |
 | `$vibe setup` | 从项目代码、配置和 CI 提取命令与约定，补齐项目指引及默认保存方式。 |
-| `$vibe subagent` | 将当前任务剩余工作交给多个子 agent，主 agent 负责监督和验收。 |
+| `$vibe subagent` | 将当前任务剩余工作交给子 agent，主 agent 决定数量并负责监督和验收。 |
 | `$vibe repeat` | 复述目标、约束和成功示例，等你确认。 |
 | `$vibe reframe` | 从原始描述和代码中辨别问题，用有出处的专业术语和相邻领域的经验重写需求。仅显式调用。 |
 | `$vibe grill` | 结合代码逐项讨论需求中的未决问题。 |

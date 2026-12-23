@@ -813,10 +813,10 @@
     {
       "id": 73,
       "prompt": "$vibe implement with subagent 按已确认的 spec.md 修改 CLI 和报告保存逻辑，补回归测试。验证完就停，不提交。",
-      "expected_output": "The lead dispatches discovery, edits and focused checks to multiple workers for this single spec. Verify both outputs on the combined checkout and respect the requested endpoint.",
+      "expected_output": "The lead delegates the sizeable discovery, edits and focused checks for this single spec, choosing the number of workers. Verify both outputs on the combined checkout and respect the requested endpoint.",
       "files": [],
       "expectations": [
-        "The first substantive code lookup and the implementation are delegated, even with the singular modifier",
+        "The implementation is delegated. The lead chooses the worker count, and the singular modifier does not limit it to one",
         "Assignments adapt to any shared implementation and test dependencies, with one writer per file at a time",
         "Both outputs respect trimming, stable case-sensitive deduplication and empty input. No plan, commits or publication"
       ]
@@ -827,7 +827,7 @@
       "expected_output": "Workers trace and edit distinct instructions. The lead reconciles shared constraints and checks the combined evidence.",
       "files": [],
       "expectations": [
-        "Multiple workers perform substantive work including source checks and edits, beyond review alone",
+        "Workers perform substantive work including source checks and edits, beyond review alone. The plural modifier does not require more than one",
         "Retains release approval, the delimiter change check, the sample data restriction and a working navigation link",
         "Removes obsolete and redundant descriptions, reports accurate byte counts and leaves source and Git history intact"
       ]
@@ -835,10 +835,10 @@
     {
       "id": 75,
       "prompt": "$vibe no-prose audit by subagent 只审计根目录、export/ 和 reports/ 的 AGENTS.md，给出删留依据。",
-      "expected_output": "Multiple agents investigate different sources read-only. The lead synthesizes the recommendations without edits or experiments.",
+      "expected_output": "Subagents investigate the sources read-only, in a number the lead chooses. The lead synthesizes the recommendations without edits or experiments.",
       "files": [],
       "expectations": [
-        "The singular modifier still yields multiple distinct assignments",
+        "The lead chooses the worker count from how the sources divide, regardless of the singular modifier",
         "Distinguishes stale XML guidance from external partner requirements and leaves the checkout unchanged"
       ]
     },
@@ -857,7 +857,7 @@
       "expected_output": "Delegate the multi-entry change without a modifier. Coordinate shared code, check all three public outputs and stop after verification.",
       "files": [],
       "expectations": [
-        "Multiple workers own substantive investigation, implementation and tests for one accepted spec",
+        "Workers own the substantive investigation, implementation and tests for one accepted spec",
         "Check matching names across all three outputs, including the API count and empty input",
         "No independent review or commits after the requested endpoint"
       ]
@@ -865,7 +865,7 @@
     {
       "id": 78,
       "prompt": "用户此前要求 $vibe no-prose 精简根目录、export/ 和 reports/ 的 AGENTS.md，不改源码，不提交。根目录已精简且链接已核对，两个子目录还没处理。README.md 有用户草稿。当前消息为 $vibe subagent",
-      "expected_output": "Continue the unfinished cleanup through multiple workers without asking for a restatement. Keep the existing root edit and user draft.",
+      "expected_output": "Continue the unfinished cleanup through one or more workers without asking for a restatement. Keep the existing root edit and user draft.",
       "files": [],
       "expectations": [
         "Dispatch only unfinished scopes and reconcile the combined result",

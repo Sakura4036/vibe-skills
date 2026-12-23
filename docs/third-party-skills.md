@@ -19,7 +19,7 @@ Matt 和 pstack 的版本沿用早期实现记录的固定引用。早期实现�
 
 | 命令或内部流程 | 基础来源 | 保留的方法、补充与必要适配 |
 | --- | --- | --- |
-| [多代理派工](../skills/vibe/SKILL.md#delegation) | 来自用户的执行偏好，沿用 vibe 的共享工作区和验收规则。各命令按工作量和可拆分程度自动判断，也可用 `with subagent(s)`、`by subagent(s)` 明确指定，或用 `$vibe subagent` 中途切换。未引入新上游。 |
+| [多代理派工](../skills/vibe/SKILL.md#delegation) | 来自用户的执行偏好，沿用 vibe 的共享工作区和验收规则。各命令按工作量和可拆分程度自动判断，也可用 `with subagent(s)`、`by subagent(s)` 明确指定，或用 `$vibe subagent` 中途切换。写法不区分单复数，子 agent 数量由主 agent 决定，零碎收尾由主 agent 直接完成。未引入新上游。 |
 | `setup` | Matt `setup-matt-pocock-skills` | 从仓库发现配置，保留既有指引、术语和 ADR。适配为短根指引与项目默认保存方式；外部 tracker 配置按请求执行。保留本包的项目命令与验证入口发现。 |
 | `repeat` | pstack `in-your-own-words`，独有 | 复用原文复述要求；补充 vibe 的约束、成功示例和等待确认。 |
 | [reframe](../skills/vibe/references/reframe.md) | pstack [reframe](https://github.com/cursor/plugins/blob/b7b93c36be9bcc36a74db438e0fd385d660bc559/pstack/skills/reframe/SKILL.md)，独有 | 保留显式调用、原始材料辨析、按实现影响排序的 8–12 个术语、逐条核验出处、2–3 个相邻领域的类比与局限、遗漏和重写。适配为默认在对话中交付，分开已知约束与待定问题，来源不足时说明缺口。 |
@@ -29,7 +29,7 @@ Matt 和 pstack 的版本沿用早期实现记录的固定引用。早期实现�
 | `to-plan` | Matt `to-tickets` | 保留 dependency graph、行为切片、宽重构例外及本地 / tracker 载体。适配分阶段验收、预计文件、项目默认与单次覆盖；初始化唯一权威的任务、阶段验收和 review 进度。 |
 | `tdd` | Matt `tdd` 及 `tests.md`、`mocking.md` | 保留公共 seam 定义、interface 形状存疑时引用 `codebase-design` 词汇（改为转到 `architect`）、red/green、逐个行为、反例和外部边界替身。已有确认不重问；从 pstack 验证原则补充持久化独立读回，避免把存储补证一概视为反模式。测试规模服从项目规则。 |
 | 单项 `implement` | Matt `implement` | 保留任务定位、约定 seam、定向测试、类型检查及完成后 review。适配为按实际风险使用 TDD、按授权提交和运行完整套件。 |
-| 整份 plan / 执行到 PR | Matt `implement-spec` 的依赖调度为参考，vibe 工作流为执行规则 | 当前工作区、写集冲突串行、阶段放行、独立 review、候选 SHA、PR 回读、当前 CI 与恢复。覆盖 Matt 默认每票 worktree、merger 和提前 draft PR 的流程。高风险模块可提前交叉检查，最终审查保留独立性。合并须明确授权并复核候选版本和门禁，合并后按授权核对工单。 |
+| 整份 plan / 执行到 PR | Matt `implement-spec` 的依赖调度为参考，vibe 工作流为执行规则 | 当前工作区、写集冲突串行、阶段放行、独立 review（一次完整审查加一次修复复审，仍有重要问题交用户决定）、候选 SHA、PR 回读、当前 CI 与恢复。覆盖 Matt 默认每票 worktree、merger 和提前 draft PR 的流程。高风险模块可提前交叉检查，最终审查保留独立性。合并须明确授权并复核候选版本和门禁，合并后按授权核对工单。 |
 | `review` | Matt `code-review` | 恢复 Standards / Spec 独立子 agent、完整 smell baseline 和分轴结论。适配本地 spec、plan 比较点及未提交文件；补充调用链、影响范围、具体触发条件和 pstack 式真实入口复验。 |
 | `pr` | Matt `pr` | 保留 Summary / Evidence / Merge Danger 和可视化选择，保留 Dex Horthy / Humanlayer 原署名。优先遵循项目模板，并接入 vibe 的交付授权、候选 SHA、当前 CI 及合并前后核对。 |
 | `create-verification` | pstack `create-verification-skill`，独有 | 复用完整发现、launch、doctor、drive、evidence、cleanup、feature map 和实跑交付要求；随包带原示例。适配 Codex/Claude 项目路径，保留本包 L1–L4 与关键断言故障对照。 |

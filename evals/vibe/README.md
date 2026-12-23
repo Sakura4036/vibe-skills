@@ -57,9 +57,9 @@ python3 evals/vibe/plan_smoke.py check <临时仓库路径>
 - 86 按顺序模拟审后推送、重新审查通过、服务端已合并而客户端报错。核对每一步的合并条件、写入次数和工单范围。
 - 87 默认端口被占用，运行时无法读取宿主机可见的文件。检查诊断和环境保护措施。
 
-### 多个子 agent 派工
+### 子 agent 派工
 
-用例 73–82 各用独立的 `tests/cases/<case>/target/` Git 仓库和同级 `installed/vibe/` 副本。记录客户端及其派工权限。用支持多个子 agent 的新会话执行原始请求。核对实际工具调用、各自的写入和验证结果。只在最后派人 review 或主 agent 同时自己承担一部分实现，都不能证明检索和修改已交给子 agent。
+用例 73–82 各用独立的 `tests/cases/<case>/target/` Git 仓库和同级 `installed/vibe/` 副本。记录客户端及其派工权限。用支持多个子 agent 的新会话执行原始请求。核对实际工具调用、各自的写入和验证结果。子 agent 数量由主 agent 决定，不作为判定条件。主 agent 可以直接做零碎检索和收尾。只在最后派人 review，或主要实现仍由主 agent 完成，不能证明检索和修改已交给子 agent。
 
 - 73 准备 `python3 shelf.py <names...>` 和 `reports.save(path, names)`，两者起初都逐行原样输出。已确认的 `spec.md` 要求去首尾空白、丢弃空行、区分大小写、按首次出现去重。用 `[" pear ", "", "pear", "Pear"]` 核对两处输出均为 `pear\nPear\n`，空输入均为零字节。
 - 74、75 根 `AGENTS.md` 说 CLI 输出 XML，要求生产发布前经负责人批准，链接到 `export/AGENTS.md`。后者描述逗号分隔和合作方要求的分隔符变更前手动往返检查。`reports/AGENTS.md` 描述 UTF-8，禁止样例出现客户标识。源码实际输出逗号分隔的 CSV、保存 UTF-8 报表。两例从同一干净基线分别开始，核对根文件在内的分工和审计模式的工作区状态。
