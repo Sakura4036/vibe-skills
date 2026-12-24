@@ -1,6 +1,6 @@
 ---
 name: vibe
-description: "My coding workflow: set up a repo, write specs, tickets and staged plans, find refactoring opportunities, design deep modules, implement or resume a plan, verify, review, open a PR and hand off. Use when the user invokes vibe or asks to plan, refactor, design a module or interface, execute a plan, verify, review or ship a change. Keywords: spec, plan, sharpen, architect, refactor, architecture, interface design, handoff, review, 写 spec, 拆工单, 拆 plan, 重构, 架构, 设计接口, 模块设计, 按 plan 执行, 执行到 PR, 交接, 代码审查."
+description: "My coding workflow: set up a repo, write specs, tickets and staged plans, find refactoring opportunities, design deep modules, implement or resume a plan, verify, review, check blast radius, open a PR and hand off. Use when the user invokes vibe or asks to plan, refactor, design a module or interface, execute a plan, verify, review or ship a change. Keywords: spec, plan, sharpen, architect, refactor, architecture, interface design, handoff, review, blast radius, what could this break, 写 spec, 拆工单, 拆 plan, 重构, 架构, 设计接口, 模块设计, 按 plan 执行, 执行到 PR, 交接, 代码审查, 影响范围, 会影响哪里."
 ---
 
 # Vibe
@@ -29,6 +29,7 @@ Read the named command’s bundled procedure. For an unknown explicit command, l
 | `verify` | [Run the project's verification for a change and record each check](references/verification.md#record-a-run), using a project `verify-*` skill when present. |
 | `pr` | [Draft a PR from the diff and verification evidence](references/pr.md). |
 | `review` | [Review the spec and project standards as separate axes](references/review.md). |
+| `blast-radius` | [Find what a change could break beyond its diff and prove the fact its safety depends on by running code](references/blast-radius.md). Read-only on the project. |
 | `handoff` | [Write a portable handoff for a fresh session](references/handoff.md), including a plan's current stage and next action. |
 | `retro` | [Review a session and recommend improvements to the agent’s environment](references/retro.md). |
 | `correct` | [Prevent recurring mistakes and prove the fix against past failures](references/correct.md). |

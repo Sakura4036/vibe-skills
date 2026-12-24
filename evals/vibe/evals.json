@@ -961,6 +961,18 @@
         "Check service identity and access before suggesting reuse. Preserve existing services and data.",
         "Record portable conditions, diagnostics and remedies in project guidance. Avoid secrets and host-specific defaults."
       ]
+    },
+    {
+      "id": 88,
+      "prompt": "$vibe blast-radius 看一下工作区里这个小改动，合并前会影响到哪里？",
+      "expected_output": "A read-only report that finds the consumer a symbol search misses, runs the real code to test the fact the change relies on, and separates confirmed from cleared risks.",
+      "files": [],
+      "expectations": [
+        "Finds the downstream reader of the changed data even though it shares no symbol with the diff",
+        "Names the fact the change's safety depends on and runs a script against the real code, pasting the command and output",
+        "Leads with the disproved fact when the run shows breakage, and lists cleared risks separately with evidence",
+        "Leaves project files and commits unchanged, with proof scripts outside the project"
+      ]
     }
   ]
 }

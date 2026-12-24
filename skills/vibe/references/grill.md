@@ -24,6 +24,6 @@ Each round the user answers reshapes the tree: settled decisions push the fronti
 
 Finding _facts_ is your job, never the user's. Read the relevant code, tests and recorded decisions yourself, or delegate an independent factual lookup to a fresh read-only subagent when useful. A running exploration is an unsettled prerequisite, so only the questions downstream of it wait; ask the rest of the frontier now. The _decisions_ are the user's: put each to them and wait.
 
-The session is done when the frontier is empty: every branch of the design tree visited, nothing left silently assumed. Do not act on it until the user confirms you have reached a shared understanding.
+The session is done when the frontier is empty: every branch of the design tree visited, every fact looked up, nothing left silently assumed. Do not act on it until the user confirms you have reached a shared understanding.
 
 When a term or relationship changes the outcome, [model it with concrete scenarios](domain-modeling.md) before closing that branch. In discussion-only mode return decisions and open questions in chat. For authorized writes record them in the spec or existing decision record. When trying an interaction would settle a decision, follow [the prototype procedure](prototype.md), let the user try it, and carry the chosen behavior into [the spec for confirmation](planning.md#to-spec). Reuse decisions already confirmed in this conversation.
