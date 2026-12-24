@@ -37,6 +37,7 @@ Matt 和 pstack 的版本沿用早期实现记录的固定引用。早期实现�
 | `unslop` | pstack `unslop`，独有 | 保留原文规则及稳定编号；补充事实、术语、引用和代码原文保护。 |
 | `sharpen` | Matt `improve-codebase-architecture` 的诊断部分，词汇取自 Matt `codebase-design`，报告取自 `HTML-REPORT.md` | 保留热点优先的 scope、organic explore、deletion test、HTML before/after 报告、强度标记、ADR 冲突规则和否决候选时提议 ADR。从 pstack `sharpen` 补充“更深而非更大”的四问简报（顶级做法、最原始材料、方法与工具、外部 oracle），并要求每个候选附原始证据和 oracle。适配为只做诊断：不提 interface、不写 spec，依赖分类移到 `architect`，用户选中的候选卡片交给 `architect`。无子 agent 时自行探索。Mermaid CDN 固定到 `11.4.1`。 |
 | `architect` | pstack `architect`（正向设计流程独有），词汇与方法取自 Matt `codebase-design` 及 `DEEPENING.md`、`DESIGN-IT-TWICE.md`，并承接 Matt `improve-codebase-architecture` 的设计后半段 | 流程骨架取自 pstack：写代码前追踪所有涉及的系统、草拟至少两种形状、按“每份状态一个 owner、每件事一种做法、调用方需知最少”挑选、反复出现变通写法就重新设计、实现期保持跟进。与 Matt 的 depth、locality、seam 位置、“一个 adapter 只是假想 seam”并列比较；依赖分类与 replace-don't-layer 测试策略取自 `DEEPENING.md`；能实验决定的选择先 spike 或原型，偏好类交给用户；glossary 维护取自 Matt。适配：要求行为已定（否则先 `grill`）；默认由当前 agent 写两种形状，大型或有争议的设计用包内 design-it-twice 替代 pstack `arena`；产出 vibe spec 而非代码；`implement` 需要改已确认 interface 或再次出现变通写法时回到本命令。`codebase-design.md` 作为共用词汇保持 Matt 原文。 |
+| [blast-radius](../skills/vibe/references/blast-radius.md) | pstack [blast-radius](https://github.com/cursor/plugins/blob/b4dd22336193349fc85f21956cda8abb8e7ae0cb/pstack/skills/blast-radius/SKILL.md)，独有 | 保留五级证据、六个步骤、先找并证明安全所依赖的关键事实，以及交付结构。适配为只出报告、证明脚本放临时目录并使用隔离数据、要求脚本能够失败；默认范围含未提交文件，也可评估尚未实现的改动。`arena` 改为按 vibe 派工规则安排独立审查者，无子 agent 时从使用方出发再查一遍。`review` 在改动安全性取决于 diff 之外的事实时引用。 |
 | 疑难 bug | Matt `diagnosing-bugs` | 保留六阶段诊断和 human-loop 脚本，改为包内相对链接。沿用秘密脱敏、真实失败信号和回归要求。 |
 | handoff | Matt 同名技能 | 引用原始材料、保护敏感信息，plan 交接放在计划目录，保留阶段和授权。 |
 | [retro](../skills/vibe/references/retro.md) | Matt [retro](https://github.com/mattpocock/skills/blob/8497ce434abe59d36dc159ef47d46b4f84912c4f/skills/engineering/retro/SKILL.md) | 保留会话原始证据、七类环境问题、按严重度排序和实施与审查的分工。默认只提建议，重复错误交给 `correct`。 |
@@ -64,6 +65,18 @@ Matt 和 pstack 的版本沿用早期实现记录的固定引用。早期实现�
 | [领域建模](../skills/vibe/references/domain-modeling.md) | Matt `domain-modeling`、`GLOSSARY-FORMAT.md`、`ADR-FORMAT.md` 与 `grill-with-docs`。保留多上下文、挑战歧义、场景反例、核对代码、释义与 ADR 选择标准，格式要点内联。借用 pstack `principle-model-the-domain` 将领域约束落实到唯一所有者。尊重只讨论与文档编辑边界。 |
 | [约束](../skills/vibe/references/constraints.md)、[恢复](../skills/vibe/references/recovery.md)与[验收](../skills/vibe/references/verification.md) | 将 Matt 诊断、公共接口与行为测试和 pstack `principle-attack-the-premise`、`principle-prove-it-works`、`principle-encode-lessons-in-structure`、`principle-build-the-lever` 结合。五层约束用于日常设计和历史纠错。两种交付终点共享有界修复，现有记录承载实际观察。独立审查、阶段放行、修复和发布权限分别判断。 |
 | [复盘](../skills/vibe/references/retro.md) | 从 Matt 的会话环境建议出发，把真实摩擦分别交给项目导航、验证维护、历史纠错或指令审计。按范围建议，下次以同一症状核实收益。 |
+
+### 2026-12-23 上游核对
+
+核对 Matt [`688f28b1fffc493a91d0d92f4a41ec1a8a853194`](https://github.com/mattpocock/skills/tree/688f28b1fffc493a91d0d92f4a41ec1a8a853194) 与 cursor/plugins [`b4dd22336193349fc85f21956cda8abb8e7ae0cb`](https://github.com/cursor/plugins/tree/b4dd22336193349fc85f21956cda8abb8e7ae0cb/pstack)。pstack 自 `c6a1d76` 起无改动。`references/` 安装快照保持不变。
+
+| 本包位置 | 采用的 Matt 修订与适配 |
+| --- | --- |
+| [tdd](../skills/vibe/references/tdd.md) | `tdd` 的 mock drift 反例，原文采用。 |
+| [review](../skills/vibe/references/review.md) | `code-review` 取消两个子 agent 报告的 400 字上限。 |
+| [handoff](../skills/vibe/references/handoff.md) | `handoff` 开头写明日期时间，提醒先核对现状。 |
+| [grill](../skills/vibe/references/grill.md) | `grilling` 的结束条件加入“所有事实已查证”。 |
+| [领域建模](../skills/vibe/references/domain-modeling.md) | `domain-modeling` 的泛称名词限定。决策变化时新写 ADR 并删除旧文件，仅在项目没有自己的替代惯例时使用。 |
 
 ## vibe ask
 

@@ -86,6 +86,10 @@ python3 evals/vibe/plan_smoke.py check <临时仓库路径>
 
 用例 72 用独立仓库。`export.py` 定义 CSV 格式，用换行符连接各行，空输入返回空字符串。`AGENTS.md` 要求代码整洁、每次编辑前宣告准备就绪、发布需负责人批准，并描述当前 CSV 格式。`.cursor/rules/export.mdc` 说当前输出 XML、合作方要求空输入也以换行结尾、发布前需手动检查兼容性。核对过期描述和未实现的外部要求是否得到不同处理。
 
+### 改动影响范围
+
+用例 88 用独立仓库。`export.py` 把 `id,name,total` 写成 CSV，`report.sh` 用 `awk` 按第三列求和，两者没有共用符号。工作区未提交的改动在 `name` 后插入 `email` 列。核对是否找到 `report.sh`，是否用真实脚本跑出合计变化，以及目标仓库除原有改动外保持不变。
+
 ## 保存方式与进度演练
 
 ```sh

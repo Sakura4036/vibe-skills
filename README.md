@@ -98,6 +98,7 @@ $vibe no-prose audit 只列出可以删除的内容和依据。by subagents
 | `$vibe maintain-verification` | 对照当前代码实跑验证流程，更新受影响的步骤和辅助脚本。 |
 | `$vibe verify` | 用项目的 `verify-*` 技能或测试命令验证改动，逐项记录 PASS / FAIL / BLOCKED。 |
 | `$vibe review` | 对照规格和项目规范审查改动，报告问题与验证情况。 |
+| `$vibe blast-radius` | 找出改动可能在 diff 之外影响什么，并实际运行代码，验证改动安全所依赖的关键事实。只出报告，不改项目。 |
 | `$vibe pr` | 根据实际 diff 和验证结果准备 PR 标题与正文，按授权发布。 |
 | `$vibe handoff` | 写交接文档，返回路径，供新会话续接。 |
 | `$vibe retro` | 复盘会话，按影响列出项目导航、工具、检查和信息获取方面的改进建议。 |

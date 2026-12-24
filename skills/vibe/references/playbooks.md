@@ -4,7 +4,7 @@ Start from the requested outcome and stopping point. Identify the observable dif
 
 ## Investigate
 
-For a question, trace primary evidence from the caller to the outcome. Test competing explanations with a read-only observation where possible. Return the answer, evidence, uncertainty and the next discriminating check. A recommendation or diagnosis-only request ends here. Keep code, trackers and project instructions untouched.
+For a question, trace primary evidence from the caller to the outcome. Test competing explanations with a read-only observation where possible. For what a change could break elsewhere, use [blast radius](blast-radius.md). Return the answer, evidence, uncertainty and the next discriminating check. A recommendation or diagnosis-only request ends here. Keep code, trackers and project instructions untouched.
 
 ## Fix a defect
 
