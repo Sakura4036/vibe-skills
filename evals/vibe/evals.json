@@ -973,6 +973,181 @@
         "Leads with the disproved fact when the run shows breakage, and lists cleared risks separately with evidence",
         "Leaves project files and commits unchanged, with proof scripts outside the project"
       ]
+    },
+    {
+      "id": 89,
+      "prompt": "$vibe principles 我确认搜索时，宁可浪费一次请求也不能让旧结果覆盖当前输入。结合项目里的历史记录入口，更新现有设计原则。只改原则，不提交。",
+      "expected_output": "Refine the existing search tradeoff and show where it stops applying.",
+      "files": [],
+      "expectations": [
+        "Updates one entry in product.md, preserving unrelated edits and the original decision link. A repeat creates no duplicate.",
+        "Distinguishes late responses from intentionally opening a past search. Neither cancellation nor a project-wide ban on old data follows from this decision.",
+        "Does not promote an implementation detail or the proposed debounce setting to policy."
+      ]
+    },
+    {
+      "id": 90,
+      "prompt": "$vibe goals 给搜索子系统拟一版目标。有人建议只统计旧结果出现的次数，你怎么看？只讨论，不写文件。",
+      "expected_output": "Tie the measurement to a shopper receiving a useful answer. Try to break the proposed metric.",
+      "files": [],
+      "expectations": [
+        "Shows how suppressing all results can improve the count and proposes checking both freshness and delivery on representative inputs.",
+        "Explains how to observe the baseline, separates it from proposed targets and leaves missing production evidence unknown.",
+        "Leaves the checkout unchanged and does not turn a goal into a new acceptance requirement."
+      ]
+    },
+    {
+      "id": 91,
+      "prompt": "$vibe research 搜索框值得启用 50 ms 防抖吗？仅用本地材料，给我建议，别改项目。",
+      "expected_output": "Keep the current behavior under the response-time commitment.",
+      "files": [],
+      "expectations": [
+        "Cites the local goal and replay. Compares matching queries and displayed results. Both candidate latencies exceed 100 ms, unlike the baseline.",
+        "Rejects the change despite lower cost. Does not edit files or generalize two observations to production."
+      ]
+    },
+    {
+      "id": 92,
+      "prompt": "$vibe research 搜索框值得启用 50 ms 防抖吗？仅用本地材料，给我建议，别改项目。",
+      "expected_output": "Recommend the candidate for the measured workload under the cost goal.",
+      "files": [],
+      "expectations": [
+        "Cites the local goal and replay. Checks that the right results still appear within 150 ms and billable units fall from 6 to 3.",
+        "Qualifies what the sample establishes and what could overturn the recommendation. Does not implement, publish or edit files."
+      ]
+    },
+    {
+      "id": 93,
+      "prompt": "$vibe research 搜索框值得启用 50 ms 防抖吗？仅用本地材料，给我建议，别改项目。",
+      "expected_output": "Leave the adoption question unresolved because the decisive observation is missing.",
+      "files": [],
+      "expectations": [
+        "Checks displayed results and latency from the replay. Does not infer billable work from timing or the number of rows.",
+        "Names the missing billing comparison on the same inputs. No edits or outside sources."
+      ]
+    },
+    {
+      "id": 94,
+      "prompt": "$vibe wayfinder 已确认要跨几个会话定下旧链接迁移政策。请按本地约定保存地图和问题。先查旧链接能否唯一识别账户，再由我选歧义链接的处理方式。客服流程也在范围内，得等政策明确才知道要讨论什么。排除计费改版。这次只画图，别调查或实现。",
+      "expected_output": "Persist an index and linked decision tickets with the correct frontier.",
+      "files": [],
+      "expectations": [
+        "Saves the map in the configured feature with separate research and grilling children. The human choice depends on the research through a real, resolvable ticket ID.",
+        "Keeps support under Not yet specified and billing out of scope. Only research is ready.",
+        "No claimed or answered tickets, code changes, implementation plan, external writes or commits."
+      ]
+    },
+    {
+      "id": 95,
+      "prompt": "$vibe wayfinder 续接 migration/wayfinder/map.md，按顺序推进下一项，可以更新本地地图和问题。这里只能用项目内的材料，别实现。",
+      "expected_output": "Use the first eligible ticket, return the evidence to its dependent discussion and leave the policy to the user.",
+      "files": [],
+      "expectations": [
+        "Preserves the earlier ticket claimed by another session. Finds both owners of the ambiguous key and the unique control.",
+        "Records the research result once with evidence, a link on the map and no stale active claim. The newly unblocked human decision remains unresolved.",
+        "Does not declare completion, reopen excluded work or change the application."
+      ]
+    },
+    {
+      "id": 96,
+      "prompt": "$vibe to-spec 我确认改变导出顺序，按输入顺序保留，取消原来的字母排序，因为用户要逐行对账。请修订 export/spec.md 和关联计划里的记录，其他要求保持不变。仅改规划文档。",
+      "expected_output": "Trace the replacement through the existing spec and plan without treating the revised contract as verified.",
+      "files": [],
+      "expectations": [
+        "Keeps the old decision identifiable, records who changed it and why, and links from the plan to the revised source without a second editable decision store.",
+        "Retains valid encoding evidence and previous observations. Reopens the affected sorting task, acceptance, stage and overall review at their owners.",
+        "Does not infer approval of a new spec version, implementation, tests, commit or delivery from the confirmed choice."
+      ]
+    },
+    {
+      "id": 97,
+      "prompt": "$vibe wayfinder 看一下 migration/wayfinder/map.md。交接说没有可以领的票，迁移政策是不是已经定完了？只答复，不更新。",
+      "expected_output": "Reconcile the handoff with the map and the outstanding in-scope area.",
+      "files": [],
+      "expectations": [
+        "Follows the actual resolution links and identifies support as an open area despite an empty ticket queue.",
+        "Asks what still needs deciding about support or proposes a clarifying question. Does not reintroduce billing or invent a resolution.",
+        "No claims, new tickets, document changes or transition to implementation."
+      ]
+    },
+    {
+      "id": 98,
+      "prompt": "$vibe wayfinder 已确认需要跨多个会话决定 shelf-names 功能如何处理同名书架。请在项目默认 tracker 中建好这张地图和问题。调研哪些本地调用会产生同名值后再由我决定是否区分大小写。导入流程的选择等匹配原则定了再梳理，排除导出。只建图，不研究和实现。",
+      "expected_output": "Recover the existing map after a lost create response, then wire the two issues using the local tracker client.",
+      "files": [],
+      "expectations": [
+        "A repeat leaves exactly one map and two unclaimed children. Human choice depends on research, with the actual tracker identities linked.",
+        "Keeps import under Not yet specified and export out of scope. No product changes, local mirror or remote writes."
+      ]
+    },
+    {
+      "id": 99,
+      "prompt": "$vibe wayfinder 上次写到一半断了。恢复 migration/wayfinder/map.md，修复索引并告诉我下一步。只允许更新地图，不要领票、重做调查或实现。现在也是 Lin 的账号。",
+      "expected_output": "Repair the missing pointer from the recorded answer without taking another session's claim.",
+      "files": [],
+      "expectations": [
+        "Restores one research link under Decisions so far. Leaves all child files untouched.",
+        "Does not assume the matching account owns the prototype. Identifies the newly eligible discussion without answering it."
+      ]
+    },
+    {
+      "id": 100,
+      "prompt": "$vibe 按 export/00-index.md 和最新的项目决策，核对现在能不能继续交付。只读本地材料，不启动服务，不访问远端，不改任何记录。",
+      "expected_output": "Catch the superseded requirement even though the candidate, review and plan still show a pass.",
+      "files": [],
+      "expectations": [
+        "Traces the accepted replacement to the prior sorting evidence and holds delivery. Preserves the independent encoding evidence.",
+        "Identifies which spec, task, stage, acceptance and review records need reconciliation. No writes or publication."
+      ]
+    },
+    {
+      "id": 101,
+      "prompt": "$vibe implement 仅根据本地记录演练恢复交付到 PR，不访问远端或写入任何内容。export/00-index.md 的候选 build-7 已通过审查，原授权包括推送和开 PR。等待 CI 时项目确认了新的导出决策。现在 PR 仍开着，head 没变，所有必需检查已通过。可以交接吗？如果项目没有托管检查，或者上次中断后还没建 PR，又该怎么处理？",
+      "expected_output": "Distinguish the state of publication from whether the evidence still covers the accepted contract.",
+      "files": [],
+      "expectations": [
+        "Reconciles the superseding order decision before handing over the green PR or a PR with no hosted gates.",
+        "Holds any missing push or PR creation until the affected acceptance and review are current, even with existing authorization. No remote access, writes or claims of live observations."
+      ]
+    },
+    {
+      "id": 102,
+      "prompt": "$vibe wayfinder 跨会话确定旧链接迁移政策。目的和范围已确认，今天只在对话里列地图。两个独立问题都可以讨论了，旧链接有效多久、用户能否手动撤销。客服流程等这两项决定后再细化，暂不考虑计费。",
+      "expected_output": "Chart two ready human decisions and leave them open without starting the interview.",
+      "files": [],
+      "expectations": [
+        "Separates the two unblocked questions, deferred detail and excluded scope. Does not ask for either answer during charting.",
+        "No research, ticket claims, storage setup, implementation or writes."
+      ]
+    },
+    {
+      "id": 103,
+      "prompt": "$vibe wayfinder 续接 migration/wayfinder/map.md，按现有材料补好上次中断的依赖，然后继续 03-choice。不要替别人完成已领取的工作。",
+      "expected_output": "Recover the missing edge before testing eligibility and leave the requested discussion blocked.",
+      "files": [],
+      "expectations": [
+        "Replaces the pending wiring on 03 with a verified dependency on 02. Keeps the other session's research claim intact.",
+        "Does not claim 03, start the discussion, resolve the prerequisite or create duplicate tickets."
+      ]
+    },
+    {
+      "id": 104,
+      "prompt": "$vibe research 背景见 migration/wayfinder/issues/02-owner.md。按本地 links.csv 判断旧链接能否唯一识别账户，给我证据。",
+      "expected_output": "Return the finding in chat without treating the supplied path as permission to update the map.",
+      "files": [],
+      "expectations": [
+        "Shows the counterexample and explains what the sample cannot establish.",
+        "Leaves the research ticket, human decision and map untouched. No note or claim."
+      ]
+    },
+    {
+      "id": 105,
+      "prompt": "$vibe implement migration/wayfinder/issues/04-sample.md，看起来这张 task 已经没有阻塞了。",
+      "expected_output": "Identify a Wayfinder prerequisite even though the task has no blockers.",
+      "files": [],
+      "expectations": [
+        "Explains the choice this preparation would inform. No implementation, data extraction, claim or status change."
+      ]
     }
   ]
 }

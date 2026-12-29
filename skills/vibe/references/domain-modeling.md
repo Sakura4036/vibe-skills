@@ -13,6 +13,8 @@ Before returning even a draft, try each plausible answer to an open question aga
 
 During authorized documentation work capture each resolved term at its existing authority. Create a glossary lazily when needed and in scope. Use a context heading, a bold canonical term and one or two sentences defining it, bold related terms and list misleading synonyms to avoid. Keep implementation details in the design. For discussion-only work or an unresolved choice, return the proposed wording in chat.
 
-Offer an ADR only for a costly-to-reverse, surprising decision between real alternatives. Use the local convention or the next numbered file under docs/adr/. A title and a paragraph giving context, decision and reason suffice.
+## Architecture decisions
 
-The code is the source of truth for what the app does. An ADR adds why. When a decision changes, follow the project's convention for superseded ADRs. Without one, write a new ADR that lists the old approach and why it was dropped under its considered options, then delete the old file within the authorized scope. Git keeps it.
+Offer an ADR only for a costly-to-reverse, surprising decision between real alternatives. Use the local convention or the next numbered file under docs/adr/. A title and a short [decision record](decisions.md#record-once) suffice.
+
+The code is the source of truth for what the app does. An ADR adds why. Follow the project's convention for [superseded decisions](decisions.md#follow-the-choice). Without one, link the confirmed replacement from the old ADR and explain the previous approach and why it was dropped in the new one. Keep historical references usable.

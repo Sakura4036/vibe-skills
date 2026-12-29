@@ -78,6 +78,22 @@ Matt 和 pstack 的版本沿用早期实现记录的固定引用。早期实现�
 | [grill](../skills/vibe/references/grill.md) | `grilling` 的结束条件加入“所有事实已查证”。 |
 | [领域建模](../skills/vibe/references/domain-modeling.md) | `domain-modeling` 的泛称名词限定。决策变化时新写 ADR 并删除旧文件，仅在项目没有自己的替代惯例时使用。 |
 
+### 2026-12-29 项目判断与决策追踪
+
+本轮核对 Matt Pocock 的 [skills `558baad362af1352fb24c7998d758ba15ed8d581`](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills) 和 Lauren Tan 的 [pstack `572c11662fb2a377c3704d21a73bd0ab1034459f`](https://github.com/cursor/plugins/tree/572c11662fb2a377c3704d21a73bd0ab1034459f/pstack/skills)。授权分别见 [MIT © 2026 Matt Pocock](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/LICENSE) 和 [MIT © 2026 Lauren Tan](https://github.com/cursor/plugins/blob/572c11662fb2a377c3704d21a73bd0ab1034459f/pstack/LICENSE)。没有引入新仓库，`references/` 仍保存原安装快照。
+
+Lauren 在[新项目实践](https://x.com/poteto/status/2137630422595231887)中提出三项能力。下表区分原帖思路、上游已有技能和 Vibe 的实现。四项命令按需使用，沿用 Matt [关于 grilling 首轮的决定](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/.out-of-scope/grilling-pre-round-steps.md)，没有统一增加前置环节。
+
+| 包内位置 | 来源、补充与适配 |
+| --- | --- |
+| [principles](../skills/vibe/references/principles.md) | 据 Lauren 的原则提议和 Matt 的 `domain-modeling`、[减少不必要判断](https://x.com/mattpocockuk/status/2122316570852487441)与 [ADR 实例](https://x.com/mattpocockuk/status/2124058139477594142)编写。用实际取舍和例外检查原则，区分候选与项目已确认的规则。能机械落实的部分沿用包内约束层次。 |
+| [goals](../skills/vibe/references/goals.md) | 据 Lauren 的项目及子系统目标提议、Matt [对代理指标的提醒](https://x.com/mattpocockuk/status/2120103371335962979)与 `to-spec` 的行为描述编写。从 pstack `principle-explain-the-number`、`benchmark-checklist` 补充工作量及测量条件。保留基线缺口，检查局部指标改善是否损害用户结果。 |
+| [research](../skills/vibe/references/research.md) | 以 Matt [research](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/research/SKILL.md) 的独立调查、一手材料和逐项出处为基础。结合 Lauren 的实证研究提议和 Matt [在真实难例上验证选型的方法](https://x.com/mattpocockuk/status/2122618527840354327)。从 pstack `poteto-mode/playbooks/` 的 `investigation.md`、`hillclimb.md`、[eval.md](https://github.com/cursor/plugins/blob/572c11662fb2a377c3704d21a73bd0ab1034459f/pstack/skills/poteto-mode/playbooks/eval.md) 与 `principle-attack-the-premise` 补充现状对照、反证和停止条件。按 Vibe 派工，默认聊天，按要求保存单份研究笔记，实验使用隔离副本。 |
+| [wayfinder](../skills/vibe/references/wayfinder.md) | 独有流程取自 Matt [wayfinder](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/wayfinder/SKILL.md) 和 [setup-matt-pocock-skills](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/setup-matt-pocock-skills) 中 `issue-tracker-{local,github,gitlab}.md` 的地图操作。保留目的、广度优先、五区索引、四类票、先建后连、研究阻塞人工讨论、每会话至多一张非调研票及未决项清空条件。按 Vibe 约定保存、认领、回读和恢复，使用已有项目客户端或本地文件。去掉自动推送研究分支和依赖其他技能的步骤。 |
+| [决策追踪](../skills/vibe/references/decisions.md) | 从 Matt [决策实验 #1622](https://github.com/mattpocock/skills/pull/1622) 的 [`decisions.md`，`6e4d39b9e546c4ab7fd0f1ffb6906f97707a45af`](https://github.com/mattpocock/skills/blob/6e4d39b9e546c4ab7fd0f1ffb6906f97707a45af/skills/engineering/setup-matt-pocock-skills/decisions.md) 借用对外可见的选择、替代方案、可逆性、决策者和替代关系。该版本为草案。Vibe 在已有 spec、ADR 或工单保留理由，计划、验收、审查和交接按需引用。沿用阶段验收和交付授权，不迁移到集中仓库，也不将沉默视为批准。 |
+
+本轮更新上次记录的 ADR 默认做法。没有项目惯例时，保留旧依据并指向已确认的替代决定，供已有链接和跨会话追溯使用。项目自己的约定优先。
+
 ## vibe ask
 
 2026-12-09 从 vibe 安装包移除 `ask` 命令。以下保留原实现的来源记录。

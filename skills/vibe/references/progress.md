@@ -43,7 +43,7 @@ Read back changed local files or tracker fields after updating. A failed status 
 
 ## Resume and older plans
 
-Read the authority map and current plan first, then inspect the actual code, working changes and linked evidence. Reuse still-applicable results and start at the first unfinished task, acceptance item or review. An old handoff or commit must not overwrite newer live progress.
+Read the authority map and current plan first, then inspect the actual code, working changes and linked evidence. Recheck the accepted spec version and [decisions in force](decisions.md#follow-the-choice) even when all stages and review show passed. A replaced decision can invalidate evidence without changing the code. Hold affected work or delivery until reconciled. Reopen invalidated items within scope, otherwise report what remains stale. Reuse still-applicable results and start at the first unfinished task, acceptance item or review. An old handoff or commit must not overwrite newer live progress.
 
 For an older plan without progress fields, reconstruct only what actual evidence establishes from task output, handoff and detailed commits. Add the minimal index records in its existing location when authorized to maintain plan progress; keep unsupported items unchecked. Preserve existing definitions and paths. A complete stage commit can establish a missing accepted boundary, but a commit message alone is not proof that an unrecorded check ran.
 

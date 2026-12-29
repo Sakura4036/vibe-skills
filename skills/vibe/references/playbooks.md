@@ -6,6 +6,14 @@ Start from the requested outcome and stopping point. Identify the observable dif
 
 For a question, trace primary evidence from the caller to the outcome. Test competing explanations with a read-only observation where possible. For what a change could break elsewhere, use [blast radius](blast-radius.md). Return the answer, evidence, uncertainty and the next discriminating check. A recommendation or diagnosis-only request ends here. Keep code, trackers and project instructions untouched.
 
+For “why did we choose this?” [trace the current decision](decisions.md#follow-the-choice) through its source, implementation and checks. For a request to record an agreed choice, [update its owning document](decisions.md#record-once).
+
+## Decide what to do
+
+For “is this worth doing?” or a technology choice, [research the proposal](research.md). For a recurring tradeoff use [principles](principles.md). For “how do we know it worked?” at project or subsystem scope use [goals](goals.md). Apply existing guidance directly where it settles the question.
+
+For open decisions that span sessions, [chart or resume a Wayfinder map](wayfinder.md). If the choices fit one discussion, [grill](grill.md) them directly. When behavior is settled, move to the requested deliverable. Skip discovery steps that would change no decision.
+
 ## Fix a defect
 
 Reproduce the user's symptom at the affected boundary. Use [diagnosis](diagnosing-bugs.md) for flakiness, unclear causes or regressions that resist a simple test. Trace the first wrong transition. Capture the smallest regression at a [public seam](tdd.md), repair the owner and replay the original scenario. If the requested behavior conflicts with an accepted rule, settle the rule before changing it. A history of the same failure can justify a separate prevention recommendation.

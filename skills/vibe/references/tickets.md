@@ -1,6 +1,6 @@
 # To tickets
 
-Use tickets for independently assignable work. A [plan](planning.md#to-plan) adds stage order, combined acceptance and whole-change review. Either can come first. A ticket already filling a plan task is that task.
+Use tickets for independently assignable work. A [plan](planning.md#to-plan) adds stage order, combined acceptance and whole-change review. Either can come first. A ticket already filling a plan task is that task. [Wayfinder questions](wayfinder.md) resolve uncertainty. Link their confirmed answers from the work they enable.
 
 ## Gather context
 
@@ -29,5 +29,7 @@ Create blockers first. For each ticket include feature and ticket ID, authority,
 Read back each saved item and its edges. Return locators, verified ready work and remaining blockers. Publishing tickets leaves implementation to a separate instruction.
 
 ## Implement a ticket
+
+Check the parent and type first. Never dispatch a [Wayfinder question](wayfinder.md#continue-a-map) as implementation, even when its type is `task`. Explain which decision it unblocks. Continue the map only when requested.
 
 Read the ticket's current authority, confirmed requirements, discussion, plan membership and blocker evidence. A closed issue or ready label alone cannot prove a dependency. Respect stage acceptance and [progress ownership](progress.md). If clear to start, continue at the implementation step in [development](development.md#tdd-and-implement), verify its behavior and return results to the lead or update the authorized status owner. Leave siblings, stage acceptance and parent closure alone.

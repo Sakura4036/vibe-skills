@@ -35,7 +35,7 @@ Skip all preambles and keep prose brief. Use the user's domain language from `GL
 
 ### Summary
 
-Pick the smallest view that makes the key point clear.
+Pick the smallest view that makes the key point clear. Explain consequential [decisions](decisions.md), especially hard-to-reverse changes and their alternatives. Link only records the audience may access. Identify outstanding approvals separately.
 
 - Show logic or an algorithm as pseudocode:
 

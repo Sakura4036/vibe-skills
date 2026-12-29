@@ -4,7 +4,7 @@ Resolve the target repository and read its instructions, current code, relevant 
 
 ## To spec
 
-Synthesize the conversation and codebase evidence already gathered. Read relevant ADRs and [test ambiguous terms against concrete scenarios](domain-modeling.md). Use agreed testing seams; when a proposed new seam would change acceptance, resolve that decision before treating it as agreed.
+Synthesize the conversation and codebase evidence already gathered. Read relevant ADRs and [test ambiguous terms against concrete scenarios](domain-modeling.md). Follow linked research and Wayfinder answers. [Record or reference significant choices](decisions.md#record-once), separating findings from decisions. State which project outcome a requirement serves. Only agreed guarantees enter acceptance. Use agreed testing seams. When a proposed new seam would change acceptance, resolve that decision first.
 
 For a new local feature, write `spec.md` under its [feature directory](planning-storage.md#local-files); honor an explicit path and existing project layout. For tracker storage, write or update the spec issue in the resolved project. Record its identity, authority and draft status. Update a referenced existing spec instead of creating a parallel copy. Use Matt's spec structure, scaled to the feature:
 
@@ -17,7 +17,7 @@ For a new local feature, write `spec.md` under its [feature directory](planning-
 
 Describe each material scenario in the project's domain language, from user action to observable outcome. Distinguish decisions from assumptions. Resolve material open requirements through `grill` when the user wants that discussion. Link related source, decisions and tests. Read back the saved content and its authority. A requested draft-only run returns the draft without publishing.
 
-Return the spec for the user's confirmation before planning or building from it. Record confirmation against that spec version at its authority. If the user already confirmed this version, proceed within the requested scope. A later proposal to change accepted behavior returns to the user for a decision; keep the accepted version identifiable while a revision is proposed.
+Return the spec for the user's confirmation before planning or building from it. Record confirmation against that spec version at its authority. If the user already confirmed this version, proceed within the requested scope. A later proposal to change accepted behavior returns to the user for a decision. Keep the accepted version identifiable and [trace replacements into affected work](decisions.md#follow-the-choice). Confirmation of one choice does not confirm a rewritten spec.
 
 ## To plan
 

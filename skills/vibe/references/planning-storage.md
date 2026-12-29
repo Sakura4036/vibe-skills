@@ -1,6 +1,6 @@
 # Planning storage
 
-Resolve storage before `to-spec`, `to-plan` or `to-tickets` writes an artifact. Read the target's instructions, existing artifact and planning configuration. Use this order:
+Resolve storage before `to-spec`, `to-plan`, `to-tickets` or [Wayfinder](wayfinder.md#keep-one-map) writes an artifact. Read the target's instructions, existing artifact and planning configuration. Use this order:
 
 1. The user's explicit output destination for this invocation, including a path or issue URL designated for writing.
 2. The artifact's recorded authority when revising; otherwise the current feature's recorded storage choice. New plans and tickets inherit their source feature’s recorded choice unless overridden. A reference supplied as input alone does not direct writes to its URL.

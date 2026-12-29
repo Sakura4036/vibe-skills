@@ -14,6 +14,8 @@ Read the authoritative progress first and compare its evidence with this checkou
 
 ## Dispatch the current stage
 
+Check [decisions the stage relies on](decisions.md#follow-the-choice) against the confirmed scope. Pass relevant pointers with each assignment. Collect significant choices and their reasons with task results. The lead reconciles them at their existing owners within scope.
+
 1. Identify unfinished ready tasks from their authoritative states and blocking dependencies. Reuse verified done tasks. Reconcile an abandoned doing task with actual edits before reassigning it. For older plans, infer missing blockers and files from the definitions and code. Where independence is unclear, run tasks in sequence.
 2. Record the stage and assigned tasks as doing, then assign each ready task to an implementer subagent. Point it to the spec, stage, task authority and [single-task implementation rules](development.md#tdd-and-implement). Pass its write scope, acceptance surface, test scope and Git instructions explicitly. In the shared checkout, workers return their diff and results to the lead. The lead owns shared progress records and authorized commits or delivery.
 3. Use the current checkout. Run ready tasks concurrently only when their write sets are disjoint, including shared tests and fixtures. Serialize tasks that touch the same file. If an implementer discovers it needs a file another task owns, have it report that before editing the file and reschedule the overlapping work. Create worktrees only on explicit request. Before parallel live checks, confirm each run owns its test state. Schedule shared-instance checks in sequence.

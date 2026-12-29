@@ -1,6 +1,6 @@
 ---
 name: vibe
-description: "My coding workflow: set up a repo, write specs, tickets and staged plans, find refactoring opportunities, design deep modules, implement or resume a plan, verify, review, check blast radius, open a PR and hand off. Use when the user invokes vibe or asks to plan, refactor, design a module or interface, execute a plan, verify, review or ship a change. Keywords: spec, plan, sharpen, architect, refactor, architecture, interface design, handoff, review, blast radius, what could this break, 写 spec, 拆工单, 拆 plan, 重构, 架构, 设计接口, 模块设计, 按 plan 执行, 执行到 PR, 交接, 代码审查, 影响范围, 会影响哪里."
+description: "My coding workflow: set up a repo, define project principles and goals, research proposals, map decisions with Wayfinder, write specs, tickets and staged plans, find refactoring opportunities, design deep modules, implement or resume a plan, verify, review, check blast radius, open a PR and hand off. Use when the user invokes vibe or asks to evaluate a project tradeoff, plan, refactor, design a module or interface, execute a plan, verify, review or ship a change. Keywords: spec, plan, sharpen, architect, refactor, architecture, interface design, handoff, review, blast radius, what could this break, 项目原则, 项目目标, 技术选型, 决策地图, 写 spec, 拆工单, 拆 plan, 重构, 架构, 设计接口, 模块设计, 按 plan 执行, 执行到 PR, 交接, 代码审查, 影响范围, 会影响哪里."
 ---
 
 # Vibe
@@ -15,6 +15,10 @@ Read the named command’s bundled procedure. For an unknown explicit command, l
 | `subagent` | [Switch the current task to delegation](#delegation) and continue its remaining work. |
 | `repeat` | [Restate the goal and wait for confirmation](references/repeat.md). |
 | `reframe` | [Teach the terms for the problem and rewrite the request using them](references/reframe.md). Explicit request only. |
+| `principles` | [Derive and test project tradeoffs against decisions and exceptions](references/principles.md). |
+| `goals` | [Define success for a project or subsystem and check how a metric could mislead](references/goals.md). |
+| `research` | [Investigate a question or test a proposal against the current approach](references/research.md). |
+| `wayfinder` | [Chart or resume a map of decisions too large for one session](references/wayfinder.md). |
 | `grill` | [Settle open behavior and interaction decisions in rounds](references/grill.md). |
 | `to-spec` | [Write a specification using the project's default storage or this invocation's override](references/planning.md#to-spec). |
 | `to-tickets` | [Split a conversation, spec or plan into independently verifiable tickets and blockers](references/tickets.md). |
@@ -61,6 +65,8 @@ When delegating, the conversation lead sets the number of subagents by how the w
 Answer a simple question from evidence. For a small, settled local change, inspect the owner, make the smallest patch and exercise the affected entry point. Skip planning artifacts. Use TDD for requested or risky changes and regressions.
 
 For compound goals, ambiguity, recovery or material risk, choose a [playbook](references/playbooks.md). For an existing plan [resume from current progress](references/implement-plan.md#resume-in-a-new-session). Use the table directly for a single clear workflow. Run setup, verification initialization, dependency installs, reframe, moonshot, no-comments and no-prose only on request.
+
+For consequential choices, [reuse and trace decisions](references/decisions.md) in the project's own documents. Keep advice and draft-only work in chat. Save only within the requested scope.
 
 ## Working principles
 

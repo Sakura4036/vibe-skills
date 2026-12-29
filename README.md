@@ -85,6 +85,10 @@ $vibe no-prose audit 只列出可以删除的内容和依据。by subagents
 | `$vibe subagent` | 将当前任务剩余工作交给子 agent，主 agent 决定数量并负责监督和验收。 |
 | `$vibe repeat` | 复述目标、约束和成功示例，等你确认。 |
 | `$vibe reframe` | 从原始描述和代码中辨别问题，用有出处的专业术语和相邻领域的经验重写需求。仅显式调用。 |
+| `$vibe principles` | 从实际取舍中提炼项目或子系统的设计原则，用反例检验适用范围。 |
+| `$vibe goals` | 定义项目和子系统的成功标准、测量方法与不能退化的结果。 |
+| `$vibe research` | 查证事实，或比较提议、现状与替代方案，用可复查的证据给出建议。 |
+| `$vibe wayfinder` | 为跨会话的未决问题建立或续接决策地图，找出当前能解决的下一项。 |
 | `$vibe grill` | 结合代码逐项讨论需求中的未决问题。 |
 | `$vibe to-spec` | 将谈定的需求保存为本地文件或 tracker 规格，支持本次覆盖。 |
 | `$vibe to-tickets` | 将讨论、规格或已有计划拆成可独立验收的工单，标明依赖，确认后按要求保存。 |
@@ -108,6 +112,39 @@ $vibe no-prose audit 只列出可以删除的内容和依据。by subagents
 | `$vibe unslop` | 精简文字，保留原意、术语和引用。 |
 | `$vibe moonshot` | 不带目标时，先从项目中找出值得挑战的问题供你选择。给出目标时，实测基线，尝试突破并验证结果。 |
 | `$vibe auto` | 根据任务选择流程。省略命令时默认使用。 |
+
+### 判断一个想法是否值得做
+
+以搜索为例，三个命令可以单独使用。已有原则和目标能回答问题时，直接沿用。
+
+```text
+$vibe principles 实时搜索时宁可浪费一次请求也不能显示上次输入的结果。帮我检查这条原则有哪些例外，只讨论。
+$vibe goals 搜索要节省计费单元，又不能让人等太久。帮我拟一套能从回放数据验证的目标。
+$vibe research 结合搜索目标和 replay.csv，值得加 50 ms 防抖吗？
+```
+
+[原则](skills/vibe/references/principles.md)说明冲突时优先保什么。例如用户主动打开历史搜索时，可以看以前的结果。[目标](skills/vibe/references/goals.md)说明怎样判断改善。只数旧结果出现的次数会漏掉“始终不显示结果”的故障。[研究](skills/vibe/references/research.md)会在相同输入下比较显示内容、等待时间和计费。缺少计费数据时，会指出还需怎样验证。
+
+默认在对话里给出建议。要求保存时，优先更新项目已有的对应文档。没有合适位置时沿用项目布局，缺省使用 `docs/agents/design-principles.md`、`docs/agents/project-goals.md` 和 `docs/research/` 下的单份研究笔记。`setup` 只给已有资料补导航。提议、实测结果和用户确认的要求分开记录。
+
+### 跨会话解决未决问题
+
+一个讨论能解决的选择直接用 `grill`。当多个问题互相依赖、需要分几次讨论时，用 [Wayfinder](skills/vibe/references/wayfinder.md)。先确定这次要决定什么，再把能说清的问题写成决策票。调研、原型和必要准备可以解除阻塞，涉及人的选择等本人回答。
+
+```text
+$vibe wayfinder 我们要定旧链接迁移政策。先查旧链接能否唯一识别账户，再决定有歧义时怎么办。只把地图和问题保存到 migration/wayfinder/。
+$vibe wayfinder 续接 migration/wayfinder/map.md，推进下一项并更新本地记录。
+```
+
+地图沿用[规划保存约定](skills/vibe/references/planning-storage.md)，支持本地和 tracker。本地默认保存在功能目录的 `wayfinder/map.md`，问题放在同级 `issues/` 下。只问进展时不领取或更新问题。没有可领取的票，也可能还有人正在处理，或还有范围内的问题没明确。等这些问题都解决，再把结论交给 spec 或下一步工作。决策票不能直接当作开发任务执行。
+
+### 追踪一项决定
+
+```text
+$vibe 为什么当时允许旧请求继续跑？查一下谁做的决定、哪些功能依赖它，哪些结果已经验证。只读。
+```
+
+Vibe 在项目已有的 spec、ADR 或工单中[记录重要选择](skills/vibe/references/decisions.md)，保留依据、否决过的替代方案、决策者和影响范围。其他文档按标题链接原记录。比如 spec 里“只显示最后一次输入的结果”链接到选择依据，任务引用该要求，阶段验收行链接乱序回放结果。变更决定时保留旧依据，检查哪些任务和验收需要重开。确认一项选择不会自动确认整份新 spec，也不会授予实施或发布权限。
 
 ### 把想法说准确
 

@@ -4,7 +4,7 @@ Start the document with the date and time you wrote it. Tell the next agent that
 
 Include the next `$vibe` command or route, linking the plan and the package procedure it needs. Carry forward the user's explicit delegation preference for unfinished work. Recheck worker availability and ownership on resume. The next session can use this installed package alone.
 
-Do not duplicate content already captured in other artifacts (specs, plans, ADRs, issues, commits, diffs). Reference them by path or URL instead.
+Reference existing artifacts by path or URL. Link the decisions in force and flag unresolved choices and what each blocks. For [Wayfinder](wayfinder.md#continue-a-map), point to the map, current question, ownership and relevant evidence. Recheck eligibility on resume.
 
 Redact any sensitive information, such as API keys, passwords, or personally identifiable information.
 

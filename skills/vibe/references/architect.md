@@ -41,6 +41,7 @@ Present the shapes in the conversation as code blocks; don't write them into the
 
 Compare the shapes on:
 
+- **Project tradeoffs**: which [accepted decisions](decisions.md) and goals favor a shape, and what each alternative costs.
 - **Depth**: leverage at the interface; how much behavior a caller gets per fact it must learn.
 - **Locality**: where future change, bugs and verification concentrate.
 - **Seam placement**: one adapter means a hypothetical seam, two means a real one. Don't introduce a seam nothing varies across.
@@ -63,7 +64,7 @@ Capture resolved terms in the relevant glossary when authorized. Keep unresolved
 
 When the frontier is empty and the user confirms the shared understanding, write a [spec](planning.md#to-spec). Its implementation and testing decisions record:
 
-- The chosen interface, with invariants and error modes, and a usage example.
+- The chosen interface, with invariants and error modes, a usage example and the [reason other shapes lost](decisions.md#record-once).
 - What moves behind the seam, the dependency category and the adapters.
 - The owner of each piece of state.
 - The oracle: for a sharpen candidate, the check from its card; otherwise the observable result that shows the shape works, such as existing behavior tests passing through the new interface.

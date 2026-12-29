@@ -52,6 +52,8 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 
 Issue both sub-agent calls together and aggregate their reports. They read the same captured scope. If subagents are unavailable, report that limitation and perform two separate passes; an independent plan reviewer remains pending until a fresh reviewer is available.
 
+Supply [current decisions](decisions.md#find-the-current-decision) to the relevant reviewer. Check applicable project principles and exceptions under Standards. Check agreed outcomes and their evidence under Spec. A proposal, an aspirational target or a superseded choice cannot add a requirement. Flag a consequential choice that exceeds the delegated scope.
+
 **Standards sub-agent prompt** should include:
 
 - The captured comparison commands, commit list, scoped working changes and new files.
