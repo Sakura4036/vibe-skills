@@ -9,11 +9,11 @@ Synthesize the conversation and codebase evidence already gathered. Read relevan
 For a new local feature, write `spec.md` under its [feature directory](planning-storage.md#local-files); honor an explicit path and existing project layout. For tracker storage, write or update the spec issue in the resolved project. Record its identity, authority and draft status. Update a referenced existing spec instead of creating a parallel copy. Use Matt's spec structure, scaled to the feature:
 
 - **Problem statement.** The user's problem, current behavior and supporting evidence.
-- **Solution.** The intended behavior from the user's perspective.
+- **Solution.** Describe what must work for the user even if optional improvements are skipped.
 - **User stories.** Cover the material actors, scenarios and boundaries, with an observable result for each. Use actor, action and benefit where useful.
 - **Implementation decisions.** Agreed module responsibilities, public interfaces, schemas, interactions, compatibility and constraints. For a material invariant, name its owner and the [constraint](constraints.md) that prevents or detects misuse. Keep speculative file layouts out of the behavioral contract. Link existing source and ADRs; include a decision-rich prototype snippet when it states the decision more precisely than prose.
 - **Testing decisions.** Agreed public seams, existing test examples and the verification layer for each material acceptance criterion.
-- **Out of scope and further notes.** Exclusions, remaining questions and assumptions, distinguished from confirmed decisions.
+- **Out of scope and further notes.** Distinguish agreed exclusions and deferrals from unresolved questions and assumptions.
 
 Describe each material scenario in the project's domain language, from user action to observable outcome. Distinguish decisions from assumptions. Resolve material open requirements through `grill` when the user wants that discussion. Link related source, decisions and tests. Read back the saved content and its authority. A requested draft-only run returns the draft without publishing.
 
@@ -25,7 +25,7 @@ Build from the accepted spec or confirmed decisions and inspect the actual imple
 
 Apply the [slicing rules](tickets.md#slice-the-work) inside the requested stage boundaries. Preserve separately accepted stages such as pure logic followed by page integration. Reuse [existing tickets and status owners](tickets.md#save-and-read-back), including when the plan lives elsewhere. A plan can define its own tasks directly. No separate ticket publication or extra confirmation round is required.
 
-Trace each behavioral acceptance item to an agreed decision or an existing contract. Carry the same short scenario name, example or link into the relevant task and [observation](verification.md#record-a-run). Reuse existing IDs if helpful. Skip a separate coverage ledger. Apply the [open-choice check](domain-modeling.md#check-open-choices) to the overview, tasks and tests. Ask for the decision before the affected work needs it.
+Plan the smallest observable case of the required outcome first, leaving optional work undone. Trace each behavioral acceptance item to an agreed decision or an existing contract. Carry the same short scenario name, example or link into the relevant task and [observation](verification.md#record-a-run). Reuse existing IDs if helpful. Skip a separate coverage ledger. Apply the [open-choice check](domain-modeling.md#check-open-choices) to the overview, tasks and tests. Ask for the decision before the affected work needs it.
 
 Lay out local artifacts as described in [local files](planning-storage.md#local-files).
 

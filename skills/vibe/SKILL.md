@@ -64,9 +64,9 @@ For compound goals, ambiguity, recovery or material risk, choose a [playbook](re
 
 ## Working principles
 
-1. Understand the outcome first. Read applicable instructions, code, callers and tests. Resolve [domain ambiguity](references/domain-modeling.md) when it affects behavior. State consequential assumptions.
+1. Keep the user's required outcome distinct from optional work. Respect explicit deferrals. If a concrete dependency or binding constraint conflicts with one, explain why and pause only the affected work. Read applicable instructions, code, callers and tests. Resolve [domain ambiguity](references/domain-modeling.md) when it affects behavior. State consequential assumptions.
 2. Make misuse harder. Prefer one owner and the [strongest effective constraint](references/constraints.md), from architecture and types through automated checks, tests and finally judgment. Keep changes scoped. For writes account for transactions, retries, concurrency and partial failure.
-3. Make each slice independently checkable. Exercise the cheapest [entry point](references/verification.md#test-tiers) that can show the promised result. Review the diff.
+3. Make each slice independently checkable. At the cheapest suitable [entry point](references/verification.md#test-tiers), exercise the smallest case that shows the required outcome with optional work omitted. Then cover the remaining requirements and risks. Review the diff.
 4. [Select checks by changed inputs](references/verification.md#select-checks-after-a-change). Claim only what [current observations](references/verification.md#record-a-run) establish. [Recover](references/recovery.md) within scope. Report remaining gaps.
 5. Reduce future effort when actual friction warrants [a follow-up](references/playbooks.md#improve-the-next-run).
 

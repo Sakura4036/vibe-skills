@@ -62,7 +62,7 @@ Issue both sub-agent calls together and aggregate their reports. They read the s
 
 - The diff command and commit list.
 - The path or fetched contents of the spec.
-- The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding."
+- The brief: "Report missing, partial or incorrectly implemented requirements and unrequested behaviour. For an added restriction, identify the failure it prevents or the contract it serves. If it blocks a valid case, show what can safely stay unchanged or be deferred and suggest a narrower check. Quote the spec line for each finding."
 
 If the spec is missing, skip the Spec sub-agent and note this in the final report.
 
