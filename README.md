@@ -4,7 +4,9 @@ Vibe 是一个适用于 Codex 和 Claude Code 的编码技能，帮你把已确�
 
 [安装](#安装) · [开发流程](#一般开发流程) · [命令索引](#按任务选命令) · [示例](#命令示例) · [参考](#references)
 
-![Vibe 的六层架构。项目知识指导调研和讨论，确认的决策指导开发与交付，再通过验证、审查和复盘持续改进。](docs/vibe/diagrams/overview.svg)
+<p align="center">
+  <a href="docs/vibe/diagrams/overview.svg"><img src="docs/vibe/diagrams/overview.svg" width="480" alt="Vibe 的六层架构。项目知识指导调研和讨论，确认的决策指导开发与交付，再通过验证、审查和复盘持续改进。"></a>
+</p>
 
 图中的项目资料和方法按需选用。比如在 Codex 中修一个小问题，直接说清**要改什么、怎么验收、做到哪一步就停**。
 
@@ -56,7 +58,9 @@ Vibe 可独立安装，测试工具、凭据和运行环境由目标项目提供
 
 直接说目标时，[`auto`](skills/vibe/references/playbooks.md) 会选择路径。改动明确就直接实现、验证、审查。需求未定先用 `grill` 讨论，疑难故障先用 `diagnose` 定位。
 
-![从 auto 开始。需求未定先 grill，疑难故障先 diagnose。实现、验证和审查通过后，本地汇报或按授权交付 PR。](docs/vibe/diagrams/development.svg)
+<p align="center">
+  <a href="docs/vibe/diagrams/development.svg"><img src="docs/vibe/diagrams/development.svg" width="700" alt="从 auto 开始。需求未定先 grill，疑难故障先 diagnose。实现、验证和审查通过后，本地汇报或按授权交付 PR。"></a>
+</p>
 
 **分阶段开发**时，用 `to-spec` 写规格，确认后再用 `to-plan` 拆阶段。每个阶段都要验证各项改动能否一起工作，全部通过后再独立审查。
 
@@ -80,7 +84,9 @@ $vibe implement 执行到 PR，目标分支 main。
 
 ### 需求与决策
 
-![用 repeat 和 reframe 说清需求，用 principles、goals、research 判断方案，用 wayfinder 追踪未决问题，用 to-spec 写规格。](docs/vibe/diagrams/decisions.svg)
+<p align="center">
+  <a href="docs/vibe/diagrams/decisions.svg"><img src="docs/vibe/diagrams/decisions.svg" width="700" alt="用 repeat 和 reframe 说清需求，用 principles、goals、research 判断方案，用 wayfinder 追踪未决问题，用 to-spec 写规格。"></a>
+</p>
 
 一次能谈完的选择用 `grill`。多个问题相互依赖，需要跨会话推进时，用 `wayfinder` 建立决策地图。
 
@@ -90,7 +96,9 @@ $vibe implement 执行到 PR，目标分支 main。
 
 ### 开发与交接
 
-![按任务选择 to-tickets、to-plan 或 subagent。用 sharpen、architect、tdd 设计和实现，用 blast-radius、handoff、pr 检查和交接。](docs/vibe/diagrams/delivery.svg)
+<p align="center">
+  <a href="docs/vibe/diagrams/delivery.svg"><img src="docs/vibe/diagrams/delivery.svg" width="700" alt="按任务选择 to-tickets、to-plan 或 subagent。用 sharpen、architect、tdd 设计和实现，用 blast-radius、handoff、pr 检查和交接。"></a>
+</p>
 
 工单适合独立分派，计划适合分阶段验收，也能沿用已有工单。两者都支持[保存到本地或工单系统](skills/vibe/references/planning-storage.md)。
 
@@ -98,7 +106,9 @@ Vibe 按需派工，主 agent 负责验收。想指定子 agent 协作，可在�
 
 ### 项目配置与维护
 
-![用 setup、create-verification、maintain-verification 配置项目，用 retro、correct、moonshot 改进工作，用 unslop、no-comments、no-prose 精简内容。](docs/vibe/diagrams/maintenance.svg)
+<p align="center">
+  <a href="docs/vibe/diagrams/maintenance.svg"><img src="docs/vibe/diagrams/maintenance.svg" width="700" alt="用 setup、create-verification、maintain-verification 配置项目，用 retro、correct、moonshot 改进工作，用 unslop、no-comments、no-prose 精简内容。"></a>
+</p>
 
 `no-comments` 和 `no-prose` 默认会修改文件。只想看建议时加 `audit`，例如 `$vibe no-prose audit AGENTS.md`。
 
