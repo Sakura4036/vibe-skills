@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 361" width="920" height="361" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">Vibe · 需求与决策</title>
+  <desc id="desc">repeat 复述目标，等待确认，reframe 厘清术语，改写需求，principles 用实例检验取舍原则，goals 定义可验证的成功标准，research 用实测证据比较方案，wayfinder 跨会话追踪未决问题，to-spec 把已确认的需求写成规格。</desc>
+  <style>
+    svg{--paper:#f8fafc;--rule:#d9e2ea;--text:#15243a;--muted:#465970}
+    .mint{--line:#007761;--tint:#e0f6ef;--border:#96d7c3}
+    .iris{--line:#5b4ac1;--tint:#f0edff;--border:#c6bcfa}
+    .ochre{--line:#935018;--tint:#fff2da;--border:#e6c281}
+    .ink{--line:#94f0cc;--tint:#182941;--border:#182941;--text:#fff;--muted:#e1eaf3}
+    .orange{--line:#b7462e}
+    @media (prefers-color-scheme:dark){
+      svg{--paper:#101923;--rule:#2d3c4e;--text:#edf3fa;--muted:#bfcedd}
+      .mint{--line:#62dfbd;--tint:#103631;--border:#24665a}
+      .iris{--line:#c7b8ff;--tint:#282548;--border:#594e8f}
+      .ochre{--line:#ffc572;--tint:#3e2d1e;--border:#79522b}
+      .ink{--line:#087159;--tint:#deebf5;--border:#deebf5;--text:#14283d;--muted:#3b506b}
+      .orange{--line:#ff9f87}
+    }
+    text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;fill:var(--text)}
+    .cmd{font:700 18px ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;letter-spacing:-.4px}
+    .secondary{font-size:16px;fill:var(--muted)}
+    .icon{fill:none;stroke:var(--line);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+    .heading{font-size:20px;font-weight:680}
+    .tile{fill:var(--tint);stroke:var(--border)}
+    .twig{fill:none;stroke:var(--border);stroke-width:2;stroke-linecap:round}
+    .dot{fill:var(--line)}
+  </style>
+  <rect x="1" y="1" width="918" height="359" rx="20" fill="var(--paper)" stroke="var(--rule)"/>
+  <path d="M297 28V333M592 28V333" stroke="var(--rule)"/>
+  <g id="clarify" class="mint" transform="translate(23 0)">
+    <g class="mint" transform="translate(0 28)">
+      <rect class="tile" width="42" height="42" rx="12"/><path class="icon" transform="translate(9 9)" d="M3 16V5h18v11H9l-5 4v-4ZM7 9h10M7 12h6"/>
+      <text x="55" y="17" class="heading">说清需求</text>
+      <text x="55" y="40" class="secondary">我们理解一致吗？</text>
+    </g>
+    <path class="twig" d="M21 76V224"/>
+    <g transform="translate(0 116)">
+      <path class="twig" d="M21 0q0 15 15 15h5"/><circle class="dot" cx="44" cy="15" r="3.5"/>
+      <text class="cmd" x="55" y="21">repeat</text>
+      <text class="secondary" x="55" y="45">复述目标，等待确认</text>
+    </g>
+    <g transform="translate(0 224)">
+      <path class="twig" d="M21 0q0 15 15 15h5"/><circle class="dot" cx="44" cy="15" r="3.5"/>
+      <text class="cmd" x="55" y="21">reframe</text>
+      <text class="secondary" x="55" y="45">厘清术语，改写需求</text>
+    </g>
+  </g>
+  <g id="evaluate" class="iris" transform="translate(318 0)">
+    <g class="iris" transform="translate(0 28)">
+      <rect class="tile" width="42" height="42" rx="12"/><path class="icon" transform="translate(9 9)" d="M3 20h18M5 16v-5M11 16V4M17 16V8"/>
+      <text x="55" y="17" class="heading">判断方案</text>
+      <text x="55" y="40" class="secondary">这个想法值得做吗？</text>
+    </g>
+    <path class="twig" d="M21 76V254"/>
+    <g transform="translate(0 90)">
+      <path class="twig" d="M21 0q0 15 15 15h5"/><circle class="dot" cx="44" cy="15" r="3.5"/>
+      <text class="cmd" x="55" y="21">principles</text>
+      <text class="secondary" x="55" y="45">用实例检验取舍原则</text>
+    </g>
+    <g transform="translate(0 172)">
+      <path class="twig" d="M21 0q0 15 15 15h5"/><circle class="dot" cx="44" cy="15" r="3.5"/>
+      <text class="cmd" x="55" y="21">goals</text>
+      <text class="secondary" x="55" y="45">定义可验证的成功标准</text>
+    </g>
+    <g transform="translate(0 254)">
+      <path class="twig" d="M21 0q0 15 15 15h5"/><circle class="dot" cx="44" cy="15" r="3.5"/>
+      <text class="cmd" x="55" y="21">research</text>
+      <text class="secondary" x="55" y="45">用实测证据比较方案</text>
+    </g>
+  </g>
+  <g id="record" class="ochre" transform="translate(615 0)">
+    <g class="ochre" transform="translate(0 28)">
+      <rect class="tile" width="42" height="42" rx="12"/><path class="icon" transform="translate(9 9)" d="M6 3h9l4 4v14H6ZM14 3v5h5M9 12h7M9 16h5"/>
+      <text x="55" y="17" class="heading">记录决策</text>
+      <text x="55" y="40" class="secondary">哪些选择还有待确认？</text>
+    </g>
+    <path class="twig" d="M21 76V224"/>
+    <g transform="translate(0 116)">
+      <path class="twig" d="M21 0q0 15 15 15h5"/><circle class="dot" cx="44" cy="15" r="3.5"/>
+      <text class="cmd" x="55" y="21">wayfinder</text>
+      <text class="secondary" x="55" y="45">跨会话追踪未决问题</text>
+    </g>
+    <g transform="translate(0 224)">
+      <path class="twig" d="M21 0q0 15 15 15h5"/><circle class="dot" cx="44" cy="15" r="3.5"/>
+      <text class="cmd" x="55" y="21">to-spec</text>
+      <text class="secondary" x="55" y="45">把已确认的需求写成规格</text>
+    </g>
+  </g>
+</svg>

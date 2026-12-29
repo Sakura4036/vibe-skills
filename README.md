@@ -1,6 +1,12 @@
 # Vibe Skills
 
-Vibe 是一个适用于 Codex 和 Claude Code 的编码技能。说清**要改什么、怎么验收、做到哪一步就停**。下面以 Codex 的 `$vibe` 为例。
+Vibe 是一个适用于 Codex 和 Claude Code 的编码技能，帮你把已确认的决策落实到代码和验收标准中。
+
+[安装](#安装) · [开发流程](#一般开发流程) · [命令索引](#按任务选命令) · [示例](#命令示例) · [参考](#references)
+
+![Vibe 的六层架构。项目知识指导调研和讨论，确认的决策指导开发与交付，再通过验证、审查和复盘持续改进。](docs/vibe/diagrams/overview.svg)
+
+图中的项目资料和方法按需选用。比如在 Codex 中修一个小问题，直接说清**要改什么、怎么验收、做到哪一步就停**。
 
 ```text
 $vibe 修复搜索乱序，补回归测试，先别提交。
@@ -48,24 +54,9 @@ Vibe 可独立安装，测试工具、凭据和运行环境由目标项目提供
 
 ## 一般开发流程
 
-直接说目标时，[`auto`](skills/vibe/references/playbooks.md) 会选择路径。你也可以只调用其中一步，例如 `$vibe review 审查当前改动，只报告问题`。
+直接说目标时，[`auto`](skills/vibe/references/playbooks.md) 会选择路径。改动明确就直接实现、验证、审查。需求未定先用 `grill` 讨论，疑难故障先用 `diagnose` 定位。
 
-```mermaid
----
-config:
-  flowchart: { nodeSpacing: 14, rankSpacing: 36, padding: 8 }
----
-flowchart TD
-    A(["auto · 选择路径"]) -->|需求待定| G["grill<br/>讨论需求边界"]
-    A -->|改动明确| I["implement<br/>实现或续做"]
-    A -->|疑难故障| D["diagnose<br/>复现并定位"]
-    G -->|确认并要求实现| I
-    D -->|要求修复| I
-    I --> V["verify<br/>验证实际结果"] --> R["review<br/>核对规格和规范"]
-    R -->|按授权修复| I
-    R -->|本地验收通过| L(["汇报结果"])
-    R -->|通过且已授权开 PR| P(["创建或更新 PR<br/>核对远端和 CI"])
-```
+![从 auto 开始。需求未定先 grill，疑难故障先 diagnose。实现、验证和审查通过后，本地汇报或按授权交付 PR。](docs/vibe/diagrams/development.svg)
 
 **分阶段开发**时，用 `to-spec` 写规格，确认后再用 `to-plan` 拆阶段。每个阶段都要验证各项改动能否一起工作，全部通过后再独立审查。
 
@@ -83,26 +74,15 @@ $vibe implement 执行到 PR，目标分支 main。
 
 ## 按任务选命令
 
-`$vibe <命令> <任务描述>`
+只做其中一步时，用 `$vibe <命令> <任务描述>`，例如 `$vibe review 审查当前改动，只报告问题`。
 
 [需求与决策](#需求与决策) · [开发与交接](#开发与交接) · [项目配置与维护](#项目配置与维护) · [命令示例](#命令示例)
 
 ### 需求与决策
 
-```mermaid
----
-config:
-  flowchart: { nodeSpacing: 14, rankSpacing: 36, padding: 8 }
----
-flowchart LR
-    A("说清需求") -->|复述并等你确认| B["repeat"]
-    A -->|厘清术语再改写| C["reframe"]
-    D("判断方案") -->|提炼取舍原则| E["principles"]
-    D -->|定义成功标准| F["goals"]
-    D -->|用证据比较方案| G["research"]
-    H("记录决策") -->|跨会话维护决策地图| J["wayfinder"]
-    H -->|把共识写成规格| K["to-spec"]
-```
+![用 repeat 和 reframe 说清需求，用 principles、goals、research 判断方案，用 wayfinder 追踪未决问题，用 to-spec 写规格。](docs/vibe/diagrams/decisions.svg)
+
+一次能谈完的选择用 `grill`。多个问题相互依赖，需要跨会话推进时，用 `wayfinder` 建立决策地图。
 
 **搜索值得加 50 ms 防抖吗？** 用 `principles` 明确结果正确性优先，用 `goals` 约定延迟上限和减少请求的目标，再用 `research` 回放同一组输入，比较显示结果、延迟和请求量。
 
@@ -110,22 +90,7 @@ flowchart LR
 
 ### 开发与交接
 
-```mermaid
----
-config:
-  flowchart: { nodeSpacing: 14, rankSpacing: 36, padding: 8 }
----
-flowchart LR
-    A("安排工作") -->|拆出独立工单| B["to-tickets"]
-    A -->|规划阶段与验收| C["to-plan"]
-    A -->|分派剩余工作| D["subagent"]
-    E("开发与验证") -->|找重构机会| F["sharpen"]
-    E -->|比较接口设计| G["architect"]
-    E -->|先写失败测试| H["tdd"]
-    E -->|只读核查影响| I["blast-radius"]
-    J("交接工作") -->|写进度和下一步| K["handoff"]
-    J -->|起草 PR 文案| L["pr"]
-```
+![按任务选择 to-tickets、to-plan 或 subagent。用 sharpen、architect、tdd 设计和实现，用 blast-radius、handoff、pr 检查和交接。](docs/vibe/diagrams/delivery.svg)
 
 工单适合独立分派，计划适合分阶段验收，也能沿用已有工单。两者都支持[保存到本地或工单系统](skills/vibe/references/planning-storage.md)。
 
@@ -133,22 +98,7 @@ Vibe 按需派工，主 agent 负责验收。想指定子 agent 协作，可在�
 
 ### 项目配置与维护
 
-```mermaid
----
-config:
-  flowchart: { nodeSpacing: 14, rankSpacing: 36, padding: 8 }
----
-flowchart LR
-    A("配置项目") -->|整理项目指引| B["setup"]
-    A -->|建立验证技能| C["create-verification"]
-    A -->|更新验证步骤| D["maintain-verification"]
-    E("改进工作") -->|复盘会话| F["retro"]
-    E -->|预防重复错误| G["correct"]
-    E -->|挑战量化目标| H["moonshot"]
-    I("精简内容") -->|润色文字| J["unslop"]
-    I -->|清理冗余注释| K["no-comments"]
-    I -->|精简 Agent 指令| L["no-prose"]
-```
+![用 setup、create-verification、maintain-verification 配置项目，用 retro、correct、moonshot 改进工作，用 unslop、no-comments、no-prose 精简内容。](docs/vibe/diagrams/maintenance.svg)
 
 `no-comments` 和 `no-prose` 默认会修改文件。只想看建议时加 `audit`，例如 `$vibe no-prose audit AGENTS.md`。
 
@@ -195,4 +145,25 @@ flowchart LR
 
 </details>
 
-[工作流对照与局限](docs/vibe/workflow-trial.md) · [第三方技能来源与版本](docs/third-party-skills.md#vibe) · [MIT 许可](LICENSE)
+## References
+
+Vibe 可独立使用，无需另装以下技能。
+
+| Skill 仓库 | Vibe 参考的内容 |
+| --- | --- |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | Matt Pocock 的需求讨论、Wayfinder、任务拆分、TDD 与代码审查 |
+| [cursor/plugins](https://github.com/cursor/plugins) · [pstack](https://github.com/cursor/plugins/tree/572c11662fb2a377c3704d21a73bd0ab1034459f/pstack) | Lauren Tan 的架构设计、真实场景验证、影响分析与纠错 |
+| [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | 澄清假设、保持简单、限制改动范围、明确验收标准 |
+| [humanlayer/skills](https://github.com/humanlayer/skills) · [show-me](https://github.com/humanlayer/skills/tree/4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329/plugins/show-me) | Dex Horthy 的变更图示方法，经 Matt 的 `pr` 技能引入 |
+
+本页图示基于 [tt-a1i/archify](https://github.com/tt-a1i/archify) 绘制。
+
+<details>
+<summary>其他对照项目与历史参考</summary>
+
+- 页面生成与界面设计的归档项目包括 [QingYunA/answer-me-with-html](https://github.com/QingYunA/answer-me-with-html)、[Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill)、[pbakaus/impeccable](https://github.com/pbakaus/impeccable) 和 [edisonmbli/refactoring-ui-skill](https://github.com/edisonmbli/refactoring-ui-skill)。
+- 已移除的 [`ask` 命令](docs/third-party-skills.md#vibe-ask)参考了 [inbarajaldrin/devdroid](https://github.com/inbarajaldrin/devdroid) 和 [hunvreus/skill-issue](https://github.com/hunvreus/skill-issue)，另对比了 [Yeachan-Heo/oh-my-codex](https://github.com/Yeachan-Heo/oh-my-codex) 和 [trailofbits/skills](https://github.com/trailofbits/skills)。
+
+</details>
+
+[改编说明](docs/third-party-skills.md#vibe) · [版本索引](references/README.md) · [工作流对照](docs/vibe/workflow-trial.md) · [MIT 许可](LICENSE)

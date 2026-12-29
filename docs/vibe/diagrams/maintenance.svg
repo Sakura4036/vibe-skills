@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 361" width="920" height="361" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">Vibe · 项目配置与维护</title>
+  <desc id="desc">setup 整理项目指引，create-verification 建立项目验证技能，maintain-verification 更新验证步骤和脚本，retro 复盘会话并提出建议，correct 防止同类错误再次发生，moonshot 挑战可量化的目标，unslop 保留原意，精简文字，no-comments 清理过期或重复的注释，no-prose 精简给代理的指令。</desc>
+  <style>
+    svg{--paper:#f8fafc;--rule:#d9e2ea;--text:#15243a;--muted:#465970}
+    .mint{--line:#007761;--tint:#e0f6ef;--border:#96d7c3}
+    .iris{--line:#5b4ac1;--tint:#f0edff;--border:#c6bcfa}
+    .ochre{--line:#935018;--tint:#fff2da;--border:#e6c281}
+    .ink{--line:#94f0cc;--tint:#182941;--border:#182941;--text:#fff;--muted:#e1eaf3}
+    .orange{--line:#b7462e}
+    @media (prefers-color-scheme:dark){
+      svg{--paper:#101923;--rule:#2d3c4e;--text:#edf3fa;--muted:#bfcedd}
+      .mint{--line:#62dfbd;--tint:#103631;--border:#24665a}
+      .iris{--line:#c7b8ff;--tint:#282548;--border:#594e8f}
+      .ochre{--line:#ffc572;--tint:#3e2d1e;--border:#79522b}
+      .ink{--line:#087159;--tint:#deebf5;--border:#deebf5;--text:#14283d;--muted:#3b506b}
+      .orange{--line:#ff9f87}
+    }
+    text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;fill:var(--text)}
+    .cmd{font:700 18px ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;letter-spacing:-.4px}
+    .secondary{font-size:16px;fill:var(--muted)}
+    .icon{fill:none;stroke:var(--line);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+    .heading{font-size:20px;font-weight:680}
+    .tile{fill:var(--tint);stroke:var(--border)}
+    .twig{fill:none;stroke:var(--border);stroke-width:2;stroke-linecap:round}
+    .dot{fill:var(--line)}
+  </style>
+  <rect x="1" y="1" width="918" height="359" rx="20" fill="var(--paper)" stroke="var(--rule)"/>
+  <path d="M297 28V333M592 28V333" stroke="var(--rule)"/>
+  <g id="setup-guide" class="mint" transform="translate(23 0)">
+    <g class="mint" transform="translate(0 28)">
+      <rect class="tile" width="42" height="42" rx="12"/><path class="icon" transform="translate(9 9)" d="M3 7h4M11 7h10M3 17h10M17 17h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0ZM17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z"/>
+      <text x="55" y="17" class="heading">配置项目</text>
+      <text x="55" y="40" class="secondary">项目如何运行和验证？</text>
+    </g>
+    <path class="twig" d="M21 76V254"/>
+    <g transform="translate(0 90)">
+      <path class="twig" d="M21 0q0 15 15 15h5"/><circle class="dot" cx="44" cy="15" r="3.5"/>
+      <text class="cmd" x="55" y="21">setup</text>
+      <text class="secondary" x="55" y="45">整理项目指引</text>
+    </g>
+    <g transform="translate(0 172)">
+      <path class="twig" d="M21 0q0 15 15 15h5"/><circle class="dot" cx="44" cy="15" r="3.5"/>
+      <text class="cmd" x="55" y="21" textLength="179.5" lengthAdjust="spacingAndGlyphs">create-verification</text>
+      <text class="secondary" x="55" y="45">建立项目验证技能</text>
+    </g>
+    <g transform="translate(0 254)">
+      <path class="twig" d="M21 0q0 15 15 15h5"/><circle class="dot" cx="44" cy="15" r="3.5"/>
+      <text class="cmd" x="55" y="21" textLength="198.4" lengthAdjust="spacingAndGlyphs">maintain-verification</text>
+      <text class="secondary" x="55" y="45">更新验证步骤和脚本</text>
+    </g>
+  </g>
+  <g id="reflect" class="iris" transform="translate(318 0)">
+    <g class="iris" transform="translate(0 28)">
+      <rect class="tile" width="42" height="42" rx="12"/><path class="icon" transform="translate(9 9)" d="M4 10a8 8 0 1 1 2 8M4 4v6h6M12 8v5l3 2"/>
+      <text x="55" y="17" class="heading">改进工作</text>
+      <text x="55" y="40" class="secondary">下一次怎样做得更好？</text>
+    </g>
+    <path class="twig" d="M21 76V254"/>
+    <g transform="translate(0 90)">
+      <path class="twig" d="M21 0q0 15 15 15h5"/><circle class="dot" cx="44" cy="15" r="3.5"/>
+      <text class="cmd" x="55" y="21">retro</text>
+      <text class="secondary" x="55" y="45">复盘会话并提出建议</text>
+    </g>
+    <g transform="translate(0 172)">
+      <path class="twig" d="M21 0q0 15 15 15h5"/><circle class="dot" cx="44" cy="15" r="3.5"/>
+      <text class="cmd" x="55" y="21">correct</text>
+      <text class="secondary" x="55" y="45">防止同类错误再次发生</text>
+    </g>
+    <g transform="translate(0 254)">
+      <path class="twig" d="M21 0q0 15 15 15h5"/><circle class="dot" cx="44" cy="15" r="3.5"/>
+      <text class="cmd" x="55" y="21">moonshot</text>
+      <text class="secondary" x="55" y="45">挑战可量化的目标</text>
+    </g>
+  </g>
+  <g id="cleanup" class="ochre" transform="translate(615 0)">
+    <g class="ochre" transform="translate(0 28)">
+      <rect class="tile" width="42" height="42" rx="12"/><path class="icon" transform="translate(9 9)" d="M3 5h18M3 10h12M3 15h9M3 20h6M14 17l2.5 2.5L22 13"/>
+      <text x="55" y="17" class="heading">精简内容</text>
+      <text x="55" y="40" class="secondary">哪些信息值得保留？</text>
+    </g>
+    <path class="twig" d="M21 76V254"/>
+    <g transform="translate(0 90)">
+      <path class="twig" d="M21 0q0 15 15 15h5"/><circle class="dot" cx="44" cy="15" r="3.5"/>
+      <text class="cmd" x="55" y="21">unslop</text>
+      <text class="secondary" x="55" y="45">保留原意，精简文字</text>
+    </g>
+    <g transform="translate(0 172)">
+      <path class="twig" d="M21 0q0 15 15 15h5"/><circle class="dot" cx="44" cy="15" r="3.5"/>
+      <text class="cmd" x="55" y="21">no-comments</text>
+      <text class="secondary" x="55" y="45">清理过期或重复的注释</text>
+    </g>
+    <g transform="translate(0 254)">
+      <path class="twig" d="M21 0q0 15 15 15h5"/><circle class="dot" cx="44" cy="15" r="3.5"/>
+      <text class="cmd" x="55" y="21">no-prose</text>
+      <text class="secondary" x="55" y="45">精简给代理的指令</text>
+    </g>
+  </g>
+</svg>

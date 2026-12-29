@@ -1,0 +1,217 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 830" width="920" height="931" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">Vibe Skills · 从项目知识到持续改进</title>
+  <desc id="desc">参考项目原则、目标、术语和架构决策，调研与讨论后确认选择。按需编写规格，拆工单或做计划，再实现、验证、审查和复盘。</desc>
+  <style>
+    svg{--paper:#f8fafc;--ink:#16263e;--sub:#52657a;--flow:#64788e;--face:#fff;--layer:#fff;--wire:#b0bfcf}
+    .mint{--line:#007761;--bg:#edfaf6;--edge:#a5dfcd;--side:#91e6ca;--dot:#62bda4}
+    .iris{--line:#5b4ac1;--bg:#f4f2ff;--edge:#d0c9fc;--side:#c2b8fa;--dot:#a596fa}
+    .gold{--line:#985319;--bg:#fff6e6;--edge:#efd197;--side:#ffce76;--dot:#e3ad59}
+    .focus{--line:#8df2cf;--bg:#172a43;--edge:#172a43;--side:#126557;--dot:#8df2cf;--face:#214864;--ink:#fff;--sub:#d1e4f3;--layer:#172a43;--wire:#59718c}
+    @media (prefers-color-scheme:dark){
+      svg{--paper:#101923;--ink:#f3f7fc;--sub:#c5d2df;--flow:#95acc1;--face:#152435;--layer:#152435;--wire:#577082}
+      .mint{--line:#72e8c5;--bg:#102e2e;--edge:#2a6358;--side:#236557;--dot:#419d87}
+      .iris{--line:#c6bbff;--bg:#22233d;--edge:#514980;--side:#56478e;--dot:#8a7aca}
+      .gold{--line:#ffc87f;--bg:#33281d;--edge:#725533;--side:#855522;--dot:#b17d3f}
+      .focus{--line:#076e5e;--bg:#d8edf6;--edge:#d8edf6;--side:#7adfc5;--dot:#076e5e;--face:#fff;--ink:#14283d;--sub:#38506a;--layer:#d8edf6;--wire:#86a4b5}
+    }
+    text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;text-anchor:middle;fill:var(--ink)}
+    .heading{font-size:26px;font-weight:700;letter-spacing:-.55px}
+    .tagline{font-size:17px;font-weight:450;fill:var(--sub)}
+    .items text{font-size:19px;font-weight:570;fill:var(--line)}
+    .items circle{fill:var(--dot)}
+    .band{fill:var(--bg);stroke:var(--edge);stroke-width:1.4}
+    .art,.arrow,.steps,.stack{fill:none;stroke:var(--line);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .stack{stroke:var(--wire);fill:var(--layer);stroke-width:1.4}
+    .current{stroke:var(--line);fill:var(--side);stroke-width:1.7}
+    .arrow{stroke:var(--flow);stroke-width:2.25}
+    .facet{fill:var(--side)}
+    .top{fill:var(--face)}
+    .solid{fill:var(--line)}
+    .shade{stroke:none;fill:var(--line);opacity:.12}
+    @media (max-width:600px){
+      .heading{font-size:31px}
+      .tagline{font-size:24px;transform:translateY(4px)}
+      .items{transform:translate(410px,98px) scale(1.32)}
+      .art{transform:translate(57px,12px) scale(.8)}
+      .stack{transform:translate(736px,23px) scale(.8)}
+    }
+  </style>
+  <rect width="820" height="830" rx="22" fill="var(--paper)"/>
+  <g id="knowledge" class="mint" transform="translate(0 14)">
+    <rect class="band" x="14" width="792" height="114" rx="16"/>
+    <g class="art" transform="translate(46 23)">
+      <path class="shade" d="M2 50 36 33 70 50 36 67Z"/>
+      <path class="facet" d="M2 43 36 26 70 43V49L36 66 2 49Z"/>
+      <path class="top" d="M2 43 36 26 70 43 36 60Z"/>
+      <path d="M36 60V66"/>
+      <path class="facet" d="M2 31 36 14 70 31V37L36 54 2 37Z"/>
+      <path class="top" d="M2 31 36 14 70 31 36 48Z"/>
+      <path d="M36 48V54"/>
+      <path class="facet" d="M2 19 36 2 70 19V25L36 42 2 25Z"/>
+      <path class="top" d="M2 19 36 2 70 19 36 36Z"/>
+      <path d="M36 36V42M24 19 41 10.5M30 22 47 13.5M36 25 45 20.5"/>
+    </g>
+    <g class="stack" transform="translate(743 37)">
+      <path d="M0 29l22 11-22 11-22-11Z"/>
+      <path d="M0 21l22 11-22 11-22-11Z"/>
+      <path d="M0 13l22 11-22 11-22-11Z"/>
+      <path d="M0 5l22 11-22 11-22-11Z"/>
+      <path d="M0 -3l22 11-22 11-22-11Z"/>
+      <path class="current" d="M0 -11l22 11-22 11-22-11Z"/>
+    </g>
+    <text class="heading" x="410" y="34">Project Knowledge</text>
+    <text class="tagline" x="410" y="59">项目知识与长期判断依据</text>
+    <g class="items" transform="translate(410 93)">
+      <text x="-170">Principles</text>
+      <circle cx="-96" cy="-7" r="2.6"/>
+      <text x="-43">Goals</text>
+      <circle cx="11" cy="-7" r="2.6"/>
+      <text x="79">Glossary</text>
+      <circle cx="146" cy="-7" r="2.6"/>
+      <text x="195">ADR</text>
+    </g>
+  </g>
+  <path id="knowledge-discovery" class="arrow" d="M410 133v19m-6-6 6 6 6-6"/>
+  <g id="discovery" class="iris" transform="translate(0 158)">
+    <rect class="band" x="14" width="792" height="114" rx="16"/>
+    <g class="art" transform="translate(46 23)">
+      <ellipse class="shade" cx="36" cy="58" rx="30" ry="9"/>
+      <circle class="facet" cx="36" cy="37" r="30"/>
+      <circle class="top" cx="36" cy="32" r="30"/>
+      <circle cx="36" cy="32" r="24" stroke-dasharray="1 5.28" opacity=".58"/>
+      <path d="M36 7V12M36 52V57M11 32H16M56 32H61"/>
+      <path class="facet" d="M21 47 30 26 51 17 42 38Z"/>
+      <path class="solid" d="M30 26 51 17 42 38Z"/>
+      <circle class="top" cx="36" cy="32" r="3.5"/>
+    </g>
+    <g class="stack" transform="translate(743 37)">
+      <path d="M0 29l22 11-22 11-22-11Z"/>
+      <path d="M0 21l22 11-22 11-22-11Z"/>
+      <path d="M0 13l22 11-22 11-22-11Z"/>
+      <path d="M0 5l22 11-22 11-22-11Z"/>
+      <path d="M0 -11l22 11-22 11-22-11Z"/>
+      <path class="current" d="M0 -3l22 11-22 11-22-11Z"/>
+    </g>
+    <text class="heading" x="410" y="34">Discovery</text>
+    <text class="tagline" x="410" y="59">发现并解决问题</text>
+    <g class="items" transform="translate(410 93)">
+      <text x="-198">Research</text>
+      <circle cx="-128" cy="-7" r="2.6"/>
+      <text x="-80">Grill</text>
+      <circle cx="-33" cy="-7" r="2.6"/>
+      <text x="42">Prototype</text>
+      <circle cx="117" cy="-7" r="2.6"/>
+      <text x="192">Wayfinder</text>
+    </g>
+  </g>
+  <path id="discovery-decisions" class="arrow" d="M410 277v19m-6-6 6 6 6-6"/>
+  <g id="decisions" class="focus" transform="translate(0 302)">
+    <rect class="band" x="14" width="792" height="82" rx="16"/>
+    <g class="art" transform="translate(51 12) scale(0.86)">
+      <path class="facet" d="M6 20 36 3 66 20V51L36 68 6 51Z"/>
+      <path class="top" d="M6 20 36 3 66 20V45L36 62 6 45Z"/>
+      <path d="M36 62V68M22 32 32 42 51 23" stroke-width="3.5"/>
+    </g>
+    <g class="stack" transform="translate(743 21)">
+      <path d="M0 29l22 11-22 11-22-11Z"/>
+      <path d="M0 21l22 11-22 11-22-11Z"/>
+      <path d="M0 13l22 11-22 11-22-11Z"/>
+      <path d="M0 -3l22 11-22 11-22-11Z"/>
+      <path d="M0 -11l22 11-22 11-22-11Z"/>
+      <path class="current" d="M0 5l22 11-22 11-22-11Z"/>
+    </g>
+    <text class="heading" x="410" y="36">Decisions</text>
+    <text class="tagline" x="410" y="62">已确认的决策</text>
+  </g>
+  <path id="decisions-delivery" class="arrow" d="M410 389v19m-6-6 6 6 6-6"/>
+  <g id="delivery" class="mint" transform="translate(0 414)">
+    <rect class="band" x="14" width="792" height="114" rx="16"/>
+    <g class="art" transform="translate(46 23)">
+      <ellipse class="shade" cx="36" cy="57" rx="33" ry="10"/>
+      <path class="facet" d="M6 17 36 2 66 17V50L36 66 6 50Z"/>
+      <path class="top" d="M6 17 36 2 66 17 36 33Z"/>
+      <path class="top" d="M6 17 36 33V66L6 50Z"/>
+      <path class="facet" d="M19 24 49 8.5 56 12 26 27.7V40L19 36.3Z"/>
+      <path d="M43 52V43M39.5 48.5 43 43 46.5 45M52.5 47V38M49 43.5 52.5 38 56 40M40 58 57 49"/>
+    </g>
+    <g class="stack" transform="translate(743 37)">
+      <path d="M0 29l22 11-22 11-22-11Z"/>
+      <path d="M0 21l22 11-22 11-22-11Z"/>
+      <path d="M0 5l22 11-22 11-22-11Z"/>
+      <path d="M0 -3l22 11-22 11-22-11Z"/>
+      <path d="M0 -11l22 11-22 11-22-11Z"/>
+      <path class="current" d="M0 13l22 11-22 11-22-11Z"/>
+    </g>
+    <text class="heading" x="410" y="34">Delivery</text>
+    <text class="tagline" x="410" y="59">开发与交付</text>
+    <g class="items" transform="translate(410 93)">
+      <text x="-210">Spec</text>
+      <path class="steps" d="M-152 -7h48m-7-6 7 6-7 6"/>
+      <text x="-10">Tickets / Plan</text>
+      <path class="steps" d="M70 -7h48m-7-6 7 6-7 6"/>
+      <text x="185">Implement</text>
+    </g>
+  </g>
+  <path id="delivery-verification" class="arrow" d="M410 533v19m-6-6 6 6 6-6"/>
+  <g id="verification" class="iris" transform="translate(0 558)">
+    <rect class="band" x="14" width="792" height="114" rx="16"/>
+    <g class="art" transform="translate(46 23)">
+      <ellipse class="shade" cx="36" cy="61" rx="32" ry="6"/>
+      <rect class="facet" x="10" y="9" width="45" height="55" rx="6"/>
+      <rect class="top" x="6" y="6" width="45" height="55" rx="6"/>
+      <rect class="facet" x="18" y="2" width="21" height="9" rx="3"/>
+      <path d="m14 23 3 3 5-6M28 23H42M14 35l3 3 5-6M28 35H35M14 47l3 3 5-6M28 47H32"/>
+      <path class="facet" d="M52 29Q59 34 69 35V45Q69 59 52 67Q35 59 35 45V35Q45 34 52 29Z"/>
+      <path d="m44 47 6 6 10-12" stroke-width="3"/>
+    </g>
+    <g class="stack" transform="translate(743 37)">
+      <path d="M0 29l22 11-22 11-22-11Z"/>
+      <path d="M0 13l22 11-22 11-22-11Z"/>
+      <path d="M0 5l22 11-22 11-22-11Z"/>
+      <path d="M0 -3l22 11-22 11-22-11Z"/>
+      <path d="M0 -11l22 11-22 11-22-11Z"/>
+      <path class="current" d="M0 21l22 11-22 11-22-11Z"/>
+    </g>
+    <text class="heading" x="410" y="34">Verification &amp; Review</text>
+    <text class="tagline" x="410" y="59">验证与审查</text>
+    <g class="items" transform="translate(410 93)">
+      <text x="-233">Verify</text>
+      <circle cx="-182" cy="-7" r="2.6"/>
+      <text x="-125">Review</text>
+      <circle cx="-68" cy="-7" r="2.6"/>
+      <text x="11">Blast Radius</text>
+      <circle cx="90" cy="-7" r="2.6"/>
+      <text x="187">Decision Review</text>
+    </g>
+  </g>
+  <path id="verification-improvement" class="arrow" d="M410 677v19m-6-6 6 6 6-6"/>
+  <g id="improvement" class="gold" transform="translate(0 702)">
+    <rect class="band" x="14" width="792" height="114" rx="16"/>
+    <g class="art" transform="translate(46 23)">
+      <path class="shade" d="M1 55 45 33 71 46 27 68Z"/>
+      <path class="top" d="M3 46 17 39V33L31 26V20L45 13 67 24V47L25 68 3 57Z"/>
+      <path class="facet" d="M25 68V57L39 50V44L53 37V31L67 24V47Z"/>
+      <path d="M3 46 25 57M17 39 39 50M17 33 39 44M31 26 53 37M31 20 53 31"/>
+      <path d="M5 32 5 23 42 4M30 3 42 4 38 14" stroke-width="2.8"/>
+    </g>
+    <g class="stack" transform="translate(743 37)">
+      <path d="M0 21l22 11-22 11-22-11Z"/>
+      <path d="M0 13l22 11-22 11-22-11Z"/>
+      <path d="M0 5l22 11-22 11-22-11Z"/>
+      <path d="M0 -3l22 11-22 11-22-11Z"/>
+      <path d="M0 -11l22 11-22 11-22-11Z"/>
+      <path class="current" d="M0 29l22 11-22 11-22-11Z"/>
+    </g>
+    <text class="heading" x="410" y="34">Improvement</text>
+    <text class="tagline" x="410" y="59">持续改进</text>
+    <g class="items" transform="translate(410 93)">
+      <text x="-176">Retro</text>
+      <circle cx="-124" cy="-7" r="2.6"/>
+      <text x="-63">Correct</text>
+      <circle cx="-1" cy="-7" r="2.6"/>
+      <text x="68">No-prose</text>
+      <circle cx="136" cy="-7" r="2.6"/>
+      <text x="182">Eval</text>
+    </g>
+  </g>
+</svg>
