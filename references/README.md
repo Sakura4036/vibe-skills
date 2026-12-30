@@ -1,6 +1,6 @@
 # 第三方 skills 参考资料
 
-本目录保存 13 个第三方项目经 `npx skills add` 安装后的技能内容，供学习和对照阅读。版本固定到下表所列的完整 commit；更新日期为 2026-11-30，原有 10 个项目的固定版本保持不变。
+本目录保存 14 个第三方项目经 `npx skills add` 安装后的技能内容，供学习和对照阅读。版本固定到下表所列的完整 commit。2026-12-29 新增 big-ask，其他项目版本不变。
 
 使用 [skills CLI](https://github.com/vercel-labs/skills) `1.9.1`，在独立的临时项目中以 `--skill '*' --agent codex --copy --yes` 安装，将生成的 `.agents/skills/` 内容按来源保存到下面各目录。技能自带的 references、示例、脚本和资源随安装结果保留。项目安装记录 `skills-lock.json` 和 Git 历史留在临时项目中。
 
@@ -21,6 +21,7 @@
 | [oh-my-codex/](oh-my-codex/) | [Yeachan-Heo/oh-my-codex](https://github.com/Yeachan-Heo/oh-my-codex) | [`e3d08fe5572c26eb059ca45a42514052ebec2de5`](https://github.com/Yeachan-Heo/oh-my-codex/tree/e3d08fe5572c26eb059ca45a42514052ebec2de5) | 1 | 1 |
 | [skill-issue/](skill-issue/) | [hunvreus/skill-issue](https://github.com/hunvreus/skill-issue) | [`5d02207741cc3bb801298815ad6747f990b032fa`](https://github.com/hunvreus/skill-issue/tree/5d02207741cc3bb801298815ad6747f990b032fa) | 1 | 2 |
 | [trailofbits-skills/](trailofbits-skills/) | [trailofbits/skills](https://github.com/trailofbits/skills) | [`149d7b21f4067765b82e67029730b42d228ef4b4`](https://github.com/trailofbits/skills/tree/149d7b21f4067765b82e67029730b42d228ef4b4) | 1 | 8 |
+| [big-ask/](big-ask/) | [LearnPrompt/big-ask](https://github.com/LearnPrompt/big-ask) | [`ca178df849028aa056035e6794848b88c1786b05`](https://github.com/LearnPrompt/big-ask/tree/ca178df849028aa056035e6794848b88c1786b05) | 1 | 10 |
 
 pstack 限定为 `pstack/`；Humanlayer 限定为 `plugins/show-me/`。devdroid 和 oh-my-codex 仅安装各自的 `ask`，skill-issue 和 Trail of Bits 仅安装各自的 `second-opinion`。准确的仓库内路径见 `scripts/sync_references.py` 的 `SUBPATHS`。其余项目安装该版本公开的全部技能。每项技能以自身名称单独存放，例如 `mattpocock-skills/ask-matt/SKILL.md`。
 
@@ -174,6 +175,10 @@ pstack 限定为 `pstack/`；Humanlayer 限定为 `plugins/show-me/`。devdroid 
 ### trailofbits-skills
 
 - [second-opinion](trailofbits-skills/second-opinion/SKILL.md)
+
+### big-ask
+
+- [big-ask](big-ask/big-ask/SKILL.md)
 
 ## 重新下载与校验
 

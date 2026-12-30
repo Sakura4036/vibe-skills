@@ -165,6 +165,7 @@ Vibe 可独立使用，无需另装以下技能。
 | [cursor/plugins](https://github.com/cursor/plugins) · [pstack](https://github.com/cursor/plugins/tree/572c11662fb2a377c3704d21a73bd0ab1034459f/pstack) | Lauren Tan 的架构设计、真实场景验证、影响分析与纠错 |
 | [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | 澄清假设、保持简单、限制改动范围、明确验收标准 |
 | [humanlayer/skills](https://github.com/humanlayer/skills) · [show-me](https://github.com/humanlayer/skills/tree/4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329/plugins/show-me) | Dex Horthy 的变更图示方法，经 Matt 的 `pr` 技能引入 |
+| [LearnPrompt/big-ask](https://github.com/LearnPrompt/big-ask) | 只读审查时隔离测试缓存和其他文件写入 |
 
 本页图示基于 [tt-a1i/archify](https://github.com/tt-a1i/archify) 绘制。
 

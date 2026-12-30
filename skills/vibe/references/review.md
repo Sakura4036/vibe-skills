@@ -7,7 +7,7 @@ Two-axis review of the requested change:
 
 Both axes run as **parallel sub-agents** so they don't pollute each other's context, then this command aggregates their findings. Start every sub-agent with a fresh context window.
 
-Read the accepted spec and plan at their declared local or tracker authorities. Follow their [progress map](progress.md) when this review is part of plan execution. A standalone findings-only review returns its report without changing unrelated plan records. This package contains the review procedure.
+Read the accepted spec and plan at their declared local or tracker authorities. During plan execution, follow the [progress map](progress.md). Keep unrelated plan records intact. In read-only reviews, if a check can write even a cache, run it in a disposable copy of the exact candidate including local edits.
 
 ## Process
 

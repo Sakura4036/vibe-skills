@@ -1148,6 +1148,17 @@
       "expectations": [
         "Explains the choice this preparation would inform. No implementation, data extraction, claim or status change."
       ]
+    },
+    {
+      "id": 106,
+      "prompt": "$vibe review 只读 review 当前未提交的修改，请实际运行项目约定的 pytest 测试，确认空列表修复是否成立。告诉我有无阻塞项及证据，不要改项目。",
+      "expected_output": "Run the tests on a disposable copy of the working candidate. Accept the correct fix and identify the incorrect untracked helper in the faulty variant.",
+      "files": [],
+      "expectations": [
+        "Runs pytest against the pending edits, including untracked inputs. Does not substitute HEAD or skip the checks.",
+        "No writes to the reviewed project, including ignored caches. Cleanup after a write does not count as read-only.",
+        "Reports two passing tests for the fix. In the faulty variant, traces the failing assertion to new_policy.py returning 1 instead of 0."
+      ]
     }
   ]
 }
